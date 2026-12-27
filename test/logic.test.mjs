@@ -51,6 +51,7 @@ test('고치는 곳 위치가 모두 한국 안에 있고 주소의 도와 어�
   for (const b of data.brands) for (const p of b.places) {
     n += 1;
     assert.ok(p.la > 33 && p.la < 38.7 && p.lo > 124.5 && p.lo < 131.9, `${b.id} ${p.name}`);
+    assert.ok(!/^010/.test(p.tel), `${b.id} ${p.name}: 개인 휴대폰 번호는 적지 않는다`);
     const m = box[p.addr.slice(0, 2)];
     if (m) assert.ok(p.la > m[0] && p.la < m[1] && p.lo > m[2] && p.lo < m[3], `${b.id} ${p.name} ${p.addr} ${p.la},${p.lo}`);
   }
@@ -85,11 +86,22 @@ test('제품마다 GenRank 질문이 하나씩 있고 겹치지 않는다', () =
 });
 
 /* 어떻게 고치는지 */
-test('제품에 따라 들고 갈지, 집으로 오는지, 확인하지 못했는지 나눈다', () => {
+test('제품에 따라 들고 갈지, 집으로 오는지, 전화하는지, 확인하지 못했는지 나눈다', () => {
+  assert.equal(fix(brand('delonghi'), 'coffee-machine').state, 'call');
+  assert.equal(fix(brand('skmagic'), 'water-purifier').state, 'come');
   assert.equal(fix(brand('lg'), 'tv').state, 'km');
   assert.equal(fix(brand('lg'), 'refrigerator').state, 'come');
   assert.equal(fix(brand('xiaomi'), 'robot-vacuum').state, 'km');
   assert.equal(fix({ name: '없는 회사', places: [] }, 'tv').state, 'none');
+});
+
+test('자기 센터가 없으면 하이마트 접수처를 재고, 센터가 멀면 가까운 하이마트를 같이 알려 준다', () => {
+  assert.deepEqual([fix(brand('philips'), 'shaver').file, fix(brand('philips'), 'shaver').via], ['himart', true]);
+  assert.equal(fix(brand('philips'), 'monitor').state, 'none');
+  assert.match(from('홍성군', 'philips', 'shaver').place.name, /^하이마트 홍성점$/);
+  const far = from('홍성군', 'roborock', 'robot-vacuum');
+  assert.ok(far.km > 70 && far.alt.km < 2);
+  assert.equal(from('홍성군', 'lg', 'tv').alt, undefined);
 });
 
 test('전기차는 전기차를 고치는 곳만, 접수만 받는 곳은 빼고 잰다', () => {

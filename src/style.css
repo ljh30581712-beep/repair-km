@@ -211,11 +211,6 @@ tr.on th, tr.on td { background: #cfe0d8; }
 .maps svg { display: block; width: 100%; height: auto; margin-top: 6px; }
 .key { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14px; }
 .key span { display: inline-flex; align-items: center; gap: 6px; }
-.brands li { border-top: 1px solid var(--line); }
-.brands li:first-child { border-top: 0; }
-.brands a { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; padding: 13px 0; text-decoration: none; }
-.brands b { font-size: 18px; font-weight: 800; }
-.brands a:hover b { text-decoration: underline; }
 .areas details { border-top: 1px solid var(--line); }
 .areas details:first-child { border-top: 0; }
 .areas summary { min-height: 48px; display: flex; align-items: center; justify-content: space-between; font-weight: 800; cursor: pointer; list-style: none; }

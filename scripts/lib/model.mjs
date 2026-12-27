@@ -1,6 +1,6 @@
 // 저장해 둔 파일을 읽어 화면을 만드는 데 쓸 값으로 묶는다.
 import { readFile } from 'node:fs/promises';
-import { nearest, overSea, unpack, usable } from '../../src/sign.js';
+import { nearest, overSea, unpack, usable, withAlt } from '../../src/sign.js';
 import { brandOf, modelName } from './brand.mjs';
 
 const ROOT = new URL('../../', import.meta.url);
@@ -13,11 +13,14 @@ const json = async (path, fallback) => {
 export const WINDOW = 4; // 몇 주치 답을 합쳐서 셀지
 
 export async function loadAll({ genrank = 'data/genrank/' } = {}) {
-  const [{ groups, products }, { brands, checked }, regions, townRows, himart, status] = await Promise.all([
+  const [{ groups, products }, { brands, checked }, regions, townRows, status] = await Promise.all([
     json('data/products.json'), json('data/brands.json'), json('data/regions.json'), json('data/towns.json'),
-    json('data/places/himart.json').then((list) => list.map(unpack)), json(`${genrank}status.json`, {}),
+    json(`${genrank}status.json`, {}),
   ]);
   for (const b of brands) b.places = b.file ? (await json(`data/places/${b.file}.json`, [])).map(unpack) : [];
+  // 자기 센터 목록은 없지만 하이마트에서 접수하는 브랜드
+  const himart = brands.find((b) => b.id === 'himart');
+  for (const b of brands) if (!b.file && b.himart?.length) Object.assign(b, { via: true, file: 'himart', place: himart.place, places: himart.places });
 
   const byCode = new Map(regions.map((r) => [r.code, { ...r, towns: [] }]));
   for (const [code, name, sgg, la, lo] of townRows) byCode.get(sgg).towns.push({ code, name, la, lo });
@@ -30,7 +33,7 @@ export async function loadAll({ genrank = 'data/genrank/' } = {}) {
     Object.assign(p, rank(p, brands));
   }
   const weeks = [...new Set(products.flatMap((p) => p.weeks.map((w) => w.week)))].sort();
-  return { groups, products, brands, checked, regions: [...byCode.values()], himart, status, week: weeks.at(-1) ?? null, before: weeks.at(-2) ?? null };
+  return { groups, products, brands, checked, regions: [...byCode.values()], status, week: weeks.at(-1) ?? null, before: weeks.at(-2) ?? null };
 }
 
 const okAnswers = (weeks) => weeks.flatMap((w) => w.answers.filter((a) => a.ok));
@@ -79,20 +82,23 @@ export function changes(product, brands) {
 
 const mapSearch = (name) => `https://map.naver.com/p/search/${encodeURIComponent(`${name} 서비스센터`)}`;
 
-// 이 브랜드의 이 제품은 어떻게 고치는지. 화면과 브라우저가 같이 쓰는 한 줄로 만든다.
+// 이 브랜드의 이 제품은 어떻게 고치는지. 자기 센터 → 집으로 옴 → 하이마트 접수 → 전화 순서로 본다.
+// 화면과 브라우저가 같이 쓰는 한 줄로 만든다.
 export function fix(brand, product) {
   const come = brand.come?.includes(product) ?? false;
-  const go = Boolean(brand.file && brand.places.length) && (!brand.takes || brand.takes.includes(product));
+  const drop = brand.himart?.includes(product) ?? false;
+  const go = Boolean(brand.file && brand.places.length) && !brand.via && (!brand.takes || brand.takes.includes(product));
   if (go && !(come && !brand.takes?.includes(product))) {
-    return { state: 'km', file: brand.file, tag: brand.tag?.[product], skip: brand.drop?.[product], tip: brand.tips?.[product] ?? (brand.ask?.includes(product) ? '집으로 오는지 먼저 물어보기' : brand.tip), also: come };
+    return { state: 'km', file: brand.file, tag: brand.tag?.[product], skip: brand.drop?.[product], tip: brand.tips?.[product] ?? (brand.ask?.includes(product) ? '집으로 오는지 먼저 물어보기' : brand.tip), also: come, alt: drop, send: brand.send };
   }
   if (come) return { state: 'come', word: '집으로 옴', tip: brand.tip ?? (brand.phone ? `${brand.phone}에 출장 신청` : '') };
+  if (drop) return { state: 'km', file: 'himart', via: true, tip: '맡기면 7일 넘게 걸림' };
   if (brand.wait && brand.places.length === 0) return { state: 'wait', word: brand.wait, tip: brand.tip };
   if (brand.call) return { state: 'call', word: brand.call, tip: brand.tip };
   return { state: 'none', word: '확인 못 함', find: brand.site ? { url: brand.site.url, label: '공식 찾기 화면' } : { url: mapSearch(brand.name.replace(/\(.*\)/, '')), label: '지도에서 찾아보기' } };
 }
 
-export const hasPage = (brand) => Boolean(brand.about || brand.file);
+export const hasPage = (brand) => Boolean(brand.about || (brand.file && !brand.via));
 
 // 표지판에 올릴 줄. 답 두 개 이상에 나온 브랜드를 많아도 일곱 줄까지 보여 준다.
 // 고치는 곳을 확인하지 못한 브랜드는 네 번째까지만 올리고, 나머지는 아래에 이름만 적는다.
@@ -102,13 +108,13 @@ export function rows(product, limit = 7) {
   })).filter((r, i) => i < 4 || r.state !== 'none');
 }
 
-// 첫 화면 예시로 보여 줄 제품: 위쪽 네 브랜드를 다 확인했고 거리가 서로 다른 것
+// 첫 화면 예시로 보여 줄 제품: 위쪽 다섯 브랜드의 센터를 직접 확인했고 거리가 서로 다른 것
 export function goodExample(products, from, area, brands) {
   const score = (p) => {
     const top = p.rows.slice(0, 5);
-    const kms = top.map((r) => reach(from, area, r, brands)?.km).filter((k) => k != null);
-    const known = top.slice(0, 4).filter((r) => r.state === 'km' || r.state === 'come').length;
-    return known * 1000 + new Set(kms.map((k) => Math.round(k / 8))).size * 100 + top.length;
+    const own = top.filter((r) => (r.state === 'km' && !r.via) || r.state === 'come');
+    const kms = own.map((r) => reach(from, area, r, brands)?.km).filter((k) => k != null);
+    return own.length * 10 + new Set(kms.map((k) => Math.round(k / 10))).size * 8 + (p.total ? top[0].count / p.total : 0);
   };
   return [...products].sort((a, b) => score(b) - score(a))[0];
 }
@@ -120,5 +126,7 @@ export function reach(from, area, row, brands) {
   const key = `${row.file}|${row.tag ?? ''}|${row.skip ?? ''}`;
   if (!cache.has(key)) cache.set(key, usable(brands.find((b) => b.file === row.file).places, row));
   const [hit] = nearest(from, cache.get(key));
-  return hit ? { ...hit, sea: overSea(area, hit.place) } : null;
+  if (!hit) return null;
+  const alt = row.alt ? nearest(from, brands.find((b) => b.id === 'himart').places)[0] : null;
+  return withAlt({ ...hit, sea: overSea(area, hit.place) }, alt);
 }

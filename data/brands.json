@@ -144,6 +144,14 @@
     "induction",
     "massage-chair"
    ],
+   "himart": [
+    "rice-cooker",
+    "cordless-vacuum",
+    "fan",
+    "blender",
+    "air-fryer",
+    "coffee-machine"
+   ],
    "about": "쿠쿠스토어는 팔기도 하고 고치기도 하는 매장입니다. 공식 안내는 평일 09:00~18:00, 토요일 09:00~13:00이고 끝나기 한 시간 전까지 오라고 적어 두었습니다. 정수기나 비데처럼 빌려 쓰는 제품은 1577-0010으로 따로 받습니다.",
    "site": {
     "label": "쿠쿠 매장/서비스센터 찾기",
@@ -158,6 +166,12 @@
    "match": [
     "쿠첸",
     "cuchen"
+   ],
+   "himart": [
+    "rice-cooker",
+    "cordless-vacuum",
+    "blender",
+    "air-fryer"
    ],
    "file": "cuchen",
    "place": "쿠첸 서비스센터",
@@ -336,6 +350,12 @@
    "phone": "1577-6667",
    "file": "shinil",
    "place": "신일전자 서비스센터",
+   "himart": [
+    "cordless-vacuum",
+    "fan",
+    "blender",
+    "air-fryer"
+   ],
    "about": "신일전자 홈페이지에 \"센터 수리 가능\"과 \"센터 수리 불가\"가 나뉘어 있습니다. 불가인 곳은 접수만 받습니다.",
    "site": {
     "label": "신일전자 서비스센터 찾기",
@@ -359,6 +379,7 @@
     "미에어"
    ],
    "phone": "070-8015-1154",
+   "send": true,
    "file": "xiaomi",
    "place": "샤오미 서비스센터",
    "takes": [
@@ -400,9 +421,10 @@
     "dyson"
    ],
    "phone": "1588-4253",
+   "send": true,
    "file": "dyson",
    "place": "다이슨 서비스센터",
-   "tip": "택배로 보내도 됨",
+   "tip": "택배로도 받음",
    "about": "다이슨 홈페이지에 있는 프리미엄, 프로페셔널 서비스센터입니다. 접수만 받는 다이슨 스토어는 뺐습니다.",
    "site": {
     "label": "다이슨 서비스 센터",
@@ -421,6 +443,7 @@
     "wf-1000xm"
    ],
    "phone": "1588-0911",
+   "send": true,
    "file": "sony",
    "place": "소니 서비스센터",
    "takes": [
@@ -585,14 +608,18 @@
     "s10 maxv"
    ],
    "phone": "1577-8911",
+   "send": true,
    "file": "roborock",
    "place": "로보락 서비스센터",
    "takes": [
     "robot-vacuum",
     "cordless-vacuum"
    ],
-   "tip": "하이마트나 택배로도 맡김",
-   "himart": true,
+   "tip": "택배로도 받음",
+   "himart": [
+    "robot-vacuum",
+    "cordless-vacuum"
+   ],
    "about": "그 자리에서 고치는 센터입니다. 가까운 롯데하이마트에 맡겨도 되는데, 하이마트는 수리센터에 도착한 뒤 다시 보낼 때까지 최소 7일이 걸린다고 안내합니다. 1577-8911로 신청하면 포장 박스를 보내 주고 가지러 옵니다. 물을 자동으로 채우고 빼게 설치하는 직배수 모델은 기사님이 옵니다.",
    "site": {
     "label": "로보락 공식 A/S 센터 찾기",
@@ -651,6 +678,7 @@
     "everybot"
    ],
    "phone": "070-4938-7920",
+   "send": true,
    "file": "everybot",
    "place": "에브리봇 A/S 센터",
    "takes": [
@@ -668,6 +696,316 @@
      "label": "MAKE2T, 에브리봇 A/S 접수 방법(블로그)",
      "url": "https://www.make2t.kr/2026/12/everybot-customer-service-as.html",
      "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "himart",
+   "name": "하이마트",
+   "match": [],
+   "file": "himart",
+   "place": "롯데하이마트(접수)",
+   "about": "하이마트는 산 곳과 상관없이 여러 브랜드의 수리를 매장에서 접수합니다. 고치는 일은 다른 곳에서 하고, 수리센터에 도착한 뒤 다시 보낼 때까지 최소 7일이 걸린다고 안내합니다. 받는 브랜드와 제품은 하이마트 수리 접수 화면에 적힌 목록을 옮겼습니다.",
+   "site": {
+    "label": "롯데하이마트 가전 수리 접수",
+    "url": "https://www.e-himart.co.kr/app/as/mainPage",
+    "date": "2026-12-28"
+   },
+   "sources": [
+    {
+     "label": "ASUS 서비스 센터 찾기(하이마트 매장 위치)",
+     "url": "https://www.asus.com/kr/support/service-center/korea",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "asus",
+   "name": "ASUS",
+   "match": [
+    "asus",
+    "에이수스"
+   ],
+   "phone": "1566-6868",
+   "file": "asus",
+   "place": "ASUS 서비스센터",
+   "takes": [
+    "laptop",
+    "desktop"
+   ],
+   "himart": [
+    "laptop",
+    "desktop"
+   ],
+   "about": "ASUS 홈페이지에서 노트북과 데스크톱을 받는 센터만 골랐습니다. 택배로 보낼 때는 미리 1566-6868에 전화하지 않으면 돌려보낸다고 적혀 있습니다. 가까운 롯데하이마트에서도 접수합니다.",
+   "site": {
+    "label": "ASUS 서비스 센터 위치",
+    "url": "https://www.asus.com/kr/support/service-center/korea",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "tefal",
+   "name": "테팔",
+   "match": [
+    "테팔",
+    "tefal"
+   ],
+   "phone": "1833-4220",
+   "file": "tefal",
+   "place": "테팔 서비스센터(위니아서비스)",
+   "himart": [
+    "blender",
+    "air-fryer",
+    "coffee-machine",
+    "hair-dryer",
+    "cordless-vacuum"
+   ],
+   "about": "테팔 홈페이지의 서비스 센터 찾기에 나오는 곳입니다. 수리는 위니아서비스가 맡고 있습니다. 가까운 롯데하이마트에서도 접수합니다.",
+   "site": {
+    "label": "테팔 서비스 센터 찾기",
+    "url": "https://www.tefal.co.kr/consumer-services/warranty-and-repairs/repairers",
+    "date": "2026-12-28"
+   },
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "honda",
+   "name": "혼다",
+   "match": [
+    "혼다",
+    "honda",
+    "pcx"
+   ],
+   "only": [
+    "motorcycle"
+   ],
+   "phone": "080-322-3300",
+   "file": "honda",
+   "place": "혼다 모터사이클 딜러·판매점",
+   "tip": "큰 오토바이는 딜러점에 먼저 전화하기",
+   "about": "혼다코리아 홈페이지에 있는 모터사이클 딜러와 판매점입니다. 판매점은 소형과 일부 중형만 봐 주므로, 큰 오토바이는 먼저 전화하세요.",
+   "site": {
+    "label": "혼다 모터사이클 서비스 네트워크",
+    "url": "https://www.hondakorea.co.kr/motorcycle/service/ServiceNetworkInfo.do",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "skmagic",
+   "name": "SK매직",
+   "match": [
+    "sk매직",
+    "sk magic",
+    "sk인텔릭스"
+   ],
+   "phone": "1600-1661",
+   "file": "skmagic",
+   "place": "SK매직 서비스센터",
+   "come": [
+    "dishwasher",
+    "water-purifier",
+    "bidet",
+    "induction"
+   ],
+   "about": "정수기, 식기세척기, 비데는 홈페이지에서 방문을 예약하면 기사님이 옵니다. 서비스센터는 평일 10시부터 17시까지 열고 12시부터 13시까지 쉽니다.",
+   "site": {
+    "label": "SK매직 서비스센터 찾기",
+    "url": "https://www.skintellixservice.com/web/visit/center/visitCenter.do",
+    "date": "2026-12-28"
+   },
+   "sources": [
+    {
+     "label": "SK매직 A/S 방문 예약",
+     "url": "https://www.skintellixservice.com/web/visit/visitAsReg.do",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "bose",
+   "name": "보스",
+   "match": [
+    "보스",
+    "bose"
+   ],
+   "phone": "02-3446-3514",
+   "send": true,
+   "file": "bose",
+   "place": "보스 공식 서비스센터",
+   "takes": [
+    "earbuds",
+    "headphones",
+    "speaker"
+   ],
+   "tip": "택배로도 받음",
+   "about": "공식 서비스센터는 서울 한 곳입니다. 직접 가지 못하면 택배로 보낼 수 있습니다. 산 지 3개월 안이면 한진택배로 보낼 때 택배비를 회사가 냅니다. 고치는 데 보통 4~5일이 걸린다고 적혀 있습니다.",
+   "site": {
+    "label": "보스 서비스 센터",
+    "url": "https://www.bose.co.kr/servicecenter",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "lenovo",
+   "name": "레노버",
+   "match": [
+    "레노버",
+    "lenovo",
+    "thinkpad",
+    "씽크패드",
+    "아이디어패드",
+    "ideapad"
+   ],
+   "phone": "1670-0088",
+   "file": "lenovo",
+   "place": "레노버 서비스센터",
+   "takes": [
+    "laptop",
+    "desktop",
+    "monitor",
+    "tablet"
+   ],
+   "tip": "평일 18시, 토요일 12시까지",
+   "about": "레노버 홈페이지에 직접 가도 된다고 적힌 센터입니다. 평일은 9시부터 18시까지, 토요일은 12시까지 엽니다. 고객센터는 1670-0088입니다.",
+   "site": {
+    "label": "레노버 서비스 센터 위치",
+    "url": "https://support.lenovo.com/kr/ko/solutions/HT100494",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "logitech",
+   "name": "로지텍",
+   "match": [
+    "로지텍",
+    "logitech",
+    "lift",
+    "mx vertical"
+   ],
+   "only": [
+    "mouse",
+    "keyboard",
+    "headphones",
+    "speaker"
+   ],
+   "phone": "02-3143-9429",
+   "send": true,
+   "file": "logitech",
+   "place": "로지텍 내방센터",
+   "tip": "고치지 않고 바꿔 줌. 영수증 필요",
+   "about": "보증 기간 안이면 고장을 확인하고 새 제품이나 리퍼 제품으로 바꿔 줍니다. 산 날짜가 적힌 영수증을 가져가야 합니다. 택배로 보내려면 02-3143-9429에 먼저 접수합니다.",
+   "site": {
+    "label": "로지텍 내방센터 정보",
+    "url": "https://support.logi.com/hc/ko/articles/360023351173",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "chevrolet",
+   "name": "쉐보레",
+   "match": [
+    "쉐보레",
+    "chevrolet",
+    "트레일블레이저"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ],
+   "file": "chevrolet",
+   "place": "쉐보레 서비스센터",
+   "about": "쉐보레 홈페이지의 정비 서비스 찾기에 나오는 서비스센터와 바로서비스, 지정서비스입니다. 전기차는 고전압 배터리를 못 고치는 곳이 많으니 먼저 물어보세요.",
+   "site": {
+    "label": "쉐보레 서비스 센터 찾기",
+    "url": "https://www.chevrolet.co.kr/dealer-locator/service",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "ilwol",
+   "name": "일월",
+   "match": [
+    "일월"
+   ],
+   "phone": "1588-3595",
+   "call": "전화 접수",
+   "tip": "1588-3595",
+   "about": "판매 페이지에 적힌 A/S 책임자는 (주)일월 고객센터 1588-3595입니다. 홈페이지는 열리지 않아 확인하지 못했습니다.",
+   "sources": [
+    {
+     "label": "SSG 판매 페이지의 A/S 책임자",
+     "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000053439980",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "steamboy",
+   "name": "스팀보이",
+   "match": [
+    "스팀보이"
+   ],
+   "phone": "1588-9902",
+   "call": "전화 접수",
+   "tip": "1588-9902",
+   "about": "판매 페이지에 적힌 스팀보이 A/S 센터 번호는 1588-9902입니다. 공식 접수 홈페이지 steamboy.info는 열리지 않아 확인하지 못했습니다.",
+   "sources": [
+    {
+     "label": "11번가 판매 페이지의 A/S 안내",
+     "url": "https://m.11st.co.kr/products/2539848075",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "minix",
+   "name": "미닉스",
+   "match": [
+    "미닉스",
+    "minix"
+   ],
+   "phone": "1800-6307",
+   "call": "전화 접수",
+   "tip": "1800-6307, 평일 17시까지",
+   "about": "판매 페이지에 적힌 A/S 번호는 1800-6307입니다. 평일 10시부터 17시까지 받고 12시 30분부터 13시 30분까지 쉽니다.",
+   "sources": [
+    {
+     "label": "컬리 판매 페이지의 A/S 안내",
+     "url": "https://www.kurly.com/goods/1001728375",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "inic",
+   "name": "아이닉",
+   "match": [
+    "아이닉"
+   ],
+   "phone": "1800-8515",
+   "call": "전화 접수",
+   "tip": "1800-8515",
+   "about": "판매 페이지에 적힌 A/S 책임자는 아이닉 1800-8515입니다.",
+   "sources": [
+    {
+     "label": "컬리 판매 페이지의 A/S 안내",
+     "url": "https://www.kurly.com/goods/1002132278",
+     "date": "2026-12-28"
     }
    ]
   },
@@ -738,9 +1076,10 @@
     "dreame"
    ],
    "phone": "1566-8134",
-   "call": "하이마트 접수",
-   "tip": "협력 센터 위치는 전화로 확인",
-   "himart": true,
+   "himart": [
+    "robot-vacuum",
+    "cordless-vacuum"
+   ],
    "about": "정식으로 판매한 제품은 전국 롯데하이마트에서 접수합니다. 협력 센터가 60곳쯤 있다고 하는데 위치를 보여 주던 페이지가 열리지 않습니다. 1566-8134에 가까운 센터를 물어보세요.",
    "site": {
     "label": "드리미 공식 A/S 연락처",
@@ -767,9 +1106,10 @@
     "mova",
     "모바"
    ],
-   "call": "하이마트 접수",
-   "tip": "고치는 곳 주소 안내는 못 찾음",
-   "himart": true,
+   "himart": [
+    "robot-vacuum",
+    "cordless-vacuum"
+   ],
    "only": [
     "robot-vacuum",
     "cordless-vacuum"
@@ -784,21 +1124,492 @@
    ]
   },
   {
-   "id": "honda",
+   "id": "carrier",
+   "name": "캐리어",
+   "match": [
+    "캐리어",
+    "carrier"
+   ],
+   "phone": "1588-8866",
+   "come": [
+    "refrigerator",
+    "kimchi-refrigerator",
+    "air-conditioner",
+    "dehumidifier",
+    "washer-dryer",
+    "air-purifier"
+   ],
+   "about": "캐리어 홈페이지에 \"캐리어 전 제품 모두\" 출장 서비스를 신청할 수 있다고 적혀 있습니다. 1588-8866에 전화해도 됩니다.",
+   "site": {
+    "label": "캐리어 출장 서비스 예약",
+    "url": "https://www.carriercs.co.kr/service_reservation",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "chungho",
+   "name": "청호나이스",
+   "match": [
+    "청호나이스",
+    "청호"
+   ],
+   "phone": "1588-2290",
+   "come": [
+    "water-purifier",
+    "bidet",
+    "air-purifier"
+   ],
+   "about": "온라인 고객센터에서 A/S 방문을 예약합니다. 1588-2290에 전화해도 됩니다.",
+   "site": {
+    "label": "청호나이스 온라인 고객센터",
+    "url": "https://help.chungho.com/",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "daelim",
+   "name": "대림바스",
+   "match": [
+    "대림바스",
+    "대림"
+   ],
+   "phone": "1588-1952",
+   "come": [
+    "bidet"
+   ],
+   "about": "홈페이지에 산 지 1년 안에 시공이나 제품 문제로 고장 나면 무상이고, 쓰는 사람 잘못이면 출장비와 수리비가 나온다고 적혀 있습니다.",
+   "site": {
+    "label": "대림바스 A/S 서비스",
+    "url": "https://www.daelimbath.com/download/as_guide",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "philips",
+   "name": "필립스",
+   "match": [
+    "필립스",
+    "philips",
+    "라떼고",
+    "lattego",
+    "바리스티나"
+   ],
+   "phone": "080-600-6600",
+   "himart": [
+    "blender",
+    "air-fryer",
+    "coffee-machine",
+    "shaver",
+    "hair-dryer",
+    "cordless-vacuum"
+   ],
+   "about": "주방가전, 면도기, 헤어드라이어는 가까운 롯데하이마트에서 접수합니다. 필립스 고객센터(소비자 가전)는 080-600-6600입니다. 헤드폰이나 모니터는 파는 회사가 달라서 제품에 적힌 번호를 확인하세요.",
+   "site": {
+    "label": "필립스 고객 지원",
+    "url": "https://www.philips.co.kr/c-s/support",
+    "date": "2026-12-28"
+   },
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    },
+    {
+     "label": "필립스 고객센터 번호",
+     "url": "https://www.philips.co.kr/healthcare/about/customer-support/incenter",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "panasonic",
+   "name": "파나소닉",
+   "match": [
+    "파나소닉",
+    "panasonic",
+    "람대쉬"
+   ],
+   "himart": [
+    "shaver",
+    "hair-dryer",
+    "cordless-vacuum"
+   ],
+   "about": "면도기와 헤어드라이어는 가까운 롯데하이마트에서 접수합니다. 파나소닉 홈페이지는 확인하지 못했습니다.",
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "braun",
+   "name": "브라운",
+   "match": [
+    "브라운",
+    "braun"
+   ],
+   "only": [
+    "shaver",
+    "blender"
+   ],
+   "himart": [
+    "shaver",
+    "blender"
+   ],
+   "about": "면도기와 블렌더는 가까운 롯데하이마트에서 접수합니다. 브라운 홈페이지에서 서비스센터 목록은 찾지 못했습니다.",
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "ninja",
+   "name": "닌자",
+   "match": [
+    "닌자",
+    "ninja"
+   ],
+   "himart": [
+    "blender"
+   ],
+   "about": "블렌더는 가까운 롯데하이마트에서 공식 접수합니다. 에어프라이어도 받는지는 매장에 먼저 물어보세요.",
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "jmw",
+   "name": "JMW",
+   "match": [
+    "jmw"
+   ],
+   "himart": [
+    "hair-dryer"
+   ],
+   "about": "헤어드라이어는 가까운 롯데하이마트에서 접수합니다.",
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "unix",
+   "name": "유닉스",
+   "match": [
+    "유닉스",
+    "unix",
+    "un-a"
+   ],
+   "himart": [
+    "hair-dryer",
+    "shaver"
+   ],
+   "about": "헤어드라이어와 면도기는 가까운 롯데하이마트에서 접수합니다.",
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "vornado",
+   "name": "보네이도",
+   "match": [
+    "보네이도",
+    "vornado"
+   ],
+   "himart": [
+    "fan"
+   ],
+   "about": "선풍기는 가까운 롯데하이마트에서 접수합니다.",
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "hanil",
+   "name": "한일전기",
+   "match": [
+    "한일전기",
+    "한일 airx",
+    "한일 "
+   ],
+   "himart": [
+    "blender",
+    "fan",
+    "cordless-vacuum",
+    "air-fryer"
+   ],
+   "about": "블렌더, 선풍기, 청소기, 주방가전은 가까운 롯데하이마트에서 접수합니다.",
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "hp",
+   "name": "HP",
+   "match": [
+    "hp",
+    "휴렛팩커드"
+   ],
+   "himart": [
+    "laptop"
+   ],
+   "about": "노트북은 가까운 롯데하이마트에서 공식 접수합니다. 프린터와 데스크톱은 HP 홈페이지에서 찾아야 합니다.",
+   "site": {
+    "label": "HP 공인 서비스 센터 찾기",
+    "url": "https://support.hp.com/kr-ko/help/service-center",
+    "date": "2026-12-28"
+   },
+   "sources": [
+    {
+     "label": "롯데하이마트 가전 수리 접수",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "delonghi",
+   "name": "드롱기",
+   "match": [
+    "드롱기",
+    "de’longhi",
+    "de'longhi",
+    "delonghi"
+   ],
+   "phone": "080-848-8800",
+   "call": "전화 접수",
+   "tip": "080-848-8800, 평일 18시까지",
+   "about": "드롱기 공식 서비스 센터 전화는 080-848-8800입니다. 평일 9시부터 18시까지 받고 12시 30분부터 13시 30분까지 쉽니다. 카카오톡 @드롱기서비스로도 문의합니다.",
+   "site": {
+    "label": "드롱기 연락처",
+    "url": "https://www.delonghi.com/ko-kr/contact-us",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "midea",
+   "name": "마이디어",
+   "match": [
+    "마이디어",
+    "midea"
+   ],
+   "phone": "1833-9315",
+   "call": "전화 접수",
+   "tip": "1833-9315, 평일 18시까지",
+   "about": "마이디어 코리아 고객센터는 1833-9315입니다. 쿠팡에서 산 제품은 쿠팡 서비스센터 1577-2420에서 따로 받습니다.",
+   "site": {
+    "label": "마이디어 고객 지원",
+    "url": "https://www.midea.com/kr/support",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "tcl",
+   "name": "TCL",
+   "match": [
+    "tcl",
+    "아이팔콘"
+   ],
+   "phone": "1660-1870",
+   "call": "전화 접수",
+   "tip": "1660-1870",
+   "about": "TCL 코리아 공식 고객센터는 1660-1870입니다. 쿠팡에서 산 제품은 1577-2420에서 따로 받습니다.",
+   "site": {
+    "label": "TCL 고객지원",
+    "url": "https://www.tcl.com/kr/ko/support",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "novita",
+   "name": "노비타",
+   "match": [
+    "노비타",
+    "novita"
+   ],
+   "phone": "1588-6560",
+   "call": "온라인 신청",
+   "tip": "1588-6560에 전화해도 됨",
+   "about": "노비타 홈페이지에서 A/S를 신청합니다. 고객상담센터는 1588-6560, 9시부터 18시까지입니다.",
+   "site": {
+    "label": "노비타 A/S 신청",
+    "url": "https://www.novita.co.kr/customer-center/as-application-main",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "ceragem",
+   "name": "세라젬",
+   "match": [
+    "세라젬",
+    "ceragem",
+    "파우제"
+   ],
+   "phone": "1577-5570",
+   "call": "전화 접수",
+   "tip": "1577-5570",
+   "about": "세라젬 고객센터는 1577-5570입니다. 어르신 전용 번호 1522-4422가 따로 있습니다.",
+   "site": {
+    "label": "세라젬 고객 서비스",
+    "url": "https://www.ceragem.co.kr/aboutus/service.asp",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "cozyma",
+   "name": "코지마",
+   "match": [
+    "코지마",
+    "cozyma"
+   ],
+   "phone": "1588-8543",
+   "call": "전화 접수",
+   "tip": "1588-8543",
+   "about": "코지마 고객센터는 1588-8543입니다. 찾아가는 센터 목록은 찾지 못했습니다.",
+   "site": {
+    "label": "코지마",
+    "url": "https://www.cozyma.co.kr/",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "zigbang",
+   "name": "직방(삼성SDS)",
+   "match": [
+    "직방",
+    "삼성sds",
+    "삼성 sds",
+    "삼성 shp",
+    "삼성 스마트 도어락",
+    "삼성 스마트도어락",
+    "삼성 스마트도어록",
+    "삼성스마트도어록",
+    "samsung sds",
+    "shp-"
+   ],
+   "only": [
+    "door-lock"
+   ],
+   "phone": "1588-4141",
+   "call": "전화 접수",
+   "tip": "1588-4141",
+   "about": "삼성SDS 도어락은 이제 직방이 맡습니다. 고객센터는 1588-4141이고 카카오톡으로도 상담합니다.",
+   "site": {
+    "label": "직방 도어락 고객센터",
+    "url": "https://smarthome.zigbang.com/contact",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "abko",
+   "name": "앱코",
+   "match": [
+    "앱코",
+    "abko"
+   ],
+   "phone": "1644-0844",
+   "call": "온라인 접수",
+   "tip": "1644-0844에 전화해도 됨",
+   "about": "앱코 서비스 홈페이지에서 접수합니다. 키보드, 마우스, 헤드셋은 1644-0844입니다.",
+   "site": {
+    "label": "앱코 A/S 접수",
+    "url": "https://as.abko.co.kr/portal",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "garmin",
+   "name": "가민",
+   "match": [
+    "가민",
+    "garmin"
+   ],
+   "call": "온라인 접수",
+   "tip": "가민 지원 센터에서 접수",
+   "about": "가민 지원 센터에서 온라인으로 A/S를 접수합니다. 예상 비용도 거기서 볼 수 있습니다.",
+   "site": {
+    "label": "가민 지원 센터",
+    "url": "https://support.garmin.com/ko-KR/",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "jbl",
+   "name": "JBL",
+   "match": [
+    "jbl"
+   ],
+   "phone": "02-553-3494",
+   "call": "전화 접수",
+   "tip": "02-553-3494",
+   "about": "JBL 한국 홈페이지에 적힌 A/S 문의 번호는 02-553-3494입니다.",
+   "site": {
+    "label": "JBL 한국 홈페이지",
+    "url": "https://kr.jbl.com/",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "honda-auto",
    "name": "혼다",
    "match": [
     "혼다",
-    "honda",
-    "pcx"
+    "honda"
    ],
    "only": [
-    "motorcycle",
+    "compact-car",
     "sedan",
     "suv"
+   ]
+  },
+  {
+   "id": "marshall",
+   "name": "마샬",
+   "match": [
+    "마샬",
+    "marshall"
    ],
    "site": {
-    "label": "혼다 모터사이클 서비스 네트워크",
-    "url": "https://www.hondakorea.co.kr/motorcycle/service/ServiceNetworkInfo.do",
+    "label": "마샬 보증과 수리",
+    "url": "https://www.marshall.com/kr/ko/support/warranty",
     "date": "2026-12-28"
    }
   },
@@ -813,32 +1624,6 @@
    "site": {
     "label": "캐논 서비스 센터 안내",
     "url": "https://svc.kr.canon/servicerequest/visit_ci",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "hp",
-   "name": "HP",
-   "match": [
-    "hp",
-    "휴렛팩커드"
-   ],
-   "site": {
-    "label": "HP 공인 서비스 센터 찾기",
-    "url": "https://support.hp.com/kr-ko/help/service-center",
-    "date": "2026-12-28"
-   }
-  },
-  {
-   "id": "tefal",
-   "name": "테팔",
-   "match": [
-    "테팔",
-    "tefal"
-   ],
-   "site": {
-    "label": "테팔 서비스 센터 찾기",
-    "url": "https://www.tefal.co.kr/consumer-services/warranty-and-repairs/repairers",
     "date": "2026-12-28"
    }
   },
@@ -861,37 +1646,6 @@
    }
   },
   {
-   "id": "philips",
-   "name": "필립스",
-   "match": [
-    "필립스",
-    "philips",
-    "라떼고",
-    "lattego",
-    "바리스티나"
-   ]
-  },
-  {
-   "id": "carrier",
-   "name": "캐리어",
-   "match": [
-    "캐리어",
-    "carrier"
-   ]
-  },
-  {
-   "id": "lenovo",
-   "name": "레노버",
-   "match": [
-    "레노버",
-    "lenovo",
-    "thinkpad",
-    "씽크패드",
-    "아이디어패드",
-    "ideapad"
-   ]
-  },
-  {
    "id": "anker",
    "name": "앤커",
    "match": [
@@ -903,67 +1657,10 @@
    ]
   },
   {
-   "id": "inic",
-   "name": "아이닉",
-   "match": [
-    "아이닉"
-   ]
-  },
-  {
    "id": "hansung",
    "name": "한성컴퓨터",
    "match": [
     "한성"
-   ]
-  },
-  {
-   "id": "midea",
-   "name": "마이디어",
-   "match": [
-    "마이디어",
-    "midea"
-   ]
-  },
-  {
-   "id": "bose",
-   "name": "보스",
-   "match": [
-    "보스",
-    "bose"
-   ]
-  },
-  {
-   "id": "skmagic",
-   "name": "SK매직",
-   "match": [
-    "sk매직",
-    "sk magic",
-    "sk인텔릭스"
-   ]
-  },
-  {
-   "id": "panasonic",
-   "name": "파나소닉",
-   "match": [
-    "파나소닉",
-    "panasonic",
-    "람대쉬"
-   ]
-  },
-  {
-   "id": "minix",
-   "name": "미닉스",
-   "match": [
-    "미닉스",
-    "minix"
-   ]
-  },
-  {
-   "id": "ninja",
-   "name": "닌자",
-   "match": [
-    "닌자",
-    "ninja"
    ]
   },
   {
@@ -979,29 +1676,6 @@
    "name": "쿠잉",
    "match": [
     "쿠잉"
-   ]
-  },
-  {
-   "id": "chevrolet",
-   "name": "쉐보레",
-   "match": [
-    "쉐보레",
-    "chevrolet",
-    "트레일블레이저"
-   ],
-   "only": [
-    "compact-car",
-    "sedan",
-    "suv",
-    "electric-car"
-   ]
-  },
-  {
-   "id": "abko",
-   "name": "앱코",
-   "match": [
-    "앱코",
-    "abko"
    ]
   },
   {
@@ -1042,83 +1716,10 @@
    ]
   },
   {
-   "id": "jbl",
-   "name": "JBL",
-   "match": [
-    "jbl"
-   ]
-  },
-  {
-   "id": "ilwol",
-   "name": "일월",
-   "match": [
-    "일월"
-   ]
-  },
-  {
-   "id": "cozyma",
-   "name": "코지마",
-   "match": [
-    "코지마",
-    "cozyma"
-   ]
-  },
-  {
-   "id": "braun",
-   "name": "브라운",
-   "match": [
-    "브라운",
-    "braun"
-   ],
-   "only": [
-    "shaver"
-   ]
-  },
-  {
-   "id": "steamboy",
-   "name": "스팀보이",
-   "match": [
-    "스팀보이"
-   ]
-  },
-  {
-   "id": "novita",
-   "name": "노비타",
-   "match": [
-    "노비타",
-    "novita"
-   ]
-  },
-  {
-   "id": "delonghi",
-   "name": "드롱기",
-   "match": [
-    "드롱기",
-    "de’longhi",
-    "de'longhi",
-    "delonghi"
-   ]
-  },
-  {
-   "id": "garmin",
-   "name": "가민",
-   "match": [
-    "가민",
-    "garmin"
-   ]
-  },
-  {
    "id": "qcy",
    "name": "QCY",
    "match": [
     "qcy"
-   ]
-  },
-  {
-   "id": "jmw",
-   "name": "JMW",
-   "match": [
-    "jmw"
    ]
   },
   {
@@ -1134,24 +1735,6 @@
    "match": [
     "게이트맨",
     "gateman"
-   ]
-  },
-  {
-   "id": "zigbang",
-   "name": "직방(삼성SDS)",
-   "match": [
-    "직방",
-    "삼성sds",
-    "삼성 sds",
-    "삼성 shp",
-    "삼성 스마트 도어락",
-    "삼성 스마트도어락",
-    "삼성 스마트도어록",
-    "samsung sds",
-    "shp-"
-   ],
-   "only": [
-    "door-lock"
    ]
   },
   {
@@ -1172,53 +1755,11 @@
    ]
   },
   {
-   "id": "ceragem",
-   "name": "세라젬",
-   "match": [
-    "세라젬",
-    "ceragem",
-    "파우제"
-   ]
-  },
-  {
-   "id": "chungho",
-   "name": "청호나이스",
-   "match": [
-    "청호나이스",
-    "청호"
-   ]
-  },
-  {
-   "id": "unix",
-   "name": "유닉스",
-   "match": [
-    "유닉스",
-    "unix",
-    "un-a"
-   ]
-  },
-  {
-   "id": "asus",
-   "name": "ASUS",
-   "match": [
-    "asus",
-    "에이수스"
-   ]
-  },
-  {
    "id": "brita",
    "name": "브리타",
    "match": [
     "브리타",
     "brita"
-   ]
-  },
-  {
-   "id": "marshall",
-   "name": "마샬",
-   "match": [
-    "마샬",
-    "marshall"
    ]
   },
   {
@@ -1234,14 +1775,6 @@
    "name": "블루밍",
    "match": [
     "블루밍"
-   ]
-  },
-  {
-   "id": "daelim",
-   "name": "대림바스",
-   "match": [
-    "대림바스",
-    "대림"
    ]
   },
   {
@@ -1337,14 +1870,6 @@
    ]
   },
   {
-   "id": "vornado",
-   "name": "보네이도",
-   "match": [
-    "보네이도",
-    "vornado"
-   ]
-  },
-  {
    "id": "rinkle",
    "name": "린클",
    "match": [
@@ -1364,14 +1889,6 @@
    "match": [
     "하이센스",
     "hisense"
-   ]
-  },
-  {
-   "id": "tcl",
-   "name": "TCL",
-   "match": [
-    "tcl",
-    "아이팔콘"
    ]
   },
   {
@@ -1467,22 +1984,6 @@
    "name": "디앤에이모터스",
    "match": [
     "디앤에이모터스"
-   ]
-  },
-  {
-   "id": "logitech",
-   "name": "로지텍",
-   "match": [
-    "로지텍",
-    "logitech",
-    "lift",
-    "mx vertical"
-   ],
-   "only": [
-    "mouse",
-    "keyboard",
-    "headphones",
-    "speaker"
    ]
   },
   {
@@ -1636,15 +2137,6 @@
    "name": "한일의료기",
    "match": [
     "한일의료기"
-   ]
-  },
-  {
-   "id": "hanil",
-   "name": "한일전기",
-   "match": [
-    "한일전기",
-    "한일 airx",
-    "한일 "
    ]
   },
   {

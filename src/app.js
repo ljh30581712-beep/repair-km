@@ -1,5 +1,5 @@
 // 제품 고르기, 동네 찾기, 거리 다시 재기, 복사, 내 제품 저장. 라이브러리 없이 쓴다.
-import { areaRowHtml, areaTableRow, distance, kmParts, kmText, nearest, overSea, rowHtml, unpack, usable } from './sign.js';
+import { areaRowHtml, areaTableRow, distance, kmParts, kmText, nearest, overSea, rowHtml, unpack, usable, withAlt } from './sign.js';
 
 const html = document.documentElement;
 const ROOT = html.dataset.root || './';
@@ -183,12 +183,12 @@ async function drawSign(product, from, area) {
   const ol = $('ol', sign);
   const wait = setTimeout(() => { if (my === signTurn) ol.replaceChildren(make('li', { className: 'row say', textContent: '거리를 재는 중입니다.' })); }, 250);
   try {
-    const need = [...new Set(product.rows.filter((r) => r.state === 'km').map((r) => r.file))];
+    const need = [...new Set(product.rows.filter((r) => r.state === 'km').flatMap((r) => (r.alt ? [r.file, 'himart'] : [r.file])))];
     const got = new Map(await Promise.all(need.map(async (f) => [f, await loadPlaces(f)])));
     if (my !== signTurn) return;
     ol.innerHTML = product.rows.map((row, i) => {
       const [h] = row.state === 'km' ? nearest(from, usable(got.get(row.file), row)) : [];
-      const hit = h ? { ...h, sea: overSea(area, h.place) } : null;
+      const hit = h ? withAlt({ ...h, sea: overSea(area, h.place) }, row.alt ? nearest(from, got.get('himart'))[0] : null) : null;
       return rowHtml(row, i, { hit, total: product.total, brandHref: (r) => pageOf(`brand/${r.id}`, from.code), entityHref });
     }).join('');
     $$('.far', ol).forEach((el) => el.classList.add('turn'));
@@ -236,19 +236,6 @@ if (own) {
   keep.set('product', own.id);
   productSelect?.addEventListener('change', () => { location.href = pageOf(productSelect.value, town?.code ?? ''); });
   document.addEventListener('town', (e) => { signHead(''); drawSign(own, e.detail, e.detail.area); });
-  const shops = $('#himart');
-  if (shops) {
-    document.addEventListener('town', async ({ detail }) => {
-      try {
-        nearest(detail, await loadPlaces('himart'), 3).forEach(({ place }, i) => {
-          const li = shops.children[i];
-          $('b', li).textContent = `하이마트 ${place.name}`;
-          $('.a', li).textContent = place.addr;
-          $('a', li).href = `https://map.naver.com/p/search/${encodeURIComponent(place.addr)}`;
-        });
-      } catch { /* 처음에 보여 준 목록을 그대로 둔다 */ }
-    });
-  }
 }
 
 /* 긴 목록은 열 곳만 보여 주고 나머지는 눌러서 편다 */

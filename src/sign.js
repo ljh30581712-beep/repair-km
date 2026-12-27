@@ -25,20 +25,24 @@ const island = (addr) => /^제주/.test(addr);
 // 제주와 육지 사이, 울릉도에서는 배나 비행기를 타야 한다.
 export const overSea = (area, place) => island(area) !== island(place.addr) || (/울릉군/.test(area) && !/울릉군/.test(place.addr));
 
+// 하이마트에도 맡길 수 있는 브랜드는 그쪽이 훨씬 가까울 때만 같이 알려 준다.
+export const withAlt = (hit, alt) => (hit && alt && alt.km + 3 < hit.km ? { ...hit, alt } : hit);
+
 const TAG_NOTE = { drop: '접수만 받는 곳', nohv: '고전압 배터리는 못 고침' };
 export const placeNote = (place) => place.tags.map((t) => TAG_NOTE[t]).find(Boolean) ?? '';
 
 export function farHtml(row, hit) {
   if (hit) {
     const [n, unit] = kmParts(hit.km);
-    return `<span class="place">${esc(hit.place.label)}${hit.sea ? '(바다 건너)' : ''}</span><span class="num">${n}</span><span class="unit">${unit}</span>`;
+    return `<span class="place">${esc(hit.place.label)}${row.via ? ' 접수' : ''}${hit.sea ? '(바다 건너)' : ''}</span><span class="num">${n}</span><span class="unit">${unit}</span>`;
   }
   return `<span class="tag ${row.state === 'come' ? 'good' : row.state === 'none' ? 'dim' : ''}">${esc(row.word)}</span>`;
 }
 
-export function underHtml(row, hit) {
+export function underHtml(row, hit, brandHref) {
   if (row.state === 'none') return `<a href="${esc(row.find.url)}">${esc(row.find.label)}</a>`;
   if (!hit) return `<span>${esc(row.tip ?? '')}</span>`;
+  if (hit.alt) return `<span>${esc(hit.place.name)}. <a href="${brandHref({ id: 'himart' })}">하이마트(${kmText(hit.alt.km).replace(' 안', '')})</a>에도 맡김</span>`;
   const say = placeNote(hit.place) || row.tip || (row.also ? '집으로도 옴' : '');
   return `<span>${esc(hit.place.name)}${say ? `. ${esc(say)}` : ''}</span>`;
 }
@@ -50,7 +54,7 @@ export function rowHtml(row, i, { hit, total, brandHref, entityHref }) {
 <span class="shield"><span class="sr">AI 답에 많이 나온 순서 </span>${i + 1}</span>
 <div class="who">${row.page ? `<a href="${brandHref(row)}">${name}</a>` : name}</div>
 <div class="far">${farHtml(row, hit)}</div>
-<div class="under">${underHtml(row, hit)}<a href="${entityHref(row)}" title="GenRank.com에서 보기">AI 답 ${total}개 중 ${row.count}개</a></div>
+<div class="under">${underHtml(row, hit, brandHref)}<a href="${entityHref(row)}" title="GenRank.com에서 보기">AI 답 ${total}개 중 ${row.count}개</a></div>
 </li>`;
 }
 
