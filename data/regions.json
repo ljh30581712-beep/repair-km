@@ -1,0 +1,2562 @@
+[
+{
+"code": "11110",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "종로구",
+"path": "seoul/jongno-gu",
+"rep": "1111060000",
+"la": 37.5814,
+"lo": 126.9902
+},
+{
+"code": "11140",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "중구",
+"path": "seoul/jung-gu",
+"rep": "1114058000",
+"la": 37.5604,
+"lo": 127.0005
+},
+{
+"code": "11170",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "용산구",
+"path": "seoul/yongsan-gu",
+"rep": "1117052000",
+"la": 37.5348,
+"lo": 126.9764
+},
+{
+"code": "11200",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "성동구",
+"path": "seoul/seongdong-gu",
+"rep": "1120058000",
+"la": 37.5527,
+"lo": 127.0386
+},
+{
+"code": "11215",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "광진구",
+"path": "seoul/gwangjin-gu",
+"rep": "1121578000",
+"la": 37.5471,
+"lo": 127.0831
+},
+{
+"code": "11230",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "동대문구",
+"path": "seoul/dongdaemun-gu",
+"rep": "1123056000",
+"la": 37.5826,
+"lo": 127.0548
+},
+{
+"code": "11260",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "중랑구",
+"path": "seoul/jungnang-gu",
+"rep": "1126059000",
+"la": 37.596,
+"lo": 127.0887
+},
+{
+"code": "11290",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "성북구",
+"path": "seoul/seongbuk-gu",
+"rep": "1129058000",
+"la": 37.6031,
+"lo": 127.0248
+},
+{
+"code": "11305",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "강북구",
+"path": "seoul/gangbuk-gu",
+"rep": "1130553500",
+"la": 37.6316,
+"lo": 127.0215
+},
+{
+"code": "11320",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "도봉구",
+"path": "seoul/dobong-gu",
+"rep": "1132067000",
+"la": 37.658,
+"lo": 127.0362
+},
+{
+"code": "11350",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "노원구",
+"path": "seoul/nowon-gu",
+"rep": "1135062100",
+"la": 37.649,
+"lo": 127.0689
+},
+{
+"code": "11380",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "은평구",
+"path": "seoul/eunpyeong-gu",
+"rep": "1138062500",
+"la": 37.6061,
+"lo": 126.9187
+},
+{
+"code": "11410",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "서대문구",
+"path": "seoul/seodaemun-gu",
+"rep": "1141061500",
+"la": 37.5771,
+"lo": 126.938
+},
+{
+"code": "11440",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "마포구",
+"path": "seoul/mapo-gu",
+"rep": "1144066000",
+"la": 37.5533,
+"lo": 126.9249
+},
+{
+"code": "11470",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "양천구",
+"path": "seoul/yangcheon-gu",
+"rep": "1147065000",
+"la": 37.5263,
+"lo": 126.8544
+},
+{
+"code": "11500",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "강서구",
+"path": "seoul/gangseo-gu",
+"rep": "1150061500",
+"la": 37.5541,
+"lo": 126.8412
+},
+{
+"code": "11530",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "구로구",
+"path": "seoul/guro-gu",
+"rep": "1153075000",
+"la": 37.4943,
+"lo": 126.8629
+},
+{
+"code": "11545",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "금천구",
+"path": "seoul/geumcheon-gu",
+"rep": "1154562000",
+"la": 37.4603,
+"lo": 126.9036
+},
+{
+"code": "11560",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "영등포구",
+"path": "seoul/yeongdeungpo-gu",
+"rep": "1156051500",
+"la": 37.5128,
+"lo": 126.9054
+},
+{
+"code": "11590",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "동작구",
+"path": "seoul/dongjak-gu",
+"rep": "1159053000",
+"la": 37.4966,
+"lo": 126.9492
+},
+{
+"code": "11620",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "관악구",
+"path": "seoul/gwanak-gu",
+"rep": "1162066500",
+"la": 37.4768,
+"lo": 126.9396
+},
+{
+"code": "11650",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "서초구",
+"path": "seoul/seocho-gu",
+"rep": "1165053000",
+"la": 37.4888,
+"lo": 127.0108
+},
+{
+"code": "11680",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "강남구",
+"path": "seoul/gangnam-gu",
+"rep": "1168063000",
+"la": 37.499,
+"lo": 127.0576
+},
+{
+"code": "11710",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "송파구",
+"path": "seoul/songpa-gu",
+"rep": "1171059000",
+"la": 37.5043,
+"lo": 127.117
+},
+{
+"code": "11740",
+"sido": "서울",
+"sidoFull": "서울특별시",
+"name": "강동구",
+"path": "seoul/gangdong-gu",
+"rep": "1174053000",
+"la": 37.5465,
+"lo": 127.1443
+},
+{
+"code": "28125",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "제물포구",
+"path": "incheon/jemulpo-gu",
+"rep": "2812555000",
+"la": 37.4739,
+"lo": 126.634
+},
+{
+"code": "28155",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "영종구",
+"path": "incheon/yeongjong-gu",
+"rep": "2815555000",
+"la": 37.4803,
+"lo": 126.4999
+},
+{
+"code": "28177",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "미추홀구",
+"path": "incheon/michuhol-gu",
+"rep": "2817763000",
+"la": 37.4544,
+"lo": 126.6679
+},
+{
+"code": "28185",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "연수구",
+"path": "incheon/yeonsu-gu",
+"rep": "2818578000",
+"la": 37.4092,
+"lo": 126.6603
+},
+{
+"code": "28200",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "남동구",
+"path": "incheon/namdong-gu",
+"rep": "2820052200",
+"la": 37.4455,
+"lo": 126.7225
+},
+{
+"code": "28237",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "부평구",
+"path": "incheon/bupyeong-gu",
+"rep": "2823751000",
+"la": 37.4975,
+"lo": 126.7209
+},
+{
+"code": "28245",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "계양구",
+"path": "incheon/gyeyang-gu",
+"rep": "2824561300",
+"la": 37.5426,
+"lo": 126.7291
+},
+{
+"code": "28275",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "서해구",
+"path": "incheon/seohae-gu",
+"rep": "2827555000",
+"la": 37.5172,
+"lo": 126.6652
+},
+{
+"code": "28290",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "검단구",
+"path": "incheon/geomdan-gu",
+"rep": "2829056000",
+"la": 37.5962,
+"lo": 126.6774
+},
+{
+"code": "28710",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "강화군",
+"path": "incheon/ganghwa-gun",
+"rep": "2871025000",
+"la": 37.7146,
+"lo": 126.4026
+},
+{
+"code": "28720",
+"sido": "인천",
+"sidoFull": "인천광역시",
+"name": "옹진군",
+"path": "incheon/ongjin-gun",
+"rep": "2872038000",
+"la": 37.5291,
+"lo": 125.7765
+},
+{
+"code": "41111",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "수원시 장안구",
+"path": "gyeonggi/suwon-jangan-gu",
+"rep": "4111159100",
+"la": 37.3047,
+"lo": 127.0003
+},
+{
+"code": "41113",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "수원시 권선구",
+"path": "gyeonggi/suwon-gwonseon-gu",
+"rep": "4111356000",
+"la": 37.2608,
+"lo": 126.9908
+},
+{
+"code": "41115",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "수원시 팔달구",
+"path": "gyeonggi/suwon-paldal-gu",
+"rep": "4111574000",
+"la": 37.2776,
+"lo": 127.0159
+},
+{
+"code": "41117",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "수원시 영통구",
+"path": "gyeonggi/suwon-yeongtong-gu",
+"rep": "4111754000",
+"la": 37.2639,
+"lo": 127.0567
+},
+{
+"code": "41131",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "성남시 수정구",
+"path": "gyeonggi/seongnam-sujeong-gu",
+"rep": "4113156000",
+"la": 37.4465,
+"lo": 127.1324
+},
+{
+"code": "41133",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "성남시 중원구",
+"path": "gyeonggi/seongnam-jungwon-gu",
+"rep": "4113359000",
+"la": 37.4401,
+"lo": 127.1608
+},
+{
+"code": "41135",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "성남시 분당구",
+"path": "gyeonggi/seongnam-bundang-gu",
+"rep": "4113552000",
+"la": 37.3793,
+"lo": 127.1182
+},
+{
+"code": "41150",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "의정부시",
+"path": "gyeonggi/uijeongbu-si",
+"rep": "4115056700",
+"la": 37.7367,
+"lo": 127.06
+},
+{
+"code": "41171",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "안양시 만안구",
+"path": "gyeonggi/anyang-manan-gu",
+"rep": "4117153000",
+"la": 37.3992,
+"lo": 126.9159
+},
+{
+"code": "41173",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "안양시 동안구",
+"path": "gyeonggi/anyang-dongan-gu",
+"rep": "4117361000",
+"la": 37.3914,
+"lo": 126.9564
+},
+{
+"code": "41210",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "광명시",
+"path": "gyeonggi/gwangmyeong-si",
+"rep": "4121063200",
+"la": 37.4652,
+"lo": 126.8655
+},
+{
+"code": "41220",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "평택시",
+"path": "gyeonggi/pyeongtaek-si",
+"rep": "4122053500",
+"la": 37.0341,
+"lo": 127.082
+},
+{
+"code": "41250",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "동두천시",
+"path": "gyeonggi/dongducheon-si",
+"rep": "4125051000",
+"la": 37.9092,
+"lo": 127.0651
+},
+{
+"code": "41271",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "안산시 상록구",
+"path": "gyeonggi/ansan-sangnok-gu",
+"rep": "4127151500",
+"la": 37.3111,
+"lo": 126.862
+},
+{
+"code": "41273",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "안산시 단원구",
+"path": "gyeonggi/ansan-danwon-gu",
+"rep": "4127355500",
+"la": 37.3216,
+"lo": 126.7886
+},
+{
+"code": "41281",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "고양시 덕양구",
+"path": "gyeonggi/goyang-deogyang-gu",
+"rep": "4128153000",
+"la": 37.6421,
+"lo": 126.8585
+},
+{
+"code": "41285",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "고양시 일산동구",
+"path": "gyeonggi/goyang-ilsandong-gu",
+"rep": "4128556000",
+"la": 37.666,
+"lo": 126.7877
+},
+{
+"code": "41287",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "고양시 일산서구",
+"path": "gyeonggi/goyang-ilsanseo-gu",
+"rep": "4128757000",
+"la": 37.6829,
+"lo": 126.753
+},
+{
+"code": "41290",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "과천시",
+"path": "gyeonggi/gwacheon-si",
+"rep": "4129053000",
+"la": 37.4293,
+"lo": 126.9948
+},
+{
+"code": "41310",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "구리시",
+"path": "gyeonggi/guri-si",
+"rep": "4131053000",
+"la": 37.6006,
+"lo": 127.1345
+},
+{
+"code": "41360",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "남양주시",
+"path": "gyeonggi/namyangju-si",
+"rep": "4136053000",
+"la": 37.6338,
+"lo": 127.1899
+},
+{
+"code": "41370",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "오산시",
+"path": "gyeonggi/osan-si",
+"rep": "4137053000",
+"la": 37.1576,
+"lo": 127.0604
+},
+{
+"code": "41390",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "시흥시",
+"path": "gyeonggi/siheung-si",
+"rep": "4139058200",
+"la": 37.3816,
+"lo": 126.77
+},
+{
+"code": "41410",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "군포시",
+"path": "gyeonggi/gunpo-si",
+"rep": "4141058000",
+"la": 37.3543,
+"lo": 126.9303
+},
+{
+"code": "41430",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "의왕시",
+"path": "gyeonggi/uiwang-si",
+"rep": "4143053000",
+"la": 37.3625,
+"lo": 126.9824
+},
+{
+"code": "41450",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "하남시",
+"path": "gyeonggi/hanam-si",
+"rep": "4145054000",
+"la": 37.5333,
+"lo": 127.1934
+},
+{
+"code": "41461",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "용인시 처인구",
+"path": "gyeonggi/yongin-cheoin-gu",
+"rep": "4146151000",
+"la": 37.2366,
+"lo": 127.2046
+},
+{
+"code": "41463",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "용인시 기흥구",
+"path": "gyeonggi/yongin-giheung-gu",
+"rep": "4146352000",
+"la": 37.2715,
+"lo": 127.1219
+},
+{
+"code": "41465",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "용인시 수지구",
+"path": "gyeonggi/yongin-suji-gu",
+"rep": "4146552000",
+"la": 37.323,
+"lo": 127.087
+},
+{
+"code": "41480",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "파주시",
+"path": "gyeonggi/paju-si",
+"rep": "4148055000",
+"la": 37.7364,
+"lo": 126.7478
+},
+{
+"code": "41500",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "이천시",
+"path": "gyeonggi/icheon-si",
+"rep": "4150051000",
+"la": 37.2762,
+"lo": 127.4429
+},
+{
+"code": "41550",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "안성시",
+"path": "gyeonggi/anseong-si",
+"rep": "4155051000",
+"la": 37.0079,
+"lo": 127.2709
+},
+{
+"code": "41570",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "김포시",
+"path": "gyeonggi/gimpo-si",
+"rep": "4157056000",
+"la": 37.636,
+"lo": 126.6821
+},
+{
+"code": "41593",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "화성시 효행구",
+"path": "gyeonggi/hwaseong-hyohaeng-gu",
+"rep": "4159351000",
+"la": 37.2242,
+"lo": 126.9886
+},
+{
+"code": "41591",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "화성시 만세구",
+"path": "gyeonggi/hwaseong-manse-gu",
+"rep": "4159151000",
+"la": 37.282,
+"lo": 126.8196
+},
+{
+"code": "41597",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "화성시 동탄구",
+"path": "gyeonggi/hwaseong-dongtan-gu",
+"rep": "4159756000",
+"la": 37.1897,
+"lo": 127.0992
+},
+{
+"code": "41595",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "화성시 병점구",
+"path": "gyeonggi/hwaseong-byeongjeom-gu",
+"rep": "4159551000",
+"la": 37.2138,
+"lo": 127.0371
+},
+{
+"code": "41610",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "광주시",
+"path": "gyeonggi/gwangju-si",
+"rep": "4161057000",
+"la": 37.3889,
+"lo": 127.2249
+},
+{
+"code": "41630",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "양주시",
+"path": "gyeonggi/yangju-si",
+"rep": "4163055000",
+"la": 37.8201,
+"lo": 127.0719
+},
+{
+"code": "41650",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "포천시",
+"path": "gyeonggi/pocheon-si",
+"rep": "4165051000",
+"la": 37.8777,
+"lo": 127.1642
+},
+{
+"code": "41670",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "여주시",
+"path": "gyeonggi/yeoju-si",
+"rep": "4167052000",
+"la": 37.2838,
+"lo": 127.6393
+},
+{
+"code": "41800",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "연천군",
+"path": "gyeonggi/yeoncheon-gun",
+"rep": "4180025000",
+"la": 38.0706,
+"lo": 127.0079
+},
+{
+"code": "41820",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "가평군",
+"path": "gyeonggi/gapyeong-gun",
+"rep": "4182025000",
+"la": 37.8022,
+"lo": 127.4368
+},
+{
+"code": "41830",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "양평군",
+"path": "gyeonggi/yangpyeong-gun",
+"rep": "4183025000",
+"la": 37.509,
+"lo": 127.5486
+},
+{
+"code": "41192",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "부천시 원미구",
+"path": "gyeonggi/bucheon-wonmi-gu",
+"rep": "4119264000",
+"la": 37.4974,
+"lo": 126.7774
+},
+{
+"code": "41194",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "부천시 소사구",
+"path": "gyeonggi/bucheon-sosa-gu",
+"rep": "4119453000",
+"la": 37.4764,
+"lo": 126.793
+},
+{
+"code": "41196",
+"sido": "경기",
+"sidoFull": "경기도",
+"name": "부천시 오정구",
+"path": "gyeonggi/bucheon-ojeong-gu",
+"rep": "4119653000",
+"la": 37.5275,
+"lo": 126.7995
+},
+{
+"code": "51110",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "춘천시",
+"path": "gangwon/chuncheon-si",
+"rep": "5111053000",
+"la": 37.8769,
+"lo": 127.7333
+},
+{
+"code": "51130",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "원주시",
+"path": "gangwon/wonju-si",
+"rep": "5113052000",
+"la": 37.3481,
+"lo": 127.953
+},
+{
+"code": "51150",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "강릉시",
+"path": "gangwon/gangneung-si",
+"rep": "5115054000",
+"la": 37.7634,
+"lo": 128.9001
+},
+{
+"code": "51170",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "동해시",
+"path": "gangwon/donghae-si",
+"rep": "5117051000",
+"la": 37.5245,
+"lo": 129.0917
+},
+{
+"code": "51190",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "태백시",
+"path": "gangwon/taebaek-si",
+"rep": "5119051500",
+"la": 37.1465,
+"lo": 128.9969
+},
+{
+"code": "51210",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "속초시",
+"path": "gangwon/sokcho-si",
+"rep": "5121056000",
+"la": 38.1968,
+"lo": 128.5661
+},
+{
+"code": "51230",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "삼척시",
+"path": "gangwon/samcheok-si",
+"rep": "5123054000",
+"la": 37.4369,
+"lo": 129.1583
+},
+{
+"code": "51720",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "홍천군",
+"path": "gangwon/hongcheon-gun",
+"rep": "5172025000",
+"la": 37.7301,
+"lo": 127.9848
+},
+{
+"code": "51730",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "횡성군",
+"path": "gangwon/hoengseong-gun",
+"rep": "5173025000",
+"la": 37.5,
+"lo": 128.0765
+},
+{
+"code": "51750",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "영월군",
+"path": "gangwon/yeongwol-gun",
+"rep": "5175025000",
+"la": 37.2079,
+"lo": 128.4801
+},
+{
+"code": "51760",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "평창군",
+"path": "gangwon/pyeongchang-gun",
+"rep": "5176025000",
+"la": 37.528,
+"lo": 128.465
+},
+{
+"code": "51770",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "정선군",
+"path": "gangwon/jeongseon-gun",
+"rep": "5177025000",
+"la": 37.3441,
+"lo": 128.7489
+},
+{
+"code": "51780",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "철원군",
+"path": "gangwon/cheorwon-gun",
+"rep": "5178025000",
+"la": 38.2441,
+"lo": 127.3566
+},
+{
+"code": "51790",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "화천군",
+"path": "gangwon/hwacheon-gun",
+"rep": "5179025000",
+"la": 38.1295,
+"lo": 127.6756
+},
+{
+"code": "51800",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "양구군",
+"path": "gangwon/yanggu-gun",
+"rep": "5180025000",
+"la": 38.1927,
+"lo": 128.021
+},
+{
+"code": "51810",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "인제군",
+"path": "gangwon/inje-gun",
+"rep": "5181025000",
+"la": 38.055,
+"lo": 128.2578
+},
+{
+"code": "51820",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "고성군",
+"path": "gangwon/goseong-gun",
+"rep": "5182025000",
+"la": 38.3757,
+"lo": 128.4183
+},
+{
+"code": "51830",
+"sido": "강원",
+"sidoFull": "강원특별자치도",
+"name": "양양군",
+"path": "gangwon/yangyang-gun",
+"rep": "5183025000",
+"la": 38.0285,
+"lo": 128.621
+},
+{
+"code": "30110",
+"sido": "대전",
+"sidoFull": "대전광역시",
+"name": "동구",
+"path": "daejeon/dong-gu",
+"rep": "3011058500",
+"la": 36.3319,
+"lo": 127.4487
+},
+{
+"code": "30140",
+"sido": "대전",
+"sidoFull": "대전광역시",
+"name": "중구",
+"path": "daejeon/jung-gu",
+"rep": "3014072000",
+"la": 36.3171,
+"lo": 127.4124
+},
+{
+"code": "30170",
+"sido": "대전",
+"sidoFull": "대전광역시",
+"name": "서구",
+"path": "daejeon/seo-gu",
+"rep": "3017054000",
+"la": 36.3288,
+"lo": 127.3703
+},
+{
+"code": "30200",
+"sido": "대전",
+"sidoFull": "대전광역시",
+"name": "유성구",
+"path": "daejeon/yuseong-gu",
+"rep": "3020054000",
+"la": 36.376,
+"lo": 127.337
+},
+{
+"code": "30230",
+"sido": "대전",
+"sidoFull": "대전광역시",
+"name": "대덕구",
+"path": "daejeon/daedeok-gu",
+"rep": "3023052500",
+"la": 36.3935,
+"lo": 127.4304
+},
+{
+"code": "36110",
+"sido": "세종",
+"sidoFull": "세종특별자치시",
+"name": "세종시",
+"path": "sejong/sejong-si",
+"rep": "3611052300",
+"la": 36.4989,
+"lo": 127.2706
+},
+{
+"code": "44131",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "천안시 동남구",
+"path": "chungnam/cheonan-dongnam-gu",
+"rep": "4413154000",
+"la": 36.8032,
+"lo": 127.1543
+},
+{
+"code": "44133",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "천안시 서북구",
+"path": "chungnam/cheonan-seobuk-gu",
+"rep": "4413355000",
+"la": 36.818,
+"lo": 127.1253
+},
+{
+"code": "44150",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "공주시",
+"path": "chungnam/gongju-si",
+"rep": "4415051000",
+"la": 36.4533,
+"lo": 127.132
+},
+{
+"code": "44180",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "보령시",
+"path": "chungnam/boryeong-si",
+"rep": "4418052500",
+"la": 36.3475,
+"lo": 126.5931
+},
+{
+"code": "44200",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "아산시",
+"path": "chungnam/asan-si",
+"rep": "4420058000",
+"la": 36.7752,
+"lo": 127.0004
+},
+{
+"code": "44210",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "서산시",
+"path": "chungnam/seosan-si",
+"rep": "4421053500",
+"la": 36.7756,
+"lo": 126.4626
+},
+{
+"code": "44230",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "논산시",
+"path": "chungnam/nonsan-si",
+"rep": "4423051000",
+"la": 36.194,
+"lo": 127.0906
+},
+{
+"code": "44250",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "계룡시",
+"path": "chungnam/gyeryong-si",
+"rep": "4425051000",
+"la": 36.2718,
+"lo": 127.2511
+},
+{
+"code": "44270",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "당진시",
+"path": "chungnam/dangjin-si",
+"rep": "4427051000",
+"la": 36.8868,
+"lo": 126.642
+},
+{
+"code": "44710",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "금산군",
+"path": "chungnam/geumsan-gun",
+"rep": "4471025000",
+"la": 36.1227,
+"lo": 127.4827
+},
+{
+"code": "44760",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "부여군",
+"path": "chungnam/buyeo-gun",
+"rep": "4476025000",
+"la": 36.2359,
+"lo": 126.8556
+},
+{
+"code": "44770",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "서천군",
+"path": "chungnam/seocheon-gun",
+"rep": "4477025300",
+"la": 36.1035,
+"lo": 126.7109
+},
+{
+"code": "44790",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "청양군",
+"path": "chungnam/cheongyang-gun",
+"rep": "4479025000",
+"la": 36.4307,
+"lo": 126.8534
+},
+{
+"code": "44800",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "홍성군",
+"path": "chungnam/hongseong-gun",
+"rep": "4480025000",
+"la": 36.5683,
+"lo": 126.629
+},
+{
+"code": "44810",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "예산군",
+"path": "chungnam/yesan-gun",
+"rep": "4481025000",
+"la": 36.6769,
+"lo": 126.7811
+},
+{
+"code": "44825",
+"sido": "충남",
+"sidoFull": "충청남도",
+"name": "태안군",
+"path": "chungnam/taean-gun",
+"rep": "4482525000",
+"la": 36.699,
+"lo": 126.2895
+},
+{
+"code": "43130",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "충주시",
+"path": "chungbuk/chungju-si",
+"rep": "4313051500",
+"la": 36.9731,
+"lo": 127.9335
+},
+{
+"code": "43150",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "제천시",
+"path": "chungbuk/jecheon-si",
+"rep": "4315052800",
+"la": 37.14,
+"lo": 128.2119
+},
+{
+"code": "43111",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "청주시 상당구",
+"path": "chungbuk/cheongju-sangdang-gu",
+"rep": "4311168000",
+"la": 36.6306,
+"lo": 127.5086
+},
+{
+"code": "43112",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "청주시 서원구",
+"path": "chungbuk/cheongju-seowon-gu",
+"rep": "4311258000",
+"la": 36.6209,
+"lo": 127.4737
+},
+{
+"code": "43113",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "청주시 흥덕구",
+"path": "chungbuk/cheongju-heungdeok-gu",
+"rep": "4311374100",
+"la": 36.6398,
+"lo": 127.4407
+},
+{
+"code": "43114",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "청주시 청원구",
+"path": "chungbuk/cheongju-cheongwon-gu",
+"rep": "4311454000",
+"la": 36.6652,
+"lo": 127.4884
+},
+{
+"code": "43720",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "보은군",
+"path": "chungbuk/boeun-gun",
+"rep": "4372025000",
+"la": 36.4813,
+"lo": 127.7236
+},
+{
+"code": "43730",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "옥천군",
+"path": "chungbuk/okcheon-gun",
+"rep": "4373025000",
+"la": 36.3198,
+"lo": 127.6472
+},
+{
+"code": "43740",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "영동군",
+"path": "chungbuk/yeongdong-gun",
+"rep": "4374025000",
+"la": 36.1626,
+"lo": 127.8124
+},
+{
+"code": "43750",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "진천군",
+"path": "chungbuk/jincheon-gun",
+"rep": "4375025000",
+"la": 36.8817,
+"lo": 127.4442
+},
+{
+"code": "43760",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "괴산군",
+"path": "chungbuk/goesan-gun",
+"rep": "4376025000",
+"la": 36.7974,
+"lo": 127.8193
+},
+{
+"code": "43770",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "음성군",
+"path": "chungbuk/eumseong-gun",
+"rep": "4377025000",
+"la": 36.9728,
+"lo": 127.6052
+},
+{
+"code": "43800",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "단양군",
+"path": "chungbuk/danyang-gun",
+"rep": "4380025000",
+"la": 36.9933,
+"lo": 128.3648
+},
+{
+"code": "43745",
+"sido": "충북",
+"sidoFull": "충청북도",
+"name": "증평군",
+"path": "chungbuk/jeungpyeong-gun",
+"rep": "4374525000",
+"la": 36.7972,
+"lo": 127.605
+},
+{
+"code": "27110",
+"sido": "대구",
+"sidoFull": "대구광역시",
+"name": "중구",
+"path": "daegu/jung-gu",
+"rep": "2711065000",
+"la": 35.8649,
+"lo": 128.5924
+},
+{
+"code": "27140",
+"sido": "대구",
+"sidoFull": "대구광역시",
+"name": "동구",
+"path": "daegu/dong-gu",
+"rep": "2714065500",
+"la": 35.8902,
+"lo": 128.6601
+},
+{
+"code": "27170",
+"sido": "대구",
+"sidoFull": "대구광역시",
+"name": "서구",
+"path": "daegu/seo-gu",
+"rep": "2717064000",
+"la": 35.8743,
+"lo": 128.5615
+},
+{
+"code": "27200",
+"sido": "대구",
+"sidoFull": "대구광역시",
+"name": "남구",
+"path": "daegu/nam-gu",
+"rep": "2720060000",
+"la": 35.8404,
+"lo": 128.5825
+},
+{
+"code": "27230",
+"sido": "대구",
+"sidoFull": "대구광역시",
+"name": "북구",
+"path": "daegu/buk-gu",
+"rep": "2723055000",
+"la": 35.9105,
+"lo": 128.5839
+},
+{
+"code": "27260",
+"sido": "대구",
+"sidoFull": "대구광역시",
+"name": "수성구",
+"path": "daegu/suseong-gu",
+"rep": "2726060100",
+"la": 35.842,
+"lo": 128.6391
+},
+{
+"code": "27290",
+"sido": "대구",
+"sidoFull": "대구광역시",
+"name": "달서구",
+"path": "daegu/dalseo-gu",
+"rep": "2729065000",
+"la": 35.8352,
+"lo": 128.5341
+},
+{
+"code": "27710",
+"sido": "대구",
+"sidoFull": "대구광역시",
+"name": "달성군",
+"path": "daegu/dalseong-gun",
+"rep": "2771025000",
+"la": 35.7627,
+"lo": 128.4731
+},
+{
+"code": "27720",
+"sido": "대구",
+"sidoFull": "대구광역시",
+"name": "군위군",
+"path": "daegu/gunwi-gun",
+"rep": "2772025000",
+"la": 36.1617,
+"lo": 128.6544
+},
+{
+"code": "47111",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "포항시 남구",
+"path": "gyeongbuk/pohang-nam-gu",
+"rep": "4711154500",
+"la": 36.0147,
+"lo": 129.367
+},
+{
+"code": "47113",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "포항시 북구",
+"path": "gyeongbuk/pohang-buk-gu",
+"rep": "4711352000",
+"la": 36.0537,
+"lo": 129.3682
+},
+{
+"code": "47130",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "경주시",
+"path": "gyeongbuk/gyeongju-si",
+"rep": "4713063000",
+"la": 35.8379,
+"lo": 129.232
+},
+{
+"code": "47150",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "김천시",
+"path": "gyeongbuk/gimcheon-si",
+"rep": "4715051600",
+"la": 36.1206,
+"lo": 128.1241
+},
+{
+"code": "47170",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "안동시",
+"path": "gyeongbuk/andong-si",
+"rep": "4717058500",
+"la": 36.5691,
+"lo": 128.7236
+},
+{
+"code": "47190",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "구미시",
+"path": "gyeongbuk/gumi-si",
+"rep": "4719059000",
+"la": 36.1139,
+"lo": 128.3635
+},
+{
+"code": "47210",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "영주시",
+"path": "gyeongbuk/yeongju-si",
+"rep": "4721056000",
+"la": 36.821,
+"lo": 128.6247
+},
+{
+"code": "47230",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "영천시",
+"path": "gyeongbuk/yeongcheon-si",
+"rep": "4723054000",
+"la": 35.972,
+"lo": 128.9391
+},
+{
+"code": "47250",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "상주시",
+"path": "gyeongbuk/sangju-si",
+"rep": "4725056000",
+"la": 36.4151,
+"lo": 128.17
+},
+{
+"code": "47280",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "문경시",
+"path": "gyeongbuk/mungyeong-si",
+"rep": "4728057000",
+"la": 36.6036,
+"lo": 128.1879
+},
+{
+"code": "47290",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "경산시",
+"path": "gyeongbuk/gyeongsan-si",
+"rep": "4729052000",
+"la": 35.8204,
+"lo": 128.7412
+},
+{
+"code": "47730",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "의성군",
+"path": "gyeongbuk/uiseong-gun",
+"rep": "4773025000",
+"la": 36.3596,
+"lo": 128.596
+},
+{
+"code": "47750",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "청송군",
+"path": "gyeongbuk/cheongsong-gun",
+"rep": "4775025000",
+"la": 36.3577,
+"lo": 129.0537
+},
+{
+"code": "47760",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "영양군",
+"path": "gyeongbuk/yeongyang-gun",
+"rep": "4776025000",
+"la": 36.6789,
+"lo": 129.1323
+},
+{
+"code": "47770",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "영덕군",
+"path": "gyeongbuk/yeongdeok-gun",
+"rep": "4777025000",
+"la": 36.4671,
+"lo": 129.3346
+},
+{
+"code": "47820",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "청도군",
+"path": "gyeongbuk/cheongdo-gun",
+"rep": "4782025300",
+"la": 35.6682,
+"lo": 128.7392
+},
+{
+"code": "47830",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "고령군",
+"path": "gyeongbuk/goryeong-gun",
+"rep": "4783025300",
+"la": 35.7408,
+"lo": 128.3094
+},
+{
+"code": "47840",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "성주군",
+"path": "gyeongbuk/seongju-gun",
+"rep": "4784025000",
+"la": 35.9145,
+"lo": 128.2372
+},
+{
+"code": "47850",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "칠곡군",
+"path": "gyeongbuk/chilgok-gun",
+"rep": "4785025000",
+"la": 36.0176,
+"lo": 128.4383
+},
+{
+"code": "47900",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "예천군",
+"path": "gyeongbuk/yecheon-gun",
+"rep": "4790025000",
+"la": 36.6545,
+"lo": 128.4157
+},
+{
+"code": "47920",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "봉화군",
+"path": "gyeongbuk/bonghwa-gun",
+"rep": "4792025000",
+"la": 36.9188,
+"lo": 128.8768
+},
+{
+"code": "47930",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "울진군",
+"path": "gyeongbuk/uljin-gun",
+"rep": "4793025000",
+"la": 36.8818,
+"lo": 129.3586
+},
+{
+"code": "47940",
+"sido": "경북",
+"sidoFull": "경상북도",
+"name": "울릉군",
+"path": "gyeongbuk/ulleung-gun",
+"rep": "4794025000",
+"la": 37.5027,
+"lo": 130.8668
+},
+{
+"code": "26110",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "중구",
+"path": "busan/jung-gu",
+"rep": "2611053000",
+"la": 35.1049,
+"lo": 129.0313
+},
+{
+"code": "26140",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "서구",
+"path": "busan/seo-gu",
+"rep": "2614059000",
+"la": 35.103,
+"lo": 129.0174
+},
+{
+"code": "26170",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "동구",
+"path": "busan/dong-gu",
+"rep": "2617056000",
+"la": 35.1282,
+"lo": 129.0434
+},
+{
+"code": "26200",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "영도구",
+"path": "busan/yeongdo-gu",
+"rep": "2620058500",
+"la": 35.0854,
+"lo": 129.0554
+},
+{
+"code": "26230",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "부산진구",
+"path": "busan/busanjin-gu",
+"rep": "2623068000",
+"la": 35.1609,
+"lo": 129.0454
+},
+{
+"code": "26260",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "동래구",
+"path": "busan/dongnae-gu",
+"rep": "2626052000",
+"la": 35.2045,
+"lo": 129.0822
+},
+{
+"code": "26290",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "남구",
+"path": "busan/nam-gu",
+"rep": "2629054000",
+"la": 35.1285,
+"lo": 129.0898
+},
+{
+"code": "26320",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "북구",
+"path": "busan/buk-gu",
+"rep": "2632055000",
+"la": 35.2187,
+"lo": 129.0195
+},
+{
+"code": "26350",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "해운대구",
+"path": "busan/haeundae-gu",
+"rep": "2635051000",
+"la": 35.1869,
+"lo": 129.1536
+},
+{
+"code": "26380",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "사하구",
+"path": "busan/saha-gu",
+"rep": "2638057100",
+"la": 35.0897,
+"lo": 128.9803
+},
+{
+"code": "26410",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "금정구",
+"path": "busan/geumjeong-gu",
+"rep": "2641068000",
+"la": 35.242,
+"lo": 129.0921
+},
+{
+"code": "26440",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "강서구",
+"path": "busan/gangseo-gu",
+"rep": "2644053500",
+"la": 35.1311,
+"lo": 128.9004
+},
+{
+"code": "26470",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "연제구",
+"path": "busan/yeonje-gu",
+"rep": "2647068000",
+"la": 35.1818,
+"lo": 129.0826
+},
+{
+"code": "26500",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "수영구",
+"path": "busan/suyeong-gu",
+"rep": "2650076000",
+"la": 35.1607,
+"lo": 129.1125
+},
+{
+"code": "26530",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "사상구",
+"path": "busan/sasang-gu",
+"rep": "2653062000",
+"la": 35.1601,
+"lo": 128.9903
+},
+{
+"code": "26710",
+"sido": "부산",
+"sidoFull": "부산광역시",
+"name": "기장군",
+"path": "busan/gijang-gun",
+"rep": "2671025000",
+"la": 35.296,
+"lo": 129.2025
+},
+{
+"code": "31110",
+"sido": "울산",
+"sidoFull": "울산광역시",
+"name": "중구",
+"path": "ulsan/jung-gu",
+"rep": "3111055500",
+"la": 35.5664,
+"lo": 129.3229
+},
+{
+"code": "31140",
+"sido": "울산",
+"sidoFull": "울산광역시",
+"name": "남구",
+"path": "ulsan/nam-gu",
+"rep": "3114054000",
+"la": 35.5318,
+"lo": 129.3137
+},
+{
+"code": "31170",
+"sido": "울산",
+"sidoFull": "울산광역시",
+"name": "동구",
+"path": "ulsan/dong-gu",
+"rep": "3117056000",
+"la": 35.5146,
+"lo": 129.4236
+},
+{
+"code": "31200",
+"sido": "울산",
+"sidoFull": "울산광역시",
+"name": "북구",
+"path": "ulsan/buk-gu",
+"rep": "3120057000",
+"la": 35.598,
+"lo": 129.374
+},
+{
+"code": "31710",
+"sido": "울산",
+"sidoFull": "울산광역시",
+"name": "울주군",
+"path": "ulsan/ulju-gun",
+"rep": "3171025000",
+"la": 35.527,
+"lo": 129.2031
+},
+{
+"code": "48170",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "진주시",
+"path": "gyeongnam/jinju-si",
+"rep": "4817056500",
+"la": 35.1856,
+"lo": 128.0887
+},
+{
+"code": "48220",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "통영시",
+"path": "gyeongnam/tongnyeong-si",
+"rep": "4822055000",
+"la": 34.8442,
+"lo": 128.417
+},
+{
+"code": "48240",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "사천시",
+"path": "gyeongnam/sacheon-si",
+"rep": "4824052000",
+"la": 34.9503,
+"lo": 128.0827
+},
+{
+"code": "48250",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "김해시",
+"path": "gyeongnam/gimhae-si",
+"rep": "4825052000",
+"la": 35.2236,
+"lo": 128.865
+},
+{
+"code": "48270",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "밀양시",
+"path": "gyeongnam/miryang-si",
+"rep": "4827051000",
+"la": 35.4901,
+"lo": 128.7622
+},
+{
+"code": "48310",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "거제시",
+"path": "gyeongnam/geoje-si",
+"rep": "4831055000",
+"la": 34.8802,
+"lo": 128.6745
+},
+{
+"code": "48330",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "양산시",
+"path": "gyeongnam/yangsan-si",
+"rep": "4833056000",
+"la": 35.3753,
+"lo": 129.1005
+},
+{
+"code": "48121",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "창원시 의창구",
+"path": "gyeongnam/changwon-uichang-gu",
+"rep": "4812153000",
+"la": 35.2507,
+"lo": 128.644
+},
+{
+"code": "48123",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "창원시 성산구",
+"path": "gyeongnam/changwon-seongsan-gu",
+"rep": "4812353000",
+"la": 35.2144,
+"lo": 128.6831
+},
+{
+"code": "48125",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "창원시 마산합포구",
+"path": "gyeongnam/changwon-masanhappo-gu",
+"rep": "4812556500",
+"la": 35.1926,
+"lo": 128.5644
+},
+{
+"code": "48127",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "창원시 마산회원구",
+"path": "gyeongnam/changwon-masanhoewon-gu",
+"rep": "4812754500",
+"la": 35.2351,
+"lo": 128.5797
+},
+{
+"code": "48129",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "창원시 진해구",
+"path": "gyeongnam/changwon-jinhae-gu",
+"rep": "4812961000",
+"la": 35.1436,
+"lo": 128.71
+},
+{
+"code": "48720",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "의령군",
+"path": "gyeongnam/uiryeong-gun",
+"rep": "4872025000",
+"la": 35.3908,
+"lo": 128.2735
+},
+{
+"code": "48730",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "함안군",
+"path": "gyeongnam/haman-gun",
+"rep": "4873025000",
+"la": 35.2909,
+"lo": 128.4403
+},
+{
+"code": "48740",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "창녕군",
+"path": "gyeongnam/changnyeong-gun",
+"rep": "4874025000",
+"la": 35.5004,
+"lo": 128.4961
+},
+{
+"code": "48820",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "고성군",
+"path": "gyeongnam/goseong-gun",
+"rep": "4882025000",
+"la": 35.0208,
+"lo": 128.2874
+},
+{
+"code": "48840",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "남해군",
+"path": "gyeongnam/namhae-gun",
+"rep": "4884025000",
+"la": 34.8163,
+"lo": 127.94
+},
+{
+"code": "48850",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "하동군",
+"path": "gyeongnam/hadong-gun",
+"rep": "4885025000",
+"la": 35.1014,
+"lo": 127.7984
+},
+{
+"code": "48860",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "산청군",
+"path": "gyeongnam/sancheong-gun",
+"rep": "4886025000",
+"la": 35.3919,
+"lo": 127.9032
+},
+{
+"code": "48870",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "함양군",
+"path": "gyeongnam/hamyang-gun",
+"rep": "4887025000",
+"la": 35.5498,
+"lo": 127.7267
+},
+{
+"code": "48880",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "거창군",
+"path": "gyeongnam/geochang-gun",
+"rep": "4888025000",
+"la": 35.7283,
+"lo": 127.9089
+},
+{
+"code": "48890",
+"sido": "경남",
+"sidoFull": "경상남도",
+"name": "합천군",
+"path": "gyeongnam/hapcheon-gun",
+"rep": "4889025000",
+"la": 35.5728,
+"lo": 128.1655
+},
+{
+"code": "52111",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "전주시 완산구",
+"path": "jeonbuk/jeonju-wansan-gu",
+"rep": "5211171100",
+"la": 35.8058,
+"lo": 127.1289
+},
+{
+"code": "52113",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "전주시 덕진구",
+"path": "jeonbuk/jeonju-deokjin-gu",
+"rep": "5211357000",
+"la": 35.8513,
+"lo": 127.1257
+},
+{
+"code": "52130",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "군산시",
+"path": "jeonbuk/gunsan-si",
+"rep": "5213055000",
+"la": 35.9737,
+"lo": 126.7048
+},
+{
+"code": "52140",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "익산시",
+"path": "jeonbuk/iksan-si",
+"rep": "5214059500",
+"la": 35.9483,
+"lo": 126.962
+},
+{
+"code": "52180",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "정읍시",
+"path": "jeonbuk/jeongeup-si",
+"rep": "5218054500",
+"la": 35.5607,
+"lo": 126.8593
+},
+{
+"code": "52190",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "남원시",
+"path": "jeonbuk/namwon-si",
+"rep": "5219051000",
+"la": 35.4154,
+"lo": 127.3809
+},
+{
+"code": "52210",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "김제시",
+"path": "jeonbuk/gimje-si",
+"rep": "5221051000",
+"la": 35.7978,
+"lo": 126.8989
+},
+{
+"code": "52710",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "완주군",
+"path": "jeonbuk/wanju-gun",
+"rep": "5271025000",
+"la": 35.9226,
+"lo": 127.194
+},
+{
+"code": "52720",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "진안군",
+"path": "jeonbuk/jinan-gun",
+"rep": "5272025000",
+"la": 35.8327,
+"lo": 127.4417
+},
+{
+"code": "52730",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "무주군",
+"path": "jeonbuk/muju-gun",
+"rep": "5273025000",
+"la": 35.9414,
+"lo": 127.701
+},
+{
+"code": "52740",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "장수군",
+"path": "jeonbuk/jangsu-gun",
+"rep": "5274025000",
+"la": 35.6709,
+"lo": 127.5453
+},
+{
+"code": "52750",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "임실군",
+"path": "jeonbuk/imsil-gun",
+"rep": "5275025000",
+"la": 35.5922,
+"lo": 127.2443
+},
+{
+"code": "52770",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "순창군",
+"path": "jeonbuk/sunchang-gun",
+"rep": "5277025000",
+"la": 35.411,
+"lo": 127.115
+},
+{
+"code": "52790",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "고창군",
+"path": "jeonbuk/gochang-gun",
+"rep": "5279025000",
+"la": 35.4498,
+"lo": 126.618
+},
+{
+"code": "52800",
+"sido": "전북",
+"sidoFull": "전북특별자치도",
+"name": "부안군",
+"path": "jeonbuk/buan-gun",
+"rep": "5280025000",
+"la": 35.6745,
+"lo": 126.6451
+},
+{
+"code": "12210",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "동구",
+"path": "jeonnam-gwangju/dong-gu",
+"rep": "1221065500",
+"la": 35.1437,
+"lo": 126.9328
+},
+{
+"code": "12240",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "서구",
+"path": "jeonnam-gwangju/seo-gu",
+"rep": "1224078000",
+"la": 35.148,
+"lo": 126.8696
+},
+{
+"code": "12270",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "남구",
+"path": "jeonnam-gwangju/nam-gu",
+"rep": "1227069000",
+"la": 35.1276,
+"lo": 126.8985
+},
+{
+"code": "12300",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "북구",
+"path": "jeonnam-gwangju/buk-gu",
+"rep": "1230059000",
+"la": 35.1828,
+"lo": 126.906
+},
+{
+"code": "12330",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "광산구",
+"path": "jeonnam-gwangju/gwangsan-gu",
+"rep": "1233061000",
+"la": 35.1682,
+"lo": 126.7954
+},
+{
+"code": "12110",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "목포시",
+"path": "jeonnam-gwangju/mokpo-si",
+"rep": "1211052000",
+"la": 34.8031,
+"lo": 126.3978
+},
+{
+"code": "12130",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "여수시",
+"path": "jeonnam-gwangju/yeosu-si",
+"rep": "1213073000",
+"la": 34.764,
+"lo": 127.7091
+},
+{
+"code": "12150",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "순천시",
+"path": "jeonnam-gwangju/suncheon-si",
+"rep": "1215061000",
+"la": 34.9522,
+"lo": 127.4923
+},
+{
+"code": "12170",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "나주시",
+"path": "jeonnam-gwangju/naju-si",
+"rep": "1217051000",
+"la": 35.0151,
+"lo": 126.7225
+},
+{
+"code": "12190",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "광양시",
+"path": "jeonnam-gwangju/gwangyang-si",
+"rep": "1219053000",
+"la": 34.9399,
+"lo": 127.7152
+},
+{
+"code": "12710",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "담양군",
+"path": "jeonnam-gwangju/damyang-gun",
+"rep": "1271025000",
+"la": 35.2846,
+"lo": 126.9884
+},
+{
+"code": "12720",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "곡성군",
+"path": "jeonnam-gwangju/gokseong-gun",
+"rep": "1272025000",
+"la": 35.2278,
+"lo": 127.2468
+},
+{
+"code": "12730",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "구례군",
+"path": "jeonnam-gwangju/gurye-gun",
+"rep": "1273025000",
+"la": 35.2302,
+"lo": 127.4891
+},
+{
+"code": "12740",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "고흥군",
+"path": "jeonnam-gwangju/goheung-gun",
+"rep": "1274025000",
+"la": 34.6032,
+"lo": 127.3208
+},
+{
+"code": "12750",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "보성군",
+"path": "jeonnam-gwangju/boseong-gun",
+"rep": "1275025000",
+"la": 34.8084,
+"lo": 127.1452
+},
+{
+"code": "12760",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "화순군",
+"path": "jeonnam-gwangju/hwasun-gun",
+"rep": "1276025000",
+"la": 35.0042,
+"lo": 127.0162
+},
+{
+"code": "12770",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "장흥군",
+"path": "jeonnam-gwangju/jangheung-gun",
+"rep": "1277025000",
+"la": 34.6555,
+"lo": 126.9293
+},
+{
+"code": "12780",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "강진군",
+"path": "jeonnam-gwangju/gangjin-gun",
+"rep": "1278025000",
+"la": 34.6168,
+"lo": 126.7798
+},
+{
+"code": "12790",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "해남군",
+"path": "jeonnam-gwangju/haenam-gun",
+"rep": "1279025000",
+"la": 34.5418,
+"lo": 126.5299
+},
+{
+"code": "12800",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "영암군",
+"path": "jeonnam-gwangju/yeongam-gun",
+"rep": "1280025000",
+"la": 34.8015,
+"lo": 126.6364
+},
+{
+"code": "12810",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "무안군",
+"path": "jeonnam-gwangju/muan-gun",
+"rep": "1281025000",
+"la": 34.958,
+"lo": 126.4229
+},
+{
+"code": "12820",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "함평군",
+"path": "jeonnam-gwangju/hampyeong-gun",
+"rep": "1282025000",
+"la": 35.1099,
+"lo": 126.5366
+},
+{
+"code": "12830",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "영광군",
+"path": "jeonnam-gwangju/yeonggwang-gun",
+"rep": "1283025000",
+"la": 35.2808,
+"lo": 126.445
+},
+{
+"code": "12840",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "장성군",
+"path": "jeonnam-gwangju/jangseong-gun",
+"rep": "1284025000",
+"la": 35.3185,
+"lo": 126.7643
+},
+{
+"code": "12850",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "완도군",
+"path": "jeonnam-gwangju/wando-gun",
+"rep": "1285025000",
+"la": 34.2978,
+"lo": 126.8062
+},
+{
+"code": "12860",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "진도군",
+"path": "jeonnam-gwangju/jindo-gun",
+"rep": "1286025000",
+"la": 34.4415,
+"lo": 126.221
+},
+{
+"code": "12870",
+"sido": "전남광주",
+"sidoFull": "전남광주통합특별시",
+"name": "신안군",
+"path": "jeonnam-gwangju/sinan-gun",
+"rep": "1287025000",
+"la": 34.8,
+"lo": 126.0552
+},
+{
+"code": "50110",
+"sido": "제주",
+"sidoFull": "제주특별자치도",
+"name": "제주시",
+"path": "jeju/jeju-si",
+"rep": "5011054000",
+"la": 33.4888,
+"lo": 126.5217
+},
+{
+"code": "50130",
+"sido": "제주",
+"sidoFull": "제주특별자치도",
+"name": "서귀포시",
+"path": "jeju/seogwipo-si",
+"rep": "5013059000",
+"la": 33.2733,
+"lo": 126.535
+}
+]

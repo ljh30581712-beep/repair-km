@@ -1,0 +1,157 @@
+{
+  "checked": "2026-12-27",
+  "brands": [
+    {
+      "id": "roborock",
+      "name": "로보락",
+      "match": ["로보락", "roborock", "qrevo", "q revo", "saros"],
+      "phone": "1577-8911",
+      "centers": { "kind": "list", "file": "roborock" },
+      "drop": true,
+      "signNote": "출장은 직배수 모델만",
+      "ways": [
+        { "kind": "come", "state": "cond", "text": "물이 자동으로 들어오고 빠지게 설치하는 직배수 모델만 기사님이 옵니다. S10 MaxV Ultra, S9 MaxV Ultra, S9 MaxV Slim, S8 MaxV Ultra, Saros Z70입니다.", "src": [1, 2] },
+        { "kind": "drop", "state": "yes", "text": "가까운 롯데하이마트에 맡기면 다른 곳에서 고쳐서 돌려줍니다. 하이마트는 수리센터에 도착한 뒤 다시 보낼 때까지 최소 7일이 걸린다고 안내합니다.", "src": [0, 3] },
+        { "kind": "go", "state": "yes", "text": "그 자리에서 고치는 곳은 전국 {n}곳입니다. 가기 전에 1577-8911로 부품이 있는지 물어보세요.", "src": [0] },
+        { "kind": "send", "state": "yes", "text": "1577-8911로 신청하면 포장 박스를 보내 주고 가지러 옵니다.", "src": [4] }
+      ],
+      "ask": ["직배수로 설치하는 모델인가요?", "{town}까지 기사님이 오나요?", "국내 정식 유통 제품인가요?"],
+      "sources": [
+        { "label": "로보락 공식 A/S 센터 찾기", "url": "https://www.meet-roborock.com/main/customer/sub02.html", "date": "2026-12-27" },
+        { "label": "아시아경제, 직배수 모델 출장 A/S", "url": "https://cm.asiae.co.kr/en/article/2026022309575163566", "date": "2026-02-23" },
+        { "label": "뉴데일리, 로보락 A/S 강화", "url": "https://biz.newdaily.co.kr/site/data/html/2026/07/09/2026070900124.amp.html", "date": "2026-07-09" },
+        { "label": "롯데하이마트 가전 수리 안내", "url": "https://www.e-himart.co.kr/app/as/mainPage", "date": "2026-12-27" },
+        { "label": "로보락 도어 투 도어 안내", "url": "https://www.meet-roborock.com/main/security/sub03.html", "date": "2026-12-27" }
+      ]
+    },
+    {
+      "id": "samsung",
+      "name": "삼성",
+      "match": ["삼성", "samsung", "비스포크", "bespoke", "제트봇"],
+      "phone": "1588-3366",
+      "centers": { "kind": "partial", "file": "samsung", "note": "삼성전자서비스 사이트가 12월 28일 오전 6시까지 점검이라 전국 센터 목록을 아직 못 받았습니다." },
+      "drop": false,
+      "signNote": "출장은 전화로 확인",
+      "ways": [
+        { "kind": "go", "state": "call", "text": "전국 센터 목록을 받는 중입니다. 홍성센터는 평일 11시부터 13시까지 가전 수리를 쉽니다. 다른 센터도 가기 전에 시간을 확인하세요.", "src": [0, 1] },
+        { "kind": "come", "state": "call", "text": "출장 예약 페이지가 있습니다. 로봇청소기도 집에서 고쳐 주는지는 1588-3366에 물어보세요.", "src": [2] }
+      ],
+      "ask": ["로봇청소기도 집으로 와서 고쳐 주나요?", "{town}에서 제일 가까운 센터가 로봇청소기를 받나요?", "무상 수리는 몇 년인가요?"],
+      "sources": [
+        { "label": "삼성전자서비스 센터 찾기", "url": "https://www.samsungsvc.co.kr/reserve/searchCenter", "date": "2026-12-27" },
+        { "label": "삼성전자서비스 홍성센터", "url": "https://www.samsungsvc.co.kr/reserve/searchCenter/147", "date": "2026-12-27" },
+        { "label": "삼성전자 고객지원", "url": "https://www.samsung.com/sec/support/", "date": "2026-12-27" }
+      ]
+    },
+    {
+      "id": "mova",
+      "name": "MOVA",
+      "match": ["mova", "모바"],
+      "centers": { "kind": "none", "sign": "접수만", "note": "맡기는 곳은 하이마트인데, 고치는 곳 주소를 알려 주는 안내는 찾지 못했습니다." },
+      "drop": true,
+      "signNote": "고치는 곳 주소 안내 없음",
+      "ways": [
+        { "kind": "drop", "state": "yes", "text": "롯데하이마트에서 365일 접수하고 찾아갈 수 있습니다.", "src": [0] },
+        { "kind": "send", "state": "yes", "text": "집으로 와서 가져가는 수거 서비스도 한다고 발표했습니다.", "src": [0] },
+        { "kind": "go", "state": "unknown", "text": "바로 들고 가서 고칠 수 있는 곳을 찾지 못했습니다.", "src": [] }
+      ],
+      "ask": ["맡기면 어디에서 고치나요?", "고쳐서 돌려받기까지 며칠 걸리나요?", "3년 무상 보증에 배터리도 들어가나요?"],
+      "sources": [
+        { "label": "브릿지경제, 모바 한국 진출 발표", "url": "https://viva100.com/article/20250820500979", "date": "2025-08-20" }
+      ]
+    },
+    {
+      "id": "dreame",
+      "name": "드리미",
+      "match": ["드리미", "dreame"],
+      "phone": "1566-8134",
+      "centers": { "kind": "hidden", "sign": "전화 확인", "note": "협력 센터가 코오롱글로벌 29곳쯤, SK네트웍스서비스 30곳쯤이라고 하는데, 위치를 보여 주던 공식 페이지가 12월 27일에 열리지 않았습니다." },
+      "drop": true,
+      "signNote": "센터 찾기 페이지가 닫힘",
+      "ways": [
+        { "kind": "drop", "state": "yes", "text": "정식으로 판매한 제품은 전국 롯데하이마트에서 접수합니다.", "src": [0] },
+        { "kind": "go", "state": "call", "text": "협력 센터는 60곳쯤 되지만 위치를 보여 주던 페이지가 열리지 않습니다. 1566-8134에 가까운 센터를 물어보세요.", "src": [1, 2] },
+        { "kind": "come", "state": "call", "text": "기사님이 집으로 오는지는 모델마다 다를 수 있습니다. X50, X40 계열과 LIVO는 1544-1201, 나머지는 1566-8134에 물어보세요.", "src": [2] }
+      ],
+      "ask": ["어느 회사가 수입한 제품인가요?", "{town}에서 제일 가까운 센터는 어디인가요?", "{town}까지 기사님이 오나요?"],
+      "sources": [
+        { "label": "비즈워치, 드리미 하이마트 접수 확대", "url": "https://news.bizwatch.co.kr/article/industry/2025/12/15/0005", "date": "2025-12-15" },
+        { "label": "디지털데일리, 드리미 A/S 협력 센터 수", "url": "https://www.ddaily.co.kr/page/view/2026082115171226719", "date": "2026-08-21" },
+        { "label": "드리미 공식 A/S 연락처", "url": "https://store.kr.dreametech.com/pages/after-sales-service", "date": "2026-12-27" }
+      ]
+    },
+    {
+      "id": "ecovacs",
+      "name": "에코백스",
+      "match": ["에코백스", "에코벡스", "ecovacs", "deebot", "디봇"],
+      "phone": "1588-8416",
+      "centers": { "kind": "list", "file": "ecovacs", "confirm": true },
+      "drop": false,
+      "signNote": "가기 전에 전화 확인",
+      "ways": [
+        { "kind": "go", "state": "call", "text": "들고 갈 수 있는 지정점은 전국 {n}곳으로 알려져 있습니다. 공식 목록을 찾지 못해 블로그에 적힌 주소를 옮겼으니, 가기 전에 1588-8416으로 꼭 확인하세요.", "src": [0] },
+        { "kind": "come", "state": "call", "text": "출장 수리를 한다는 글은 많은데 공식 안내를 찾지 못했습니다. 1588-8416에 물어보세요.", "src": [] },
+        { "kind": "send", "state": "call", "text": "구로 지정점은 택배로도 받는다고 적혀 있습니다. 먼저 전화로 접수해야 합니다.", "src": [0] }
+      ],
+      "ask": ["{town}까지 기사님이 오나요?", "제일 가까운 지정점이 이 모델을 고칠 수 있나요?", "택배로 보내면 배송비는 누가 내나요?"],
+      "sources": [
+        { "label": "walla7, 에코백스 지정점 5곳(블로그)", "url": "https://walla7.com/entry/%EC%97%90%EC%BD%94%EB%B0%B1%EC%8A%A4-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0-AS-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%84%BC%ED%84%B0-%EC%88%98%EB%A6%AC%EB%B0%A9%EB%B2%95-%EB%B9%84%EC%9A%A9/", "date": "2026-12-27" }
+      ]
+    },
+    {
+      "id": "pretticare",
+      "name": "프리티케어",
+      "match": ["프리티케어", "pretticare", "prettycare"],
+      "centers": { "kind": "none", "sign": "못 찾음", "note": "12월 27일에 검색해 봤지만 고치는 곳도, 고객센터 번호도 찾지 못했습니다." },
+      "drop": false,
+      "signNote": "고객센터 번호도 못 찾음",
+      "ways": [
+        { "kind": "go", "state": "unknown", "text": "검색으로는 고치는 곳과 고객센터 번호를 찾지 못했습니다. 없다는 뜻은 아닙니다. 판매 페이지 맨 아래에 적힌 'A/S 책임자' 전화번호를 사기 전에 확인하세요.", "src": [] }
+      ],
+      "ask": ["A/S 책임자와 전화번호가 어떻게 되나요?", "고장 나면 어디로 보내나요?", "부품은 몇 년 동안 구할 수 있나요?"],
+      "sources": []
+    },
+    {
+      "id": "lg",
+      "name": "LG",
+      "match": ["lg전자", "lg ", "엘지", "로보킹", "코드제로", "roboking"],
+      "phone": "1544-7777",
+      "centers": { "kind": "list", "file": "lg" },
+      "drop": false,
+      "signNote": "출장 됨",
+      "ways": [
+        { "kind": "come", "state": "yes", "text": "로봇청소기 고장 안내에 출장 예약이 함께 적혀 있습니다. 유상 수리일 때 출장점검료는 거리와 상관없이 평일 28,000원, 저녁과 주말 33,000원입니다. 6월부터 8월까지는 5,000원씩 비쌉니다.", "src": [1, 2] },
+        { "kind": "go", "state": "yes", "text": "들고 갈 수 있는 센터를 {n}곳 확인했습니다. 점심시간은 12시부터 13시까지입니다.", "src": [0] }
+      ],
+      "ask": ["{town}에서 제일 가까운 센터가 로봇청소기를 받나요?", "무상 수리는 몇 년인가요?"],
+      "sources": [
+        { "label": "LG전자 센터 찾기", "url": "https://www.lge.co.kr/support/find-service-center", "date": "2026-12-27" },
+        { "label": "LG전자 로봇청소기 고장 안내", "url": "https://www.lge.co.kr/support/solutions-1005315", "date": "2026-12-27" },
+        { "label": "LG전자 출장 예약과 요금", "url": "https://www.lge.co.kr/support/service-engineer-reservation", "date": "2026-12-27" }
+      ]
+    },
+    {
+      "id": "xiaomi",
+      "name": "샤오미",
+      "match": ["샤오미", "xiaomi"],
+      "phone": "070-8015-1154",
+      "centers": { "kind": "list", "file": "xiaomi" },
+      "drop": false,
+      "signNote": "택배로 가지러 옴",
+      "ways": [
+        { "kind": "go", "state": "yes", "text": "서비스센터 16곳 가운데 로봇청소기를 받는 곳은 서울역점 하나입니다.", "src": [0] },
+        { "kind": "send", "state": "yes", "text": "070-8015-1154로 신청하면 택배로 가지러 옵니다. 한국에서 판매한 공식 제품만 됩니다.", "src": [1] }
+      ],
+      "ask": ["한국에서 판매한 공식 제품인가요?", "택배 수거비는 누가 내나요?", "고쳐서 돌려받기까지 며칠 걸리나요?"],
+      "sources": [
+        { "label": "샤오미 서비스 센터 목록", "url": "https://www.mi.com/kr/support/service-centre/", "date": "2026-12-27" },
+        { "label": "샤오미 택배 수거 안내", "url": "https://www.mi.com/kr/support/", "date": "2026-12-27" }
+      ]
+    },
+    { "id": "narwal", "name": "나르왈", "match": ["나르왈", "narwal"], "centers": { "kind": "todo" } },
+    { "id": "everybot", "name": "에브리봇", "match": ["에브리봇", "everybot"], "centers": { "kind": "todo" } },
+    { "id": "eufy", "name": "유피", "match": ["eufy", "유피", "앤커", "anker"], "centers": { "kind": "todo" } },
+    { "id": "jonr", "name": "JONR", "match": ["jonr"], "centers": { "kind": "todo" } },
+    { "id": "homeria", "name": "홈리아", "match": ["홈리아"], "centers": { "kind": "todo" } }
+  ]
+}

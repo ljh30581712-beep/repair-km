@@ -1,0 +1,28 @@
+{
+  "_note": "시험용으로 지어낸 응답입니다. 모양만 GenRank.com API v2 문서를 따릅니다.",
+  "question": { "id": "q1", "slug": "home-vacuums-best-robot-vacuum", "text": "물걸레까지 되는 올인원 로봇청소기 추천해 줘", "status": "active" },
+  "week_start": "2026-12-20",
+  "methodology_version": "7.3",
+  "models": [
+    { "model_id": "a/one", "name": "가 AI", "provider": "a", "weight": 0.6, "web_search": true, "collection": "api" },
+    { "model_id": "b/two", "name": "나 AI", "provider": "b", "weight": 0.4, "web_search": true, "collection": "serp" }
+  ],
+  "responses": [
+    { "model_id": "a/one", "measured_at": "2026-12-20T01:00:00Z", "week_start": "2026-12-20", "route": "direct", "status": "ok",
+      "response_text": "**로보락 시험 모델**이 좋습니다. 국내 A/S망도 갖춰져 있어 안심할 수 있습니다.",
+      "entities": [ { "id": "e2", "slug": "samsung-test", "name": "삼성 시험 모델", "rank": 2, "role": "answer" }, { "id": "e1", "slug": "roborock-test", "name": "로보락 시험 모델", "rank": 1, "role": "answer" } ], "citations": [] },
+    { "model_id": "b/two", "measured_at": "2026-12-20T01:05:00Z", "week_start": "2026-12-20", "route": "direct", "status": "ok",
+      "response_text": "고장 나면 가까운 하이마트에서 수리를 접수할 수 있습니다.", "entities": [], "citations": [] },
+    { "model_id": "b/three", "measured_at": null, "week_start": "2026-12-20", "route": "direct", "status": "empty", "response_text": null, "entities": [], "citations": [] }
+  ],
+  "cells_4w": {
+    "from_week": "2026-11-29", "to_week": "2026-12-20",
+    "cells": [
+      { "model_id": "a/one", "entity_id": "e1", "trials": 4, "mentions": 3, "mean_rank": 1.3 },
+      { "model_id": "b/two", "entity_id": "e1", "trials": 4, "mentions": 1, "mean_rank": 2 },
+      { "model_id": "a/one", "entity_id": "e2", "trials": 4, "mentions": 2, "mean_rank": 2 }
+    ],
+    "entities": [ { "id": "e1", "slug": "roborock-test", "name": "로보락 시험 모델" }, { "id": "e2", "slug": "samsung-test", "name": "삼성 시험 모델" } ]
+  },
+  "meta": {}
+}
