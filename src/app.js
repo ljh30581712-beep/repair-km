@@ -1,5 +1,5 @@
 // 제품 고르기, 동네 찾기, 거리 다시 재기, 복사, 내 제품 저장. 라이브러리 없이 쓴다.
-import { areaRowHtml, areaTableRow, distance, kmParts, kmText, nearest, overSea, rowHtml, unpack, usable, withAlt } from './sign.js';
+import { areaRowHtml, areaTableRow, distance, kmParts, kmText, nearest, onlyNote, overSea, rowHtml, unpack, usable, withAlt } from './sign.js';
 
 const html = document.documentElement;
 const ROOT = html.dataset.root || './';
@@ -273,7 +273,9 @@ if (brand) {
         ul.replaceChildren(...sorted.slice(0, 10).map((p) => make('li', {},
           make('b', { textContent: p.name }), make('span', { className: 'd', textContent: kmText(p.km) }),
           make('span', { className: 'a' }, make('a', { href: `https://map.naver.com/p/search/${encodeURIComponent(p.addr)}`, textContent: p.addr }), ' ',
-            p.tel ? make('a', { href: `tel:${p.tel}`, textContent: p.tel }) : null))));
+            p.tel ? make('a', { href: `tel:${p.tel}`, textContent: p.tel }) : null, onlyNote(p) ? make('em', { textContent: onlyNote(p) }) : null))));
+        ul.classList.remove('short');
+        $('.more')?.remove(); // 지역 목록이 열 곳으로 바뀌었으니 더 볼 것이 없다
         $('#places-title').textContent = `${t.name}에서 가까운 10곳`;
       }
     } catch { from.textContent = '고치는 곳 목록을 불러오지 못했습니다. 잠시 뒤에 다시 넣어 주세요.'; }

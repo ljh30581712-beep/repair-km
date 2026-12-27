@@ -58,6 +58,25 @@ test('고치는 곳 위치가 모두 한국 안에 있고 주소의 도와 어�
   assert.ok(n > 2500, `${n}곳`);
 });
 
+// 건물 번호는 길을 따라 10m에 1쯤 커진다. 번호가 비슷한데 멀리 떨어져 있으면 둘 중 하나는 위치가 틀린 것이다.
+test('같은 길에서 번호가 비슷한 곳끼리 위치가 어긋나지 않는다', () => {
+  const roads = new Map();
+  for (const b of data.brands) for (const p of b.via ? [] : b.places) {
+    const m = p.addr.replace(/,/g, ' ').match(/^(\S+ \S+) .*?([가-힣A-Za-z0-9·.]+(?:로|길)) ?(\d+번?[가-힣]?길)? ?(\d+)(?!\d*번?길)/);
+    if (!m) continue;
+    const road = `${m[1]} ${m[2]}${m[3] ?? ''}`;
+    roads.set(road, [...(roads.get(road) ?? []), { p, no: Number(m[4]) }]);
+  }
+  let pairs = 0;
+  for (const [road, list] of roads) for (const [i, a] of list.entries()) for (const b of list.slice(i + 1)) {
+    const gap = Math.abs(a.no - b.no);
+    if (gap > 60) continue;
+    pairs += 1;
+    assert.ok(distance(a.p, b.p) < 1.5 + gap * 0.015, `${road}: ${a.p.name}(${a.no}), ${b.p.name}(${b.no})`);
+  }
+  assert.ok(pairs > 500, `${pairs}쌍`);
+});
+
 test('한 브랜드 안에 이름과 주소가 똑같은 곳이 두 번 나오지 않는다', () => {
   for (const b of data.brands) {
     const seen = b.places.map((p) => `${p.name}|${p.addr}`);
@@ -112,6 +131,16 @@ test('전기차는 전기차를 고치는 곳만, 접수만 받는 곳은 빼고
   assert.ok(list.every((p) => p.tags.includes('ev')));
 });
 
+test('삼성은 제품을 받는 센터만 재고, 큰 제품은 집으로 온다고 알린다', () => {
+  const samsung = brand('samsung');
+  const count = (pid) => usable(samsung.places, fix(samsung, pid)).length;
+  assert.ok(count('phone') > count('laptop') && count('laptop') > count('robot-vacuum') && count('robot-vacuum') > 100);
+  assert.ok(usable(samsung.places, fix(samsung, 'robot-vacuum')).every((p) => !/휴대폰/.test(p.name)));
+  for (const pid of ['refrigerator', 'washer-dryer', 'air-conditioner', 'tv']) assert.equal(fix(samsung, pid).state, 'come');
+  assert.equal(fix(samsung, 'mouse').state, 'call');
+  assert.equal(from('홍성군', 'samsung', 'phone').place.name, '삼성전자서비스 홍성센터');
+});
+
 /* AI 답 */
 test('A/S 말만 있는 답과 맡길 곳까지 알려 준 답을 나눈다', () => {
   const say = (s) => { const r = readRepairTalk(s); return [r.said, r.where]; };
@@ -163,6 +192,8 @@ test('제품 이름에서 브랜드를 찾는다', () => {
   assert.equal(id('쿠쿠 파워클론 로봇청소기'), 'cuckoo');
   assert.equal(id('아이폰 17 Pro', 'phone'), 'apple');
   assert.equal(id('아이나비 Z9000', 'dashcam'), 'inavi');
+  assert.equal(id('갤럭시 S26', 'phone'), 'samsung');
+  assert.equal(id('링크 갤럭시아', 'door-lock'), undefined);
   assert.equal(id('듣도 보도 못한 제품'), undefined);
 });
 

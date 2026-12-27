@@ -23,12 +23,60 @@
     "qn90",
     "wd80"
    ],
+   "not": [
+    "갤럭시아"
+   ],
    "phone": "1588-3366",
    "file": "samsung",
-   "place": "삼성전자서비스 센터",
-   "wait": "점검 중",
-   "tip": "홈페이지 점검이 끝나면 채움",
-   "about": "삼성전자서비스 홈페이지가 12월 28일 오전 6시까지 점검이라 전국 센터 목록을 아직 받지 못했습니다.",
+   "place": "삼성전자 서비스센터",
+   "tip": "보통 평일 19시, 토요일 13시까지",
+   "call": "전화로 확인",
+   "tips": {
+    "tv": "작은 TV는 센터에서도 받음",
+    "projector": "받는지 먼저 전화로 물어보기",
+    "mouse": "1588-3366에 받는지 물어보기"
+   },
+   "takes": [
+    "phone",
+    "tablet",
+    "smartwatch",
+    "earbuds",
+    "laptop",
+    "desktop",
+    "monitor",
+    "printer",
+    "speaker",
+    "projector",
+    "cordless-vacuum",
+    "robot-vacuum",
+    "air-purifier",
+    "fan"
+   ],
+   "come": [
+    "refrigerator",
+    "kimchi-refrigerator",
+    "washer-dryer",
+    "clothing-care",
+    "air-conditioner",
+    "dishwasher",
+    "induction",
+    "water-purifier",
+    "dehumidifier",
+    "tv"
+   ],
+   "drop": {
+    "laptop": "nopc",
+    "desktop": "nopc",
+    "monitor": "nopc",
+    "printer": "nopc",
+    "speaker": "nohome",
+    "projector": "nohome",
+    "cordless-vacuum": "nohome",
+    "robot-vacuum": "nohome",
+    "air-purifier": "nohome",
+    "fan": "nohome"
+   },
+   "about": "삼성전자서비스 홈페이지에 있는 센터 169곳입니다. 이 가운데 휴대폰센터 50곳은 휴대폰, 태블릿, 시계, 이어폰만 받고, 휴대폰/PC센터 7곳은 노트북과 프린터까지 받습니다. 그래서 청소기나 모니터는 그 제품을 받는 센터만 골라 쟀습니다. 냉장고, 세탁기, 에어컨, TV처럼 큰 제품은 기사님이 집으로 옵니다. 돈을 내고 고칠 때는 출장비가 28,000원부터 붙습니다. 센터는 보통 평일 09:00~19:00, 토요일 09:00~13:00에 열고, 끝나기 한 시간 전까지 오라고 안내합니다.",
    "site": {
     "label": "삼성전자서비스 센터 찾기",
     "url": "https://www.samsungsvc.co.kr/reserve/searchCenter",
@@ -36,9 +84,29 @@
    },
    "sources": [
     {
-     "label": "삼성전자서비스 홍성센터",
+     "label": "홍성센터가 받는 제품",
      "url": "https://www.samsungsvc.co.kr/reserve/searchCenter/147",
-     "date": "2026-12-27"
+     "date": "2026-12-28"
+    },
+    {
+     "label": "도곡휴대폰센터가 받는 제품",
+     "url": "https://www.samsungsvc.co.kr/reserve/searchCenter/195",
+     "date": "2026-12-28"
+    },
+    {
+     "label": "냉장고 출장 점검",
+     "url": "https://www.samsungsvc.co.kr/solution/40993",
+     "date": "2026-12-28"
+    },
+    {
+     "label": "TV 출장 점검",
+     "url": "https://www.samsungsvc.co.kr/solution/37079",
+     "date": "2026-12-28"
+    },
+    {
+     "label": "출장비 안내",
+     "url": "https://www.samsungsvc.co.kr/solution/1014598",
+     "date": "2026-12-28"
     }
    ]
   },

@@ -3,7 +3,7 @@ import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import subsetFont from 'subset-font';
-import { areaRowHtml, areaTableRow, distance, nearest, overSea } from '../src/sign.js';
+import { areaRowHtml, areaTableRow, distance, nearest, onlyNote, overSea, usable } from '../src/sign.js';
 import { kmText, median } from './lib/geo.mjs';
 import { entityUrl, esc, josa, jsonFor, kst, longDate, mapUrl, questionUrl, shortDate } from './lib/html.mjs';
 import { changes, fix, goodExample, hasPage, loadAll, reach, rows as rowsOf } from './lib/model.mjs';
@@ -36,12 +36,13 @@ const listed = brands.filter((b) => b.places.length && !b.via && (b === shop || 
 // '냉장고, TV, 노트북 말고 14가지'
 const what = (b, n = 2) => {
   if (b === shop) { const names = b.takesFrom.map((x) => x.name); return `${names.slice(0, n).join(', ')} 말고 ${names.length - n}개 브랜드 접수`; }
-  const own = b.products.filter((p) => fix(b, p.id).state !== 'none').map((p) => p.name);
+  // 거리는 모든 센터에서 재므로, 어느 센터에서나 받는 제품만 적는다.
+  const own = b.products.filter((p) => { const f = fix(b, p.id); return f.state === 'km' && !f.tag && !f.skip; }).map((p) => p.name);
   return own.length > n + 1 ? `${own.slice(0, n).join(', ')} 말고 ${own.length - n}가지` : own.join(', ');
 };
 // 첫 화면의 브랜드 목록. 고치는 방법이 같은 것끼리 묶는다.
 const brandShelves = (href) => {
-  const way = (b) => (listed.includes(b) || b.wait ? '고치는 곳까지 거리를 재는 브랜드' : b.via ? '가까운 하이마트에 접수하는 브랜드' : b.come ? '기사님이 집으로 오는 브랜드' : '전화나 온라인으로 접수하는 브랜드');
+  const way = (b) => (listed.includes(b) ? '고치는 곳까지 거리를 재는 브랜드' : b.via ? '가까운 하이마트에 접수하는 브랜드' : b.come ? '기사님이 집으로 오는 브랜드' : '전화나 온라인으로 접수하는 브랜드');
   const list = brands.filter((b) => hasPage(b) && b.products.length && b !== shop).sort((x, y) => y.products.length - x.products.length);
   return ['고치는 곳까지 거리를 재는 브랜드', '기사님이 집으로 오는 브랜드', '가까운 하이마트에 접수하는 브랜드', '전화나 온라인으로 접수하는 브랜드'].map((w) => `<div class="shelf"><h3>${w}</h3><ul>${list.filter((b) => way(b) === w).map((b) => `<li><a data-keep href="${href(`brand/${b.id}`)}">${esc(b.name)}</a></li>`).join('')}${/하이마트/.test(w) ? `<li><a data-keep href="${href('brand/himart')}">가까운 하이마트 찾기</a></li>` : ''}</ul></div>`).join('');
 };
@@ -145,7 +146,7 @@ function contrast() {
 }
 const gap = contrast();
 const land = landShape(JSON.parse(await readFile(new URL('data/outline.json', ROOT), 'utf8')));
-const placesOf = (row) => brands.find((b) => b.file === row.file).places;
+const placesOf = (row) => usable(brands.find((b) => b.file === row.file).places, row);
 const gapMaps = gap ? `${land}<div class="maps">${[gap.far, gap.near].map(({ row, over }) => `<figure><figcaption><b>${over}곳</b>${esc(row.name)} 50km 밖</figcaption>${dotMap({ name: row.name, spots: spots(row), places: placesOf(row) })}</figure>`).join('')}</div>${mapKey}` : '';
 const gapTitle = gap ? `${josa(gap.p.name, '을/를')} 직접 가서 고치려면, ${josa(gap.far.row.name, '은/는')} 시·군·구 ${regions.length}곳 가운데 ${gap.far.over}곳에서 50km 넘게 가야 합니다` : '';
 const gapText = gap ? `AI 답 ${gap.p.total}개 중 ${gap.far.row.count}개가 ${josa(gap.far.row.name, '을/를')}, ${gap.near.row.count}개가 ${josa(gap.near.row.name, '을/를')} 꼽았습니다. 그런데 ${gap.near.row.name}에서 50km가 넘는 시·군·구는 ${gap.near.over}곳뿐입니다.` : '';
@@ -274,10 +275,10 @@ for (const b of brands.filter((x) => hasPage(x) && x.products.length)) {
   const has = b.places.length > 0 && (b === shop || mineRows.some(({ row }) => row.state === 'km'));
   const n = b.places.length.toLocaleString('ko-KR');
   const over = has ? overCount(plainRow(b)) : 0;
-  const word = b.wait ?? b.call ?? '집으로 옴';
+  const word = b.call ?? '집으로 옴';
   const by = b.places.length ? [...Map.groupBy(b.places, (p) => p.addr.split(' ')[0])].sort((x, y) => y[1].length - x[1].length) : [];
   const short = b.places.length <= SHOW_ALL;
-  const line = (p, i) => `<li data-i="${i}"><b>${esc(p.name)}</b><span class="d"></span><span class="a"><a href="${mapUrl(p.addr)}">${esc(p.addr)}</a>${p.tel ? ` <a href="tel:${p.tel}">${p.tel}</a>` : ''}</span></li>`;
+  const line = (p, i) => `<li data-i="${i}"><b>${esc(p.name)}</b><span class="d"></span><span class="a"><a href="${mapUrl(p.addr)}">${esc(p.addr)}</a>${p.tel ? ` <a href="tel:${p.tel}">${p.tel}</a>` : ''}${onlyNote(p) ? ` <em>${onlyNote(p)}</em>` : ''}</span></li>`;
   const sourceLinks = [b.site, ...(b.sources ?? [])].filter(Boolean).map((s) => `<a href="${esc(s.url)}">${esc(s.label)}</a>`).join(', ');
   const title = b.via ? `${josa(b.name, '이/가')} 고장 나면 하이마트에 접수, 우리 동네에서 몇 km?`
     : has ? `${b.name} ${b === shop ? '수리 접수하는 곳' : '고치는 곳'} ${n}곳, 우리 동네에서 몇 km?` : `${josa(b.name, '이/가')} 고장 나면 어디로? ${word}`;
@@ -372,7 +373,7 @@ page({
 <div class="stack">
 <div><h2>어디에서 어디까지인가요</h2><p>읍·면·동 한가운데에서 고치는 곳까지의 직선거리입니다. 길을 따라가면 보통 더 멉니다.</p></div>
 <div><h2>브랜드 순서는 어떻게 정하나요</h2><p>제품마다 ${AI}에 물은 답을 GenRank.com에서 받아, 최근 4주 답 가운데 브랜드 이름이 나온 답을 셉니다. 많이 나온 순서로 일곱 개까지 보여 줍니다. 답 하나에만 나온 이름과, 다섯 번째부터 고치는 곳을 확인하지 못한 이름은 아래에 작게 적습니다.</p></div>
-<div><h2>고치는 곳 위치는 얼마나 정확한가요</h2><p>브랜드 홈페이지가 위치를 주면 그대로 썼습니다. 주소만 있는 곳은 그 길이나 동의 한가운데로 잡아서 몇 km 다를 수 있습니다. 다이슨, 엡손, 야마하, 혼다, 아이나비, 파인뷰, 샤오미, 소니, 로보락, 레노버, 로지텍이 그렇습니다.</p></div>
+<div><h2>고치는 곳 위치는 얼마나 정확한가요</h2><p>브랜드 홈페이지가 위치를 주면 그대로 썼습니다. 주소만 있는 곳은 그 길이나 동의 한가운데로 잡아서 몇 km 다를 수 있습니다. 다이슨, 엡손, 야마하, 혼다, 아이나비, 파인뷰, 샤오미, 소니, 로보락, 레노버, 로지텍과 삼성 일부가 그렇습니다.</p></div>
 <div><h2>표지판에 나오는 말은 무슨 뜻인가요</h2><ul class="places">
 <li><b>집으로 옴</b><span></span><span class="a">홈페이지에서 출장을 받는 제품입니다. 멀어도 기사님이 옵니다.</span></li>
 <li><b>접수</b><span></span><span class="a">가까운 롯데하이마트에 맡기면 다른 곳에서 고쳐 돌려줍니다. 하이마트는 최소 7일이 걸린다고 안내합니다.</span></li>

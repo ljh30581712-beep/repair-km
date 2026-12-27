@@ -15,6 +15,7 @@ export function brandOf(name, brands, product) {
   let best = null;
   for (const brand of brands) {
     if (brand.only && product && !brand.only.includes(product)) continue;
+    if (brand.not?.some((w) => n.includes(w))) continue; // '링크 갤럭시아'는 갤럭시가 아니다
     for (const w of brand.match) {
       const word = w.toLowerCase();
       const i = at(n, word);

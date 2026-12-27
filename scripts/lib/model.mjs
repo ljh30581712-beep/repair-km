@@ -87,14 +87,15 @@ const mapSearch = (name) => `https://map.naver.com/p/search/${encodeURIComponent
 export function fix(brand, product) {
   const come = brand.come?.includes(product) ?? false;
   const drop = brand.himart?.includes(product) ?? false;
+  const tip = brand.tips?.[product];
+  const common = brand.takes ? undefined : brand.tip; // 받는 제품을 따로 적은 브랜드의 tip은 센터 이야기라 다른 방법에는 쓰지 않는다
   const go = Boolean(brand.file && brand.places.length) && !brand.via && (!brand.takes || brand.takes.includes(product));
   if (go && !(come && !brand.takes?.includes(product))) {
-    return { state: 'km', file: brand.file, tag: brand.tag?.[product], skip: brand.drop?.[product], tip: brand.tips?.[product] ?? (brand.ask?.includes(product) ? '집으로 오는지 먼저 물어보기' : brand.tip), also: come, alt: drop, send: brand.send };
+    return { state: 'km', file: brand.file, tag: brand.tag?.[product], skip: brand.drop?.[product], tip: tip ?? (brand.ask?.includes(product) ? '집으로 오는지 먼저 물어보기' : brand.tip), also: come, alt: drop, send: brand.send };
   }
-  if (come) return { state: 'come', word: '집으로 옴', tip: brand.tip ?? (brand.phone ? `${brand.phone}에 출장 신청` : '') };
+  if (come) return { state: 'come', word: '집으로 옴', tip: tip ?? common ?? (brand.phone ? `${brand.phone}에 출장 신청` : '') };
   if (drop) return { state: 'km', file: 'himart', via: true, tip: '맡기면 7일 넘게 걸림' };
-  if (brand.wait && brand.places.length === 0) return { state: 'wait', word: brand.wait, tip: brand.tip };
-  if (brand.call) return { state: 'call', word: brand.call, tip: brand.tip };
+  if (brand.call) return { state: 'call', word: brand.call, tip: tip ?? common ?? brand.phone };
   return { state: 'none', word: '확인 못 함', find: brand.site ? { url: brand.site.url, label: '공식 찾기 화면' } : { url: mapSearch(brand.name.replace(/\(.*\)/, '')), label: '지도에서 찾아보기' } };
 }
 

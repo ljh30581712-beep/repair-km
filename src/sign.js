@@ -30,6 +30,9 @@ export const withAlt = (hit, alt) => (hit && alt && alt.km + 3 < hit.km ? { ...h
 
 const TAG_NOTE = { drop: '접수만 받는 곳', nohv: '고전압 배터리는 못 고침' };
 export const placeNote = (place) => place.tags.map((t) => TAG_NOTE[t]).find(Boolean) ?? '';
+// 브랜드 화면의 목록에서, 일부 제품만 받는 곳에 붙인다.
+const ONLY = { nopc: '휴대폰, 태블릿, 시계, 이어폰만 받음', nohome: '가전은 안 받음', nomac: '맥은 안 받음' };
+export const onlyNote = (place) => place.tags.map((t) => ONLY[t]).find(Boolean) ?? '';
 
 export function farHtml(row, hit) {
   if (hit) {
