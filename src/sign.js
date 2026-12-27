@@ -1,0 +1,66 @@
+// 표지판 한 줄을 만드는 코드. 화면을 미리 만들 때(Node)와 브라우저에서 같이 쓴다.
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+const RAD = Math.PI / 180;
+// 직선거리(km). 지구를 반지름 6,371km 공으로 본다.
+export function distance(a, b) {
+  const h = Math.sin(((b.la - a.la) * RAD) / 2) ** 2
+    + Math.cos(a.la * RAD) * Math.cos(b.la * RAD) * Math.sin(((b.lo - a.lo) * RAD) / 2) ** 2;
+  return 2 * 6371 * Math.asin(Math.sqrt(h));
+}
+export const kmParts = (km) => (km < 1 ? ['1', 'km 안'] : [String(Math.round(km)), 'km']);
+export const kmText = (km) => kmParts(km).join('');
+
+// 저장된 한 줄 [이름, 짧은 곳 이름, 주소, 위도, 경도, 전화, 표시]을 풀어 쓴다.
+export const unpack = ([name, label, addr, la, lo, tel, tags]) => ({ name, label, addr, la, lo, tel: tel || '', tags: tags ? tags.split(' ') : [] });
+
+// tag가 있으면 그 표시가 있는 곳만, skip이 있으면 그 표시가 없는 곳만 센다.
+export const usable = (places, { tag, skip } = {}) => places.filter((p) => (!tag || p.tags.includes(tag)) && (!skip || !p.tags.includes(skip)));
+
+export function nearest(from, places, count = 1) {
+  return places.map((place) => ({ place, km: distance(from, place) })).sort((a, b) => a.km - b.km).slice(0, count);
+}
+
+const island = (addr) => /^제주/.test(addr);
+// 제주와 육지 사이, 울릉도에서는 배나 비행기를 타야 한다.
+export const overSea = (area, place) => island(area) !== island(place.addr) || (/울릉군/.test(area) && !/울릉군/.test(place.addr));
+
+const TAG_NOTE = { drop: '접수만 받는 곳', nohv: '고전압 배터리는 못 고침' };
+export const placeNote = (place) => place.tags.map((t) => TAG_NOTE[t]).find(Boolean) ?? '';
+
+export function farHtml(row, hit) {
+  if (hit) {
+    const [n, unit] = kmParts(hit.km);
+    return `<span class="place">${esc(hit.place.label)}${hit.sea ? '(바다 건너)' : ''}</span><span class="num">${n}</span><span class="unit">${unit}</span>`;
+  }
+  return `<span class="tag ${row.state === 'come' ? 'good' : row.state === 'none' ? 'dim' : ''}">${esc(row.word)}</span>`;
+}
+
+export function underHtml(row, hit) {
+  if (row.state === 'none') return `<a href="${esc(row.find.url)}">${esc(row.find.label)}</a>`;
+  if (!hit) return `<span>${esc(row.tip ?? '')}</span>`;
+  const say = placeNote(hit.place) || row.tip || (row.also ? '집으로도 옴' : '');
+  return `<span>${esc(hit.place.name)}${say ? `. ${esc(say)}` : ''}</span>`;
+}
+
+// row: { id, name, model, slug, count, state, word, tip, also, find, file, tag, skip, page }
+export function rowHtml(row, i, { hit, total, brandHref, entityHref }) {
+  const name = `<b>${esc(row.name)}</b><small>${esc(row.model)}</small>`;
+  return `<li class="row" data-row="${i}">
+<span class="shield"><span class="sr">AI 답에 많이 나온 순서 </span>${i + 1}</span>
+<div class="who">${row.page ? `<a href="${brandHref(row)}">${name}</a>` : name}</div>
+<div class="far">${farHtml(row, hit)}</div>
+<div class="under">${underHtml(row, hit)}<a href="${entityHref(row)}" title="GenRank.com에서 보기">AI 답 ${total}개 중 ${row.count}개</a></div>
+</li>`;
+}
+
+// 시군구 화면의 한 줄. b: [id, 이름, 이 브랜드 제품], d: { label, name, km, sea }
+export function areaRowHtml([id, name, what], d, href) {
+  const [n, unit] = kmParts(d.km);
+  return `<li class="row plain"><div class="who"><a href="${href(id)}"><b>${esc(name)}</b><small>${esc(what)}</small></a></div>
+<div class="far"><span class="place">${esc(d.label)}${d.sea ? '(바다 건너)' : ''}</span><span class="num">${n}</span><span class="unit">${unit}</span></div>
+<div class="under"><span>${esc(d.name)}</span></div></li>`;
+}
+export function areaTableRow([id, name, what], d, href) {
+  return `<tr><th scope="row"><a href="${href(id)}">${esc(name)}</a><small>${esc(what)}</small></th><td>${esc(d.label)}</td><td${d.km > 50 ? ' class="over"' : ''}><span>${kmText(d.km).replace(' 안', '')}</span></td></tr>`;
+}

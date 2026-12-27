@@ -76,8 +76,9 @@ h3 { font-size: 17px; line-height: 1.4; font-weight: 800; }
 .block { padding: 36px 0; border-top: 2px solid var(--ink); display: grid; gap: 16px; }
 .block > * { min-width: 0; }
 
-/* 동네 찾기 */
-.find { position: relative; display: grid; gap: 6px; }
+/* 제품 고르기와 동네 찾기 */
+.find { display: grid; gap: 12px; }
+.find .town { position: relative; display: grid; gap: 6px; }
 .find label { font-size: 14px; font-weight: 800; }
 .field { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
 .field input, .pick select {
@@ -130,6 +131,19 @@ h3 { font-size: 17px; line-height: 1.4; font-weight: 800; }
 .far .num { font-size: 37px; font-weight: 800; letter-spacing: -0.01em; }
 .far .unit { margin-left: 2px; font-size: 16px; font-weight: 800; }
 .tag { display: inline-block; padding: 6px 9px; border-radius: 4px; background: var(--warn); color: var(--warn-ink); font-size: 16px; line-height: 1.2; font-weight: 800; }
+.tag.good { background: var(--white); color: var(--sign); }
+.tag.dim { background: #c4ccc9; }
+.row.plain { grid-template-columns: minmax(0, 1fr) auto; }
+.row.plain .under { grid-column: 1 / -1; }
+.row.say { display: block; padding: 22px 0; }
+.row.say button { min-height: 40px; margin-left: 6px; padding: 0 14px; border: 2px solid var(--white); border-radius: 8px; background: none; font-weight: 800; }
+.gap { height: 6px; }
+.after { display: grid; gap: 10px; margin-top: 12px; }
+.stack { display: grid; gap: 22px; }
+.low { display: grid; gap: 16px; align-content: start; }
+.short li:nth-child(n+11) { display: none; }
+.more { margin-top: 10px; }
+.stack h2 { margin-bottom: 6px; }
 .under { grid-column: 2 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 5px; font-size: 13px; line-height: 1.5; }
 .under a { position: relative; z-index: 1; padding: 4px 0; margin: -4px 0; }
 .posts { display: flex; justify-content: space-between; padding: 0 19%; }
@@ -138,6 +152,8 @@ h3 { font-size: 17px; line-height: 1.4; font-weight: 800; }
 .plate > b { font-size: 54px; line-height: 1; font-weight: 800; }
 .plate small { font-size: 26px; color: var(--soft); }
 .plate p { font-size: 15px; line-height: 1.55; }
+.plate.wide { padding: 20px; }
+.plate.wide > b { font-size: 64px; }
 .plate a { font-weight: 800; }
 
 /* 브랜드 큰 표지판 */
@@ -185,6 +201,7 @@ th, td { padding: 9px 6px; border-bottom: 1px solid var(--line); text-align: rig
 th:first-child, td:first-child { text-align: left; padding-left: 0; position: sticky; left: 0; background: var(--ground); }
 thead th { border-bottom: 2px solid var(--ink); font-weight: 800; font-size: 14px; }
 tbody th { font-weight: 600; }
+tbody th small { display: block; font-size: 13px; line-height: 1.4; font-weight: 500; color: var(--soft); white-space: normal; }
 td.over { font-weight: 800; }
 td.over span { border-bottom: 3px solid var(--warn); }
 tr.on th, tr.on td { background: #cfe0d8; }
@@ -207,6 +224,13 @@ tr.on th, tr.on td { background: #cfe0d8; }
 .areas details[open] summary::after { content: "–"; }
 .areas ul { display: flex; flex-wrap: wrap; gap: 0 16px; padding: 0 0 14px; }
 .areas a { display: inline-flex; align-items: center; min-height: 40px; }
+/* 제품 목록: 묶음마다 한 줄 */
+.shelves { display: grid; }
+.shelf { padding: 10px 0; border-top: 1px solid var(--line); }
+.shelf:first-child { border-top: 0; padding-top: 0; }
+.shelf h3 { font-size: 14px; color: var(--soft); }
+.shelf ul { display: flex; flex-wrap: wrap; gap: 0 16px; }
+.shelf a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 700; }
 .links { display: flex; flex-wrap: wrap; gap: 0 18px; }
 .links a { display: inline-flex; align-items: center; min-height: 40px; }
 
@@ -219,7 +243,7 @@ tr.on th, tr.on td { background: #cfe0d8; }
 .answers .lamp.half { background: var(--warn); }
 .answers q { display: block; font-size: 16px; line-height: 1.55; }
 
-/* 내 청소기 */
+/* 내 제품 */
 .mine { padding: 14px 16px; border: 2px solid var(--ink); border-radius: 8px; background: #cfe0d8; display: grid; gap: 8px; }
 .mine p { font-size: 15px; }
 #mine { margin-bottom: 20px; }
@@ -247,6 +271,10 @@ tr.on th, tr.on td { background: #cfe0d8; }
   .lead { font-size: 18px; }
   .stage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 56px; padding-top: 18px; padding-bottom: 64px; align-items: start; }
   .stage .left { display: grid; gap: 22px; position: sticky; top: 20px; }
+  .stage.three { grid-template-rows: auto 1fr; }
+  .stage.three .left { position: static; }
+  .stage.three .right { grid-column: 2; grid-row: 1 / span 2; }
+  .stage.three .low { grid-column: 1; }
   .sign-in { padding: 18px 24px 8px; }
   .row { grid-template-columns: 54px minmax(0, 1fr) auto; column-gap: 16px; padding: 14px 0 13px; }
   .shield { width: 54px; height: 38px; font-size: 21px; }

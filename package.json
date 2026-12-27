@@ -1,8 +1,8 @@
 {
   "name": "repair-km",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "AI가 추천한 로봇청소기가 고장 나면 우리 동네에서 수리센터까지 몇 km인지 재는 사이트",
+  "description": "AI가 추천한 제품이 고장 나면 우리 동네에서 고치는 곳까지 몇 km인지 재는 사이트",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -11,7 +11,7 @@
     "fetch": "node scripts/fetch-genrank.mjs",
     "build": "node scripts/build.mjs",
     "shots": "node scripts/shots.mjs",
-    "preview": "GENRANK_DIR=test/preview EXPLICIT_INDEX=1 OUT_DIR=preview node scripts/build.mjs",
+    "preview": "EXPLICIT_INDEX=1 OUT_DIR=preview node scripts/build.mjs",
     "test": "node --test"
   },
   "dependencies": {

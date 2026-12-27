@@ -1,174 +1,1731 @@
 {
-  "checked": "2026-12-27",
-  "brands": [
+ "checked": "2026-12-28",
+ "brands": [
+  {
+   "id": "samsung",
+   "name": "삼성",
+   "match": [
+    "삼성",
+    "samsung",
+    "비스포크",
+    "bespoke",
+    "갤럭시",
+    "galaxy",
+    "제트봇",
+    "무풍",
+    "프리스타일",
+    "freestyle",
+    "crystal uhd",
+    "nz63",
+    "dw80",
+    "dw90",
+    "df90",
+    "qn90",
+    "wd80"
+   ],
+   "phone": "1588-3366",
+   "file": "samsung",
+   "place": "삼성전자서비스 센터",
+   "wait": "점검 중",
+   "tip": "홈페이지 점검이 끝나면 채움",
+   "about": "삼성전자서비스 홈페이지가 12월 28일 오전 6시까지 점검이라 전국 센터 목록을 아직 받지 못했습니다.",
+   "site": {
+    "label": "삼성전자서비스 센터 찾기",
+    "url": "https://www.samsungsvc.co.kr/reserve/searchCenter",
+    "date": "2026-12-28"
+   },
+   "sources": [
     {
-      "id": "roborock",
-      "name": "로보락",
-      "match": ["로보락", "roborock", "qrevo", "q revo", "saros", "s10 maxv"],
-      "phone": "1577-8911",
-      "centers": { "kind": "list", "file": "roborock" },
-      "drop": true,
-      "signNote": "출장은 직배수 모델만",
-      "ways": [
-        { "kind": "come", "state": "cond", "text": "물이 자동으로 들어오고 빠지게 설치하는 직배수 모델만 기사님이 옵니다. S10 MaxV Ultra, S9 MaxV Ultra, S9 MaxV Slim, S8 MaxV Ultra, Saros Z70입니다.", "src": [1, 2] },
-        { "kind": "drop", "state": "yes", "text": "가까운 롯데하이마트에 맡기면 다른 곳에서 고쳐서 돌려줍니다. 하이마트는 수리센터에 도착한 뒤 다시 보낼 때까지 최소 7일이 걸린다고 안내합니다.", "src": [0, 3] },
-        { "kind": "go", "state": "yes", "text": "그 자리에서 고치는 곳은 전국 {n}곳입니다. 가기 전에 1577-8911로 부품이 있는지 물어보세요.", "src": [0] },
-        { "kind": "send", "state": "yes", "text": "1577-8911로 신청하면 포장 박스를 보내 주고 가지러 옵니다.", "src": [4] }
-      ],
-      "ask": ["직배수로 설치하는 모델인가요?", "{town}까지 기사님이 오나요?", "국내 정식 유통 제품인가요?"],
-      "sources": [
-        { "label": "로보락 공식 A/S 센터 찾기", "url": "https://www.meet-roborock.com/main/customer/sub02.html", "date": "2026-12-27" },
-        { "label": "아시아경제, 직배수 모델 출장 A/S", "url": "https://cm.asiae.co.kr/en/article/2026022309575163566", "date": "2026-02-23" },
-        { "label": "뉴데일리, 로보락 A/S 강화", "url": "https://biz.newdaily.co.kr/site/data/html/2026/07/09/2026070900124.amp.html", "date": "2026-07-09" },
-        { "label": "롯데하이마트 가전 수리 안내", "url": "https://www.e-himart.co.kr/app/as/mainPage", "date": "2026-12-27" },
-        { "label": "로보락 도어 투 도어 안내", "url": "https://www.meet-roborock.com/main/security/sub03.html", "date": "2026-12-27" }
-      ]
+     "label": "삼성전자서비스 홍성센터",
+     "url": "https://www.samsungsvc.co.kr/reserve/searchCenter/147",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "lg",
+   "name": "LG",
+   "match": [
+    "lg",
+    "엘지",
+    "디오스",
+    "휘센",
+    "트롬",
+    "코드제로",
+    "퓨리케어",
+    "스타일러",
+    "시네빔",
+    "올레드",
+    "오브제컬렉션",
+    "스탠바이미",
+    "김치톡톡",
+    "due1",
+    "due2",
+    "due4",
+    "dee6",
+    "bei3",
+    "bef3",
+    "fc25",
+    "w20w",
+    "sc5m"
+   ],
+   "phone": "1544-7777",
+   "file": "lg",
+   "place": "LG전자 서비스센터",
+   "takes": [
+    "tv",
+    "projector",
+    "laptop",
+    "desktop",
+    "monitor",
+    "tablet",
+    "air-purifier",
+    "dehumidifier",
+    "cordless-vacuum",
+    "robot-vacuum",
+    "speaker",
+    "earbuds"
+   ],
+   "come": [
+    "tv",
+    "projector",
+    "refrigerator",
+    "kimchi-refrigerator",
+    "laptop",
+    "desktop",
+    "monitor",
+    "washer-dryer",
+    "clothing-care",
+    "air-conditioner",
+    "air-purifier",
+    "dehumidifier",
+    "dishwasher",
+    "water-purifier",
+    "induction",
+    "cordless-vacuum",
+    "robot-vacuum",
+    "speaker",
+    "massage-chair"
+   ],
+   "about": "LG전자 홈페이지에서 센터에 들고 갈 수 있는 제품과 기사님이 집으로 오는 제품을 나눠 예약을 받습니다. 냉장고, 세탁기, 에어컨처럼 큰 제품은 집으로 오고, 태블릿과 이어폰은 센터로 가져가야 합니다.",
+   "site": {
+    "label": "LG전자 센터 찾기",
+    "url": "https://www.lge.co.kr/support/find-service-center",
+    "date": "2026-12-28"
+   },
+   "sources": [
+    {
+     "label": "LG전자 센터 방문 예약",
+     "url": "https://www.lge.co.kr/support/visit-center-reservation",
+     "date": "2026-12-28"
     },
     {
-      "id": "samsung",
-      "name": "삼성",
-      "match": ["삼성", "samsung", "비스포크", "bespoke", "제트봇"],
-      "phone": "1588-3366",
-      "centers": { "kind": "partial", "file": "samsung", "note": "삼성전자서비스 사이트가 12월 28일 오전 6시까지 점검이라 전국 센터 목록을 아직 못 받았습니다." },
-      "drop": false,
-      "signNote": "출장은 전화로 확인",
-      "ways": [
-        { "kind": "go", "state": "call", "text": "전국 센터 목록을 받는 중입니다. 홍성센터는 평일 11시부터 13시까지 가전 수리를 쉽니다. 다른 센터도 가기 전에 시간을 확인하세요.", "src": [0, 1] },
-        { "kind": "come", "state": "call", "text": "출장 예약 페이지가 있습니다. 로봇청소기도 집에서 고쳐 주는지는 1588-3366에 물어보세요.", "src": [2] }
-      ],
-      "ask": ["로봇청소기도 집으로 와서 고쳐 주나요?", "{town}에서 제일 가까운 센터가 로봇청소기를 받나요?", "무상 수리는 몇 년인가요?"],
-      "sources": [
-        { "label": "삼성전자서비스 센터 찾기", "url": "https://www.samsungsvc.co.kr/reserve/searchCenter", "date": "2026-12-27" },
-        { "label": "삼성전자서비스 홍성센터", "url": "https://www.samsungsvc.co.kr/reserve/searchCenter/147", "date": "2026-12-27" },
-        { "label": "삼성전자 고객지원", "url": "https://www.samsung.com/sec/support/", "date": "2026-12-27" }
-      ]
+     "label": "LG전자 출장 서비스 예약",
+     "url": "https://www.lge.co.kr/support/service-engineer-reservation",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "cuckoo",
+   "name": "쿠쿠",
+   "match": [
+    "쿠쿠",
+    "cuckoo"
+   ],
+   "phone": "1588-8899",
+   "file": "cuckoo",
+   "place": "쿠쿠스토어",
+   "tip": "평일 18시, 토요일 13시까지",
+   "ask": [
+    "water-purifier",
+    "bidet",
+    "kimchi-refrigerator",
+    "induction",
+    "massage-chair"
+   ],
+   "about": "쿠쿠스토어는 팔기도 하고 고치기도 하는 매장입니다. 공식 안내는 평일 09:00~18:00, 토요일 09:00~13:00이고 끝나기 한 시간 전까지 오라고 적어 두었습니다. 정수기나 비데처럼 빌려 쓰는 제품은 1577-0010으로 따로 받습니다.",
+   "site": {
+    "label": "쿠쿠 매장/서비스센터 찾기",
+    "url": "https://www.cuckoo.co.kr/customer/customerServiceCenterFind",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "cuchen",
+   "name": "쿠첸",
+   "match": [
+    "쿠첸",
+    "cuchen"
+   ],
+   "file": "cuchen",
+   "place": "쿠첸 서비스센터",
+   "tip": "평일 18시, 토요일 13시까지",
+   "about": "공식 안내는 평일 09:00~18:00, 토요일 09:00~13:00입니다. 센터마다 기사님이 찾아가는 지역이 따로 적혀 있습니다.",
+   "site": {
+    "label": "쿠첸 A/S 센터 찾기",
+    "url": "https://www.cuchenmall.co.kr/shop/warranty_service_center.php",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "apple",
+   "name": "애플",
+   "match": [
+    "apple",
+    "애플",
+    "아이패드",
+    "ipad",
+    "맥북",
+    "macbook",
+    "아이폰",
+    "iphone",
+    "에어팟",
+    "airpods",
+    "아이맥",
+    "imac"
+   ],
+   "file": "apple",
+   "place": "애플 공인 서비스",
+   "drop": {
+    "laptop": "nomac",
+    "desktop": "nomac"
+   },
+   "about": "애플스토어와 애플이 인정한 서비스 업체입니다. 애플 공식 사이트에서 전국을 나눠 찾은 목록이고, 미리 예약하고 가는 편이 좋습니다.",
+   "site": {
+    "label": "애플 공인 서비스 찾기",
+    "url": "https://getsupport.apple.com/repair-locations",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "hyundai",
+   "name": "현대",
+   "match": [
+    "현대",
+    "hyundai",
+    "캐스퍼",
+    "그랜저",
+    "쏘나타",
+    "아반떼",
+    "아이오닉",
+    "ioniq",
+    "싼타페",
+    "투싼",
+    "팰리세이드",
+    "palisade",
+    "코나",
+    "제네시스",
+    "genesis",
+    "gv60",
+    "gv70",
+    "gv80",
+    "g70",
+    "g80"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ],
+   "phone": "080-600-6000",
+   "file": "hyundai",
+   "place": "현대 블루핸즈·하이테크센터",
+   "tag": {
+    "electric-car": "ev"
+   },
+   "tips": {
+    "electric-car": "전기차를 고치는 곳만 셈"
+   },
+   "about": "현대자동차 홈페이지에 있는 블루핸즈와 하이테크센터입니다. 전기차는 홈페이지에 \"전기차 수리\"라고 표시된 곳만 셌습니다.",
+   "site": {
+    "label": "현대자동차 정비소 검색",
+    "url": "https://www.hyundai.com/kr/ko/service-membership/maintenance-service/service-center-search",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "kia",
+   "name": "기아",
+   "match": [
+    "기아",
+    "kia",
+    "쏘렌토",
+    "스포티지",
+    "셀토스",
+    "k5",
+    "k8"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ],
+   "phone": "080-200-2000",
+   "file": "kia",
+   "place": "기아 오토큐·직영센터",
+   "tips": {
+    "electric-car": "배터리 작업이 되는지 먼저 물어보기"
+   },
+   "about": "기아멤버스 홈페이지에 있는 오토큐와 직영 서비스센터입니다. 고전압 배터리 작업을 안 하는 곳도 있어서, 전기차는 예약할 때 먼저 물어보세요.",
+   "site": {
+    "label": "기아 Auto Q 검색",
+    "url": "https://members.kia.com/kr/view/qnet/asn_prct/qnet_asn_prct_index.do",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "tesla",
+   "name": "테슬라",
+   "match": [
+    "테슬라",
+    "tesla",
+    "model y",
+    "model 3"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ],
+   "phone": "080-617-1399",
+   "file": "tesla",
+   "place": "테슬라 서비스센터",
+   "about": "테슬라 홈페이지에 있는 서비스센터입니다. 원주, 창원, 분당, 노원은 \"고전압 불가\"라고 적혀 있어 배터리 쪽 고장은 다른 곳으로 가야 할 수 있습니다.",
+   "site": {
+    "label": "테슬라 서비스 센터 목록",
+    "url": "https://www.tesla.com/ko_kr/findus/list/services/South+Korea",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "winix",
+   "name": "위닉스",
+   "match": [
+    "위닉스",
+    "winix",
+    "뽀송"
+   ],
+   "phone": "1544-5081",
+   "file": "winix",
+   "place": "위닉스 센터",
+   "about": "위닉스 센터는 세 가지입니다. 그 자리에서 고치는 곳, 접수만 받는 곳, 출장만 하는 곳이 나뉘어 있어서 출장만 하는 11곳은 거리에서 뺐습니다. 홍성센터도 출장만 합니다.",
+   "site": {
+    "label": "위닉스 서비스 센터 찾기",
+    "url": "https://www.winix.com/as/search",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "shinil",
+   "name": "신일",
+   "match": [
+    "신일",
+    "shinil"
+   ],
+   "phone": "1577-6667",
+   "file": "shinil",
+   "place": "신일전자 서비스센터",
+   "about": "신일전자 홈페이지에 \"센터 수리 가능\"과 \"센터 수리 불가\"가 나뉘어 있습니다. 불가인 곳은 접수만 받습니다.",
+   "site": {
+    "label": "신일전자 서비스센터 찾기",
+    "url": "https://www.shinil.co.kr/support/locations?kind=service",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "xiaomi",
+   "name": "샤오미",
+   "match": [
+    "샤오미",
+    "xiaomi",
+    "레드미",
+    "redmi",
+    "포코",
+    "poco",
+    "미지아",
+    "mijia",
+    "미에어"
+   ],
+   "phone": "070-8015-1154",
+   "file": "xiaomi",
+   "place": "샤오미 서비스센터",
+   "takes": [
+    "phone",
+    "tablet",
+    "smartwatch",
+    "earbuds",
+    "air-purifier",
+    "hair-dryer",
+    "fan",
+    "robot-vacuum"
+   ],
+   "tag": {
+    "robot-vacuum": "robot"
+   },
+   "tip": "택배로도 받음",
+   "tips": {
+    "robot-vacuum": "로봇청소기는 여기서만. 택배로도 받음"
+   },
+   "about": "샤오미 홈페이지에 \"모바일, ECO, PAD\"를 받는다고 적힌 곳입니다. ECO는 공기청정기 같은 작은 가전으로 보고 셌습니다. 로봇청소기를 받는다고 적힌 곳은 서울역점 한 곳입니다. 070-8015-1154로 신청하면 택배로 가지러 오는데, 한국에서 판매한 공식 제품만 됩니다.",
+   "site": {
+    "label": "샤오미 서비스 센터",
+    "url": "https://www.mi.com/kr/support/service-centre/",
+    "date": "2026-12-28"
+   },
+   "sources": [
+    {
+     "label": "샤오미 택배 수거 안내",
+     "url": "https://www.mi.com/kr/support/",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "dyson",
+   "name": "다이슨",
+   "match": [
+    "다이슨",
+    "dyson"
+   ],
+   "phone": "1588-4253",
+   "file": "dyson",
+   "place": "다이슨 서비스센터",
+   "tip": "택배로 보내도 됨",
+   "about": "다이슨 홈페이지에 있는 프리미엄, 프로페셔널 서비스센터입니다. 접수만 받는 다이슨 스토어는 뺐습니다.",
+   "site": {
+    "label": "다이슨 서비스 센터",
+    "url": "https://www.dyson.co.kr/stores/service-center",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "sony",
+   "name": "소니",
+   "match": [
+    "소니",
+    "sony",
+    "wh-1000xm",
+    "wf-1000xm"
+   ],
+   "phone": "1588-0911",
+   "file": "sony",
+   "place": "소니 서비스센터",
+   "takes": [
+    "earbuds",
+    "headphones",
+    "speaker"
+   ],
+   "about": "소니코리아 홈페이지에서 \"오디오 및 주변기기\"를 받는 센터만 골랐습니다. 울산을 뺀 센터는 택배로도 받습니다.",
+   "site": {
+    "label": "소니 A/S 센터 찾기",
+    "url": "https://www.sony.co.kr/scs/handler/Service-AsCenter?asa=Sa",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "epson",
+   "name": "엡손",
+   "match": [
+    "엡손",
+    "epson",
+    "ecotank",
+    "et-"
+   ],
+   "file": "epson",
+   "place": "엡손 서비스센터",
+   "takes": [
+    "printer",
+    "projector"
+   ],
+   "tip": "평일 18시, 토요일 12시까지",
+   "about": "엡손 홈페이지에 있는 서비스센터입니다. 토요일에는 전화하고 가라고 적혀 있습니다.",
+   "site": {
+    "label": "엡손 서비스센터 검색",
+    "url": "https://www.epson.co.kr/ServiceCenterLocator",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "brother",
+   "name": "브라더",
+   "match": [
+    "브라더",
+    "brother",
+    "dcp-",
+    "mfc-",
+    "hl-"
+   ],
+   "file": "brother",
+   "place": "브라더 서비스 지정점",
+   "takes": [
+    "printer"
+   ],
+   "tip": "부품이 있는지 전화하고 가기",
+   "about": "브라더 홈페이지에 있는 공인 서비스 지정점입니다. 부품과 수리가 되는지 먼저 전화하라고 적혀 있습니다.",
+   "site": {
+    "label": "브라더 공인 서비스 지정점",
+    "url": "https://www.brother-korea.com/ko-kr/support/vendors",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "inavi",
+   "name": "아이나비",
+   "match": [
+    "아이나비",
+    "inavi"
+   ],
+   "phone": "1577-4242",
+   "file": "inavi",
+   "place": "아이나비 A/S 센터·지정점",
+   "takes": [
+    "dash-cam"
+   ],
+   "about": "아이나비 홈페이지에 있는 A/S 센터와 서비스 지정점입니다.",
+   "site": {
+    "label": "아이나비 서비스 센터안내",
+    "url": "https://www.inavi.com/custcenter/list/",
+    "date": "2026-12-28"
+   },
+   "sources": [
+    {
+     "label": "아이나비 서비스지정점",
+     "url": "https://www.inavi.com/custcenter/aslocinfo-2/",
+     "date": "2026-12-28"
+    }
+   ]
+  },
+  {
+   "id": "finevu",
+   "name": "파인뷰",
+   "match": [
+    "파인뷰",
+    "finevu"
+   ],
+   "phone": "1588-4458",
+   "file": "finevu",
+   "place": "파인뷰 센터·지정점",
+   "takes": [
+    "dash-cam"
+   ],
+   "about": "파인뷰 홈페이지에 있는 성남 서비스센터와 공식 서비스 지정점 5곳이 전부입니다.",
+   "site": {
+    "label": "파인뷰 공식 서비스 지정점",
+    "url": "https://www.fine-drive.com/custcenter/servicebranch.do",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "yamaha",
+   "name": "야마하",
+   "match": [
+    "야마하",
+    "yamaha"
+   ],
+   "only": [
+    "motorcycle"
+   ],
+   "file": "yamaha",
+   "place": "야마하 딜러·서비스점",
+   "about": "야마하 홈페이지에 있는 딜러점과 서비스점입니다. 딜러점은 팔기도 하고 정비도 합니다.",
+   "site": {
+    "label": "야마하 딜러/서비스점 찾기",
+    "url": "https://www.ysk.co.kr/support/find_dealer.php",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "samchuly",
+   "name": "삼천리",
+   "match": [
+    "삼천리",
+    "팬텀"
+   ],
+   "only": [
+    "e-bike"
+   ],
+   "phone": "02-2671-3000",
+   "file": "samchuly",
+   "place": "삼천리 전기자전거 서비스지정점",
+   "about": "삼천리자전거 대리점 906곳 가운데 \"전기자전거 서비스지정점\"으로 표시된 곳만 셌습니다.",
+   "site": {
+    "label": "삼천리자전거 대리점 찾기",
+    "url": "https://www.samchuly.co.kr/index.php/dealer/lists",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "roborock",
+   "name": "로보락",
+   "match": [
+    "로보락",
+    "roborock",
+    "qrevo",
+    "q revo",
+    "saros",
+    "s10 maxv"
+   ],
+   "phone": "1577-8911",
+   "file": "roborock",
+   "place": "로보락 서비스센터",
+   "takes": [
+    "robot-vacuum",
+    "cordless-vacuum"
+   ],
+   "tip": "하이마트나 택배로도 맡김",
+   "himart": true,
+   "about": "그 자리에서 고치는 센터입니다. 가까운 롯데하이마트에 맡겨도 되는데, 하이마트는 수리센터에 도착한 뒤 다시 보낼 때까지 최소 7일이 걸린다고 안내합니다. 1577-8911로 신청하면 포장 박스를 보내 주고 가지러 옵니다. 물을 자동으로 채우고 빼게 설치하는 직배수 모델은 기사님이 옵니다.",
+   "site": {
+    "label": "로보락 공식 A/S 센터 찾기",
+    "url": "https://www.meet-roborock.com/main/customer/sub02.html",
+    "date": "2026-12-27"
+   },
+   "sources": [
+    {
+     "label": "로보락 도어 투 도어 안내",
+     "url": "https://www.meet-roborock.com/main/security/sub03.html",
+     "date": "2026-12-27"
     },
     {
-      "id": "mova",
-      "name": "MOVA",
-      "match": ["mova", "모바"],
-      "centers": { "kind": "none", "sign": "접수만", "note": "맡기는 곳은 하이마트인데, 고치는 곳 주소를 알려 주는 안내는 찾지 못했습니다." },
-      "drop": true,
-      "signNote": "고치는 곳 주소 안내 없음",
-      "ways": [
-        { "kind": "drop", "state": "yes", "text": "롯데하이마트에서 365일 접수하고 찾아갈 수 있습니다.", "src": [0] },
-        { "kind": "send", "state": "yes", "text": "집으로 와서 가져가는 수거 서비스도 한다고 발표했습니다.", "src": [0] },
-        { "kind": "go", "state": "unknown", "text": "바로 들고 가서 고칠 수 있는 곳을 찾지 못했습니다.", "src": [] }
-      ],
-      "ask": ["맡기면 어디에서 고치나요?", "고쳐서 돌려받기까지 며칠 걸리나요?", "3년 무상 보증에 배터리도 들어가나요?"],
-      "sources": [
-        { "label": "브릿지경제, 모바 한국 진출 발표", "url": "https://viva100.com/article/20250820500979", "date": "2025-08-20" }
-      ]
+     "label": "롯데하이마트 가전 수리 안내",
+     "url": "https://www.e-himart.co.kr/app/as/mainPage",
+     "date": "2026-12-27"
     },
     {
-      "id": "dreame",
-      "name": "드리미",
-      "match": ["드리미", "dreame"],
-      "phone": "1566-8134",
-      "centers": { "kind": "hidden", "sign": "전화 확인", "note": "협력 센터가 코오롱글로벌 29곳쯤, SK네트웍스서비스 30곳쯤이라고 하는데, 위치를 보여 주던 공식 페이지가 12월 27일에 열리지 않았습니다." },
-      "drop": true,
-      "signNote": "센터 찾기 페이지가 닫힘",
-      "ways": [
-        { "kind": "drop", "state": "yes", "text": "정식으로 판매한 제품은 전국 롯데하이마트에서 접수합니다.", "src": [0] },
-        { "kind": "go", "state": "call", "text": "협력 센터는 60곳쯤 되지만 위치를 보여 주던 페이지가 열리지 않습니다. 1566-8134에 가까운 센터를 물어보세요.", "src": [1, 2] },
-        { "kind": "come", "state": "call", "text": "기사님이 집으로 오는지는 모델마다 다를 수 있습니다. X50, X40 계열과 LIVO는 1544-1201, 나머지는 1566-8134에 물어보세요.", "src": [2] }
-      ],
-      "ask": ["어느 회사가 수입한 제품인가요?", "{town}에서 제일 가까운 센터는 어디인가요?", "{town}까지 기사님이 오나요?"],
-      "sources": [
-        { "label": "비즈워치, 드리미 하이마트 접수 확대", "url": "https://news.bizwatch.co.kr/article/industry/2025/12/15/0005", "date": "2025-12-15" },
-        { "label": "디지털데일리, 드리미 A/S 협력 센터 수", "url": "https://www.ddaily.co.kr/page/view/2026082115171226719", "date": "2026-08-21" },
-        { "label": "드리미 공식 A/S 연락처", "url": "https://store.kr.dreametech.com/pages/after-sales-service", "date": "2026-12-27" }
-      ]
+     "label": "아시아경제, 직배수 모델 출장 A/S",
+     "url": "https://cm.asiae.co.kr/en/article/2026022309575163566",
+     "date": "2026-02-23"
+    }
+   ]
+  },
+  {
+   "id": "ecovacs",
+   "name": "에코백스",
+   "match": [
+    "에코백스",
+    "에코벡스",
+    "ecovacs",
+    "deebot",
+    "디봇"
+   ],
+   "phone": "1588-8416",
+   "file": "ecovacs",
+   "place": "에코백스 지정점",
+   "takes": [
+    "robot-vacuum"
+   ],
+   "tip": "가기 전에 전화로 확인",
+   "about": "공식 목록을 찾지 못해 블로그에 적힌 지정점 5곳의 주소를 옮겼습니다. 가기 전에 1588-8416으로 꼭 확인하세요. 구로 지정점은 택배로도 받는다고 적혀 있습니다.",
+   "sources": [
+    {
+     "label": "walla7, 에코백스 지정점 5곳(블로그)",
+     "url": "https://walla7.com/entry/%EC%97%90%EC%BD%94%EB%B0%B1%EC%8A%A4-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0-AS-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%84%BC%ED%84%B0-%EC%88%98%EB%A6%AC%EB%B0%A9%EB%B2%95-%EB%B9%84%EC%9A%A9/",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "everybot",
+   "name": "에브리봇",
+   "match": [
+    "에브리봇",
+    "everybot"
+   ],
+   "phone": "070-4938-7920",
+   "file": "everybot",
+   "place": "에브리봇 A/S 센터",
+   "takes": [
+    "robot-vacuum"
+   ],
+   "tip": "들고 가도 되는지 먼저 전화하기",
+   "about": "공식 A/S 센터는 성남 한 곳입니다. 들고 가도 되는지는 안내에 없으니 070-4938-7920으로 먼저 물어보세요. 공식몰에서 A/S를 접수하면 택배로 가지러 옵니다.",
+   "site": {
+    "label": "에브리봇 공식 연락처",
+    "url": "https://www.everybot.co.kr/contact",
+    "date": "2026-12-27"
+   },
+   "sources": [
+    {
+     "label": "MAKE2T, 에브리봇 A/S 접수 방법(블로그)",
+     "url": "https://www.make2t.kr/2026/12/everybot-customer-service-as.html",
+     "date": "2026-12-27"
+    }
+   ]
+  },
+  {
+   "id": "kd-navien",
+   "name": "경동나비엔",
+   "match": [
+    "경동나비엔",
+    "경동 나비엔",
+    "나비엔",
+    "navien"
+   ],
+   "phone": "1588-1144",
+   "call": "전화 접수",
+   "tip": "1588-1144, 24시간 받음",
+   "about": "1588-1144에서 24시간 접수합니다. 홈페이지에는 전국 A/S 센터 11곳과 서비스 조직 340여 곳이 있고, 출장비는 거리와 상관없이 제품마다 정해져 있다고 적혀 있습니다.",
+   "site": {
+    "label": "경동나비엔 고객 서비스",
+    "url": "https://www.kdnavien.co.kr/ko/service",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "bodyfriend",
+   "name": "바디프랜드",
+   "match": [
+    "바디프랜드",
+    "bodyfriend"
+   ],
+   "come": [
+    "massage-chair"
+   ],
+   "tip": "보증이 끝나면 출장비 35,000원",
+   "about": "홈페이지에서 서비스를 접수하면 기사님이 옵니다. 안마의자 출장비는 35,000원이라고 적혀 있습니다.",
+   "site": {
+    "label": "바디프랜드 서비스 접수",
+    "url": "https://cs.bodyfriend.co.kr/service/service_info?service=after",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "coway",
+   "name": "코웨이",
+   "match": [
+    "코웨이",
+    "coway",
+    "비렉스",
+    "berex",
+    "룰루"
+   ],
+   "call": "온라인 신청",
+   "tip": "코웨이닷컴에서 A/S 신청",
+   "about": "코웨이닷컴에서 A/S를 신청합니다. 찾아가서 고치는 센터 목록은 찾지 못했습니다.",
+   "site": {
+    "label": "코웨이 A/S 신청",
+    "url": "https://www.coway.com/cs/as/as_step1",
+    "date": "2026-12-28"
+   },
+   "sources": []
+  },
+  {
+   "id": "dreame",
+   "name": "드리미",
+   "match": [
+    "드리미",
+    "dreame"
+   ],
+   "phone": "1566-8134",
+   "call": "하이마트 접수",
+   "tip": "협력 센터 위치는 전화로 확인",
+   "himart": true,
+   "about": "정식으로 판매한 제품은 전국 롯데하이마트에서 접수합니다. 협력 센터가 60곳쯤 있다고 하는데 위치를 보여 주던 페이지가 열리지 않습니다. 1566-8134에 가까운 센터를 물어보세요.",
+   "site": {
+    "label": "드리미 공식 A/S 연락처",
+    "url": "https://store.kr.dreametech.com/pages/after-sales-service",
+    "date": "2026-12-27"
+   },
+   "sources": [
+    {
+     "label": "비즈워치, 드리미 하이마트 접수 확대",
+     "url": "https://news.bizwatch.co.kr/article/industry/2025/12/15/0005",
+     "date": "2025-12-15"
     },
     {
-      "id": "ecovacs",
-      "name": "에코백스",
-      "match": ["에코백스", "에코벡스", "ecovacs", "deebot", "디봇"],
-      "phone": "1588-8416",
-      "centers": { "kind": "list", "file": "ecovacs", "note": "공식 목록이 아니라 블로그에 적힌 주소입니다. 가기 전에 전화로 확인하세요." },
-      "drop": false,
-      "signNote": "가기 전에 전화 확인",
-      "ways": [
-        { "kind": "go", "state": "call", "text": "들고 갈 수 있는 지정점은 전국 {n}곳으로 알려져 있습니다. 공식 목록을 찾지 못해 블로그에 적힌 주소를 옮겼으니, 가기 전에 1588-8416으로 꼭 확인하세요.", "src": [0] },
-        { "kind": "come", "state": "call", "text": "출장 수리를 한다는 글은 많은데 공식 안내를 찾지 못했습니다. 1588-8416에 물어보세요.", "src": [] },
-        { "kind": "send", "state": "call", "text": "구로 지정점은 택배로도 받는다고 적혀 있습니다. 먼저 전화로 접수해야 합니다.", "src": [0] }
-      ],
-      "ask": ["{town}까지 기사님이 오나요?", "제일 가까운 지정점이 이 모델을 고칠 수 있나요?", "택배로 보내면 배송비는 누가 내나요?"],
-      "sources": [
-        { "label": "walla7, 에코백스 지정점 5곳(블로그)", "url": "https://walla7.com/entry/%EC%97%90%EC%BD%94%EB%B0%B1%EC%8A%A4-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0-AS-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%84%BC%ED%84%B0-%EC%88%98%EB%A6%AC%EB%B0%A9%EB%B2%95-%EB%B9%84%EC%9A%A9/", "date": "2026-12-27" }
-      ]
-    },
+     "label": "디지털데일리, 드리미 A/S 협력 센터 수",
+     "url": "https://www.ddaily.co.kr/page/view/2026082115171226719",
+     "date": "2026-08-21"
+    }
+   ]
+  },
+  {
+   "id": "mova",
+   "name": "MOVA",
+   "match": [
+    "mova",
+    "모바"
+   ],
+   "call": "하이마트 접수",
+   "tip": "고치는 곳 주소 안내는 못 찾음",
+   "himart": true,
+   "only": [
+    "robot-vacuum",
+    "cordless-vacuum"
+   ],
+   "about": "롯데하이마트에서 365일 접수한다고 발표했습니다. 어디에서 고치는지 알려 주는 안내는 찾지 못했습니다.",
+   "sources": [
     {
-      "id": "pretticare",
-      "name": "프리티케어",
-      "match": ["프리티케어", "pretticare", "prettycare"],
-      "centers": { "kind": "none", "sign": "못 찾음", "note": "12월 27일에 검색해 봤지만 고치는 곳도, 고객센터 번호도 찾지 못했습니다." },
-      "drop": false,
-      "signNote": "고객센터 번호도 못 찾음",
-      "ways": [
-        { "kind": "go", "state": "unknown", "text": "검색으로는 고치는 곳과 고객센터 번호를 찾지 못했습니다. 없다는 뜻은 아닙니다. 판매 페이지 맨 아래에 적힌 'A/S 책임자' 전화번호를 사기 전에 확인하세요.", "src": [] }
-      ],
-      "ask": ["A/S 책임자와 전화번호가 어떻게 되나요?", "고장 나면 어디로 보내나요?", "부품은 몇 년 동안 구할 수 있나요?"],
-      "sources": []
-    },
-    {
-      "id": "lg",
-      "name": "LG",
-      "match": ["lg전자", "lg ", "엘지", "로보킹", "코드제로", "roboking"],
-      "phone": "1544-7777",
-      "centers": { "kind": "list", "file": "lg" },
-      "drop": false,
-      "signNote": "출장 됨",
-      "ways": [
-        { "kind": "come", "state": "yes", "text": "로봇청소기 고장 안내에 출장 예약이 함께 적혀 있습니다. 유상 수리일 때 출장점검료는 거리와 상관없이 평일 28,000원, 저녁과 주말 33,000원입니다. 6월부터 8월까지는 5,000원씩 비쌉니다.", "src": [1, 2] },
-        { "kind": "go", "state": "yes", "text": "들고 갈 수 있는 센터를 {n}곳 확인했습니다. 점심시간은 12시부터 13시까지입니다.", "src": [0] }
-      ],
-      "ask": ["{town}에서 제일 가까운 센터가 로봇청소기를 받나요?", "무상 수리는 몇 년인가요?"],
-      "sources": [
-        { "label": "LG전자 센터 찾기", "url": "https://www.lge.co.kr/support/find-service-center", "date": "2026-12-27" },
-        { "label": "LG전자 로봇청소기 고장 안내", "url": "https://www.lge.co.kr/support/solutions-1005315", "date": "2026-12-27" },
-        { "label": "LG전자 출장 예약과 요금", "url": "https://www.lge.co.kr/support/service-engineer-reservation", "date": "2026-12-27" }
-      ]
-    },
-    {
-      "id": "xiaomi",
-      "name": "샤오미",
-      "match": ["샤오미", "xiaomi"],
-      "phone": "070-8015-1154",
-      "centers": { "kind": "list", "file": "xiaomi" },
-      "drop": false,
-      "signNote": "택배로 가지러 옴",
-      "ways": [
-        { "kind": "go", "state": "yes", "text": "서비스센터 16곳 가운데 로봇청소기를 받는 곳은 서울역점 하나입니다.", "src": [0] },
-        { "kind": "send", "state": "yes", "text": "070-8015-1154로 신청하면 택배로 가지러 옵니다. 한국에서 판매한 공식 제품만 됩니다.", "src": [1] }
-      ],
-      "ask": ["한국에서 판매한 공식 제품인가요?", "택배 수거비는 누가 내나요?", "고쳐서 돌려받기까지 며칠 걸리나요?"],
-      "sources": [
-        { "label": "샤오미 서비스 센터 목록", "url": "https://www.mi.com/kr/support/service-centre/", "date": "2026-12-27" },
-        { "label": "샤오미 택배 수거 안내", "url": "https://www.mi.com/kr/support/", "date": "2026-12-27" }
-      ]
-    },
-    { "id": "narwal", "name": "나르왈", "match": ["나르왈", "narwal"], "centers": { "kind": "todo" } },
-    {
-      "id": "everybot",
-      "name": "에브리봇",
-      "match": ["에브리봇", "everybot"],
-      "phone": "070-4938-7920",
-      "centers": { "kind": "list", "file": "everybot", "note": "공식 A/S 센터 주소지만, 들고 가도 되는지는 안내에 없습니다. 가기 전에 전화로 확인하세요." },
-      "drop": false,
-      "signNote": "가기 전에 전화 확인",
-      "ways": [
-        { "kind": "send", "state": "cond", "text": "공식몰 고객지원의 A/S 접수 화면에 가지러 올 주소를 적어 신청합니다. 가지러 오는 날과 비용은 접수한 뒤에 알려 줍니다.", "src": [1] },
-        { "kind": "go", "state": "call", "text": "공식 A/S 센터는 전국 {n}곳입니다. 들고 가도 되는지는 안내에 없으니 070-4938-7920으로 먼저 물어보세요.", "src": [0] }
-      ],
-      "ask": ["센터로 들고 가도 고쳐 주나요?", "택배로 보내면 배송비는 누가 내나요?", "고쳐서 돌려받기까지 며칠 걸리나요?"],
-      "sources": [
-        { "label": "에브리봇 공식 연락처", "url": "https://www.everybot.co.kr/contact", "date": "2026-12-27" },
-        { "label": "MAKE2T, 에브리봇 A/S 접수 방법(블로그)", "url": "https://www.make2t.kr/2026/12/everybot-customer-service-as.html", "date": "2026-12-27" }
-      ]
-    },
-    { "id": "eufy", "name": "유피", "match": ["eufy", "유피", "앤커", "anker"], "centers": { "kind": "todo" } },
-    { "id": "jonr", "name": "JONR", "match": ["jonr"], "centers": { "kind": "todo" } },
-    { "id": "homeria", "name": "홈리아", "match": ["홈리아"], "centers": { "kind": "todo" } }
-  ]
+     "label": "브릿지경제, 모바 한국 진출 발표",
+     "url": "https://viva100.com/article/20250820500979",
+     "date": "2025-08-20"
+    }
+   ]
+  },
+  {
+   "id": "honda",
+   "name": "혼다",
+   "match": [
+    "혼다",
+    "honda",
+    "pcx"
+   ],
+   "only": [
+    "motorcycle",
+    "sedan",
+    "suv"
+   ],
+   "site": {
+    "label": "혼다 모터사이클 서비스 네트워크",
+    "url": "https://www.hondakorea.co.kr/motorcycle/service/ServiceNetworkInfo.do",
+    "date": "2026-12-28"
+   }
+  },
+  {
+   "id": "canon",
+   "name": "캐논",
+   "match": [
+    "캐논",
+    "canon"
+   ],
+   "phone": "1533-3355",
+   "site": {
+    "label": "캐논 서비스 센터 안내",
+    "url": "https://svc.kr.canon/servicerequest/visit_ci",
+    "date": "2026-12-28"
+   }
+  },
+  {
+   "id": "hp",
+   "name": "HP",
+   "match": [
+    "hp",
+    "휴렛팩커드"
+   ],
+   "site": {
+    "label": "HP 공인 서비스 센터 찾기",
+    "url": "https://support.hp.com/kr-ko/help/service-center",
+    "date": "2026-12-28"
+   }
+  },
+  {
+   "id": "tefal",
+   "name": "테팔",
+   "match": [
+    "테팔",
+    "tefal"
+   ],
+   "site": {
+    "label": "테팔 서비스 센터 찾기",
+    "url": "https://www.tefal.co.kr/consumer-services/warranty-and-repairs/repairers",
+    "date": "2026-12-28"
+   }
+  },
+  {
+   "id": "bmw",
+   "name": "BMW",
+   "match": [
+    "bmw"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ],
+   "site": {
+    "label": "BMW 딜러 찾기",
+    "url": "https://www.bmw.co.kr/dlo/ko-kr/bmw/dealer-locator.html",
+    "date": "2026-12-28"
+   }
+  },
+  {
+   "id": "philips",
+   "name": "필립스",
+   "match": [
+    "필립스",
+    "philips",
+    "라떼고",
+    "lattego",
+    "바리스티나"
+   ]
+  },
+  {
+   "id": "carrier",
+   "name": "캐리어",
+   "match": [
+    "캐리어",
+    "carrier"
+   ]
+  },
+  {
+   "id": "lenovo",
+   "name": "레노버",
+   "match": [
+    "레노버",
+    "lenovo",
+    "thinkpad",
+    "씽크패드",
+    "아이디어패드",
+    "ideapad"
+   ]
+  },
+  {
+   "id": "anker",
+   "name": "앤커",
+   "match": [
+    "앤커",
+    "anker",
+    "사운드코어",
+    "soundcore",
+    "nebula"
+   ]
+  },
+  {
+   "id": "inic",
+   "name": "아이닉",
+   "match": [
+    "아이닉"
+   ]
+  },
+  {
+   "id": "hansung",
+   "name": "한성컴퓨터",
+   "match": [
+    "한성"
+   ]
+  },
+  {
+   "id": "midea",
+   "name": "마이디어",
+   "match": [
+    "마이디어",
+    "midea"
+   ]
+  },
+  {
+   "id": "bose",
+   "name": "보스",
+   "match": [
+    "보스",
+    "bose"
+   ]
+  },
+  {
+   "id": "skmagic",
+   "name": "SK매직",
+   "match": [
+    "sk매직",
+    "sk magic",
+    "sk인텔릭스"
+   ]
+  },
+  {
+   "id": "panasonic",
+   "name": "파나소닉",
+   "match": [
+    "파나소닉",
+    "panasonic",
+    "람대쉬"
+   ]
+  },
+  {
+   "id": "minix",
+   "name": "미닉스",
+   "match": [
+    "미닉스",
+    "minix"
+   ]
+  },
+  {
+   "id": "ninja",
+   "name": "닌자",
+   "match": [
+    "닌자",
+    "ninja"
+   ]
+  },
+  {
+   "id": "iriver",
+   "name": "아이리버",
+   "match": [
+    "아이리버",
+    "iriver"
+   ]
+  },
+  {
+   "id": "kuing",
+   "name": "쿠잉",
+   "match": [
+    "쿠잉"
+   ]
+  },
+  {
+   "id": "chevrolet",
+   "name": "쉐보레",
+   "match": [
+    "쉐보레",
+    "chevrolet",
+    "트레일블레이저"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ]
+  },
+  {
+   "id": "abko",
+   "name": "앱코",
+   "match": [
+    "앱코",
+    "abko"
+   ]
+  },
+  {
+   "id": "voar",
+   "name": "보아르",
+   "match": [
+    "보아르"
+   ]
+  },
+  {
+   "id": "winia",
+   "name": "위니아",
+   "match": [
+    "위니아",
+    "딤채",
+    "winia"
+   ]
+  },
+  {
+   "id": "google",
+   "name": "구글",
+   "match": [
+    "google pixel",
+    "구글 픽셀",
+    "픽셀 워치"
+   ],
+   "only": [
+    "phone",
+    "smartwatch",
+    "tablet"
+   ]
+  },
+  {
+   "id": "theham",
+   "name": "더함",
+   "match": [
+    "더함"
+   ]
+  },
+  {
+   "id": "jbl",
+   "name": "JBL",
+   "match": [
+    "jbl"
+   ]
+  },
+  {
+   "id": "ilwol",
+   "name": "일월",
+   "match": [
+    "일월"
+   ]
+  },
+  {
+   "id": "cozyma",
+   "name": "코지마",
+   "match": [
+    "코지마",
+    "cozyma"
+   ]
+  },
+  {
+   "id": "braun",
+   "name": "브라운",
+   "match": [
+    "브라운",
+    "braun"
+   ],
+   "only": [
+    "shaver"
+   ]
+  },
+  {
+   "id": "steamboy",
+   "name": "스팀보이",
+   "match": [
+    "스팀보이"
+   ]
+  },
+  {
+   "id": "novita",
+   "name": "노비타",
+   "match": [
+    "노비타",
+    "novita"
+   ]
+  },
+  {
+   "id": "delonghi",
+   "name": "드롱기",
+   "match": [
+    "드롱기",
+    "de’longhi",
+    "de'longhi",
+    "delonghi"
+   ]
+  },
+  {
+   "id": "garmin",
+   "name": "가민",
+   "match": [
+    "가민",
+    "garmin"
+   ]
+  },
+  {
+   "id": "qcy",
+   "name": "QCY",
+   "match": [
+    "qcy"
+   ]
+  },
+  {
+   "id": "jmw",
+   "name": "JMW",
+   "match": [
+    "jmw"
+   ]
+  },
+  {
+   "id": "mando",
+   "name": "만도",
+   "match": [
+    "만도"
+   ]
+  },
+  {
+   "id": "gateman",
+   "name": "게이트맨",
+   "match": [
+    "게이트맨",
+    "gateman"
+   ]
+  },
+  {
+   "id": "zigbang",
+   "name": "직방(삼성SDS)",
+   "match": [
+    "직방",
+    "삼성sds",
+    "삼성 sds",
+    "삼성 shp",
+    "삼성 스마트 도어락",
+    "삼성 스마트도어락",
+    "삼성 스마트도어록",
+    "samsung sds",
+    "shp-"
+   ],
+   "only": [
+    "door-lock"
+   ]
+  },
+  {
+   "id": "lumena",
+   "name": "루메나",
+   "match": [
+    "루메나",
+    "lumena"
+   ]
+  },
+  {
+   "id": "aula",
+   "name": "AULA",
+   "match": [
+    "aula",
+    "독거미",
+    "아울라"
+   ]
+  },
+  {
+   "id": "ceragem",
+   "name": "세라젬",
+   "match": [
+    "세라젬",
+    "ceragem",
+    "파우제"
+   ]
+  },
+  {
+   "id": "chungho",
+   "name": "청호나이스",
+   "match": [
+    "청호나이스",
+    "청호"
+   ]
+  },
+  {
+   "id": "unix",
+   "name": "유닉스",
+   "match": [
+    "유닉스",
+    "unix",
+    "un-a"
+   ]
+  },
+  {
+   "id": "asus",
+   "name": "ASUS",
+   "match": [
+    "asus",
+    "에이수스"
+   ]
+  },
+  {
+   "id": "brita",
+   "name": "브리타",
+   "match": [
+    "브리타",
+    "brita"
+   ]
+  },
+  {
+   "id": "marshall",
+   "name": "마샬",
+   "match": [
+    "마샬",
+    "marshall"
+   ]
+  },
+  {
+   "id": "xgimi",
+   "name": "XGIMI",
+   "match": [
+    "xgimi",
+    "엑스지미"
+   ]
+  },
+  {
+   "id": "blooming",
+   "name": "블루밍",
+   "match": [
+    "블루밍"
+   ]
+  },
+  {
+   "id": "daelim",
+   "name": "대림바스",
+   "match": [
+    "대림바스",
+    "대림"
+   ]
+  },
+  {
+   "id": "sennheiser",
+   "name": "젠하이저",
+   "match": [
+    "젠하이저",
+    "sennheiser"
+   ]
+  },
+  {
+   "id": "brams",
+   "name": "브람스",
+   "match": [
+    "브람스"
+   ]
+  },
+  {
+   "id": "vitamix",
+   "name": "바이타믹스",
+   "match": [
+    "바이타믹스",
+    "vitamix"
+   ]
+  },
+  {
+   "id": "solity",
+   "name": "솔리티",
+   "match": [
+    "솔리티",
+    "solity"
+   ]
+  },
+  {
+   "id": "suzuki",
+   "name": "스즈키",
+   "match": [
+    "스즈키",
+    "suzuki"
+   ]
+  },
+  {
+   "id": "livingwell",
+   "name": "리빙웰",
+   "match": [
+    "리빙웰"
+   ]
+  },
+  {
+   "id": "dibea",
+   "name": "디베아",
+   "match": [
+    "디베아",
+    "dibea"
+   ]
+  },
+  {
+   "id": "qualisports",
+   "name": "퀄리스포츠",
+   "match": [
+    "퀄리스포츠"
+   ]
+  },
+  {
+   "id": "segway",
+   "name": "나인봇",
+   "match": [
+    "나인봇",
+    "세그웨이",
+    "segway",
+    "ninebot"
+   ]
+  },
+  {
+   "id": "basicbook",
+   "name": "베이직북",
+   "match": [
+    "베이직북"
+   ]
+  },
+  {
+   "id": "inus",
+   "name": "이누스",
+   "match": [
+    "이누스"
+   ]
+  },
+  {
+   "id": "iris",
+   "name": "아이리스",
+   "match": [
+    "아이리스"
+   ]
+  },
+  {
+   "id": "vornado",
+   "name": "보네이도",
+   "match": [
+    "보네이도",
+    "vornado"
+   ]
+  },
+  {
+   "id": "rinkle",
+   "name": "린클",
+   "match": [
+    "린클"
+   ]
+  },
+  {
+   "id": "msi",
+   "name": "MSI",
+   "match": [
+    "msi"
+   ]
+  },
+  {
+   "id": "hisense",
+   "name": "하이센스",
+   "match": [
+    "하이센스",
+    "hisense"
+   ]
+  },
+  {
+   "id": "tcl",
+   "name": "TCL",
+   "match": [
+    "tcl",
+    "아이팔콘"
+   ]
+  },
+  {
+   "id": "homeria",
+   "name": "홈리아",
+   "match": [
+    "홈리아"
+   ]
+  },
+  {
+   "id": "duplex",
+   "name": "듀플렉스",
+   "match": [
+    "듀플렉스"
+   ]
+  },
+  {
+   "id": "aqara",
+   "name": "아카라",
+   "match": [
+    "아카라",
+    "aqara"
+   ]
+  },
+  {
+   "id": "benz",
+   "name": "벤츠",
+   "match": [
+    "벤츠",
+    "mercedes"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ]
+  },
+  {
+   "id": "hutech",
+   "name": "휴테크",
+   "match": [
+    "휴테크"
+   ]
+  },
+  {
+   "id": "nuhas",
+   "name": "누하스",
+   "match": [
+    "누하스"
+   ]
+  },
+  {
+   "id": "remarkable",
+   "name": "리마커블",
+   "match": [
+    "remarkable",
+    "리마커블"
+   ]
+  },
+  {
+   "id": "pulmuone",
+   "name": "풀무원",
+   "match": [
+    "풀무원"
+   ]
+  },
+  {
+   "id": "iroad",
+   "name": "아이로드",
+   "match": [
+    "아이로드",
+    "iroad"
+   ]
+  },
+  {
+   "id": "nanowheel",
+   "name": "나노휠",
+   "match": [
+    "나노휠",
+    "nanowheel"
+   ]
+  },
+  {
+   "id": "barimi",
+   "name": "바리미",
+   "match": [
+    "바리미"
+   ]
+  },
+  {
+   "id": "dna-motors",
+   "name": "디앤에이모터스",
+   "match": [
+    "디앤에이모터스"
+   ]
+  },
+  {
+   "id": "logitech",
+   "name": "로지텍",
+   "match": [
+    "로지텍",
+    "logitech",
+    "lift",
+    "mx vertical"
+   ],
+   "only": [
+    "mouse",
+    "keyboard",
+    "headphones",
+    "speaker"
+   ]
+  },
+  {
+   "id": "jura",
+   "name": "유라",
+   "match": [
+    "유라",
+    "jura"
+   ],
+   "only": [
+    "coffee-machine"
+   ]
+  },
+  {
+   "id": "motovelo",
+   "name": "모토벨로",
+   "match": [
+    "모토벨로"
+   ]
+  },
+  {
+   "id": "rinnai",
+   "name": "린나이",
+   "match": [
+    "린나이"
+   ]
+  },
+  {
+   "id": "smartkara",
+   "name": "스마트카라",
+   "match": [
+    "스마트카라"
+   ]
+  },
+  {
+   "id": "estilo",
+   "name": "에스틸로",
+   "match": [
+    "에스틸로"
+   ]
+  },
+  {
+   "id": "volvo",
+   "name": "볼보",
+   "match": [
+    "볼보",
+    "volvo"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ]
+  },
+  {
+   "id": "vespa",
+   "name": "베스파",
+   "match": [
+    "베스파",
+    "vespa"
+   ]
+  },
+  {
+   "id": "royche",
+   "name": "로이체",
+   "match": [
+    "로이체"
+   ]
+  },
+  {
+   "id": "toyota",
+   "name": "토요타",
+   "match": [
+    "토요타",
+    "toyota",
+    "렉서스",
+    "lexus"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ]
+  },
+  {
+   "id": "benq",
+   "name": "벤큐",
+   "match": [
+    "벤큐",
+    "benq"
+   ]
+  },
+  {
+   "id": "viewsonic",
+   "name": "뷰소닉",
+   "match": [
+    "뷰소닉",
+    "viewsonic"
+   ]
+  },
+  {
+   "id": "byd",
+   "name": "BYD",
+   "match": [
+    "byd"
+   ]
+  },
+  {
+   "id": "kgm",
+   "name": "KGM",
+   "match": [
+    "kgm",
+    "kg모빌리티",
+    "토레스"
+   ]
+  },
+  {
+   "id": "renault",
+   "name": "르노코리아",
+   "match": [
+    "르노",
+    "그랑 콜레오스"
+   ],
+   "only": [
+    "compact-car",
+    "sedan",
+    "suv",
+    "electric-car"
+   ]
+  },
+  {
+   "id": "motorola",
+   "name": "모토로라",
+   "match": [
+    "motorola",
+    "모토로라",
+    "moto g"
+   ]
+  },
+  {
+   "id": "kitchenart",
+   "name": "키친아트",
+   "match": [
+    "키친아트"
+   ]
+  },
+  {
+   "id": "hanil-med",
+   "name": "한일의료기",
+   "match": [
+    "한일의료기"
+   ]
+  },
+  {
+   "id": "hanil",
+   "name": "한일전기",
+   "match": [
+    "한일전기",
+    "한일 airx",
+    "한일 "
+   ]
+  },
+  {
+   "id": "zespa",
+   "name": "제스파",
+   "match": [
+    "제스파"
+   ]
+  },
+  {
+   "id": "kyowon",
+   "name": "교원웰스",
+   "match": [
+    "교원"
+   ]
+  },
+  {
+   "id": "cesco",
+   "name": "세스코",
+   "match": [
+    "세스코"
+   ]
+  },
+  {
+   "id": "qming",
+   "name": "현대큐밍",
+   "match": [
+    "현대큐밍",
+    "현대렌탈"
+   ]
+  },
+  {
+   "id": "eufy",
+   "name": "유피",
+   "match": [
+    "유피",
+    "eufy"
+   ]
+  },
+  {
+   "id": "bokuk",
+   "name": "보국",
+   "match": [
+    "보국"
+   ]
+  },
+  {
+   "id": "70mai",
+   "name": "70mai",
+   "match": [
+    "70mai"
+   ]
+  },
+  {
+   "id": "uraive",
+   "name": "유라이브",
+   "match": [
+    "유라이브"
+   ]
+  },
+  {
+   "id": "leadeye",
+   "name": "리드아이",
+   "match": [
+    "리드아이"
+   ]
+  },
+  {
+   "id": "hdt",
+   "name": "현대통신",
+   "match": [
+    "현대통신"
+   ]
+  },
+  {
+   "id": "redbean",
+   "name": "레드빈",
+   "match": [
+    "레드빈",
+    "redbean"
+   ]
+  }
+ ]
 }

@@ -1,4 +1,4 @@
-export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export { esc } from '../../src/sign.js';
 export const jsonFor = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
 
 export const GENRANK = 'https://www.genrank.com';
@@ -14,12 +14,18 @@ export const kst = (iso) => {
   return `${v.month}월 ${v.day}일 ${v.hour}:${v.minute}`;
 };
 
-// 받침에 따라 조사를 고른다. 한글이 아니면 앞의 것을 쓴다.
+// 받침에 따라 조사를 고른다. 영문은 소리 내어 읽은 끝소리로 본다(JBL은 '엘', LG는 '지').
 export function josa(word, pair) {
   const [withEnd, without] = pair.split('/');
-  const c = word.trim().charCodeAt(word.trim().length - 1);
-  if (c < 0xac00 || c > 0xd7a3) return word + (/[aeiouAEIOU]$/.test(word) || /[Gg]$/.test(word) ? without : withEnd);
-  const end = (c - 0xac00) % 28;
-  if (pair === '으로/로' && end === 8) return `${word}로`;
-  return word + (end ? withEnd : without);
+  const w = word.trim().replace(/\([^)]*\)$/, '');
+  const last = w.at(-1);
+  const code = last.charCodeAt(0);
+  if (code >= 0xac00 && code <= 0xd7a3) {
+    const end = (code - 0xac00) % 28;
+    if (pair === '으로/로' && end === 8) return `${word}로`;
+    return word + (end ? withEnd : without);
+  }
+  if (/[A-Z]/.test(last)) return word + (/[LMNR]/.test(last) ? withEnd : without);
+  if (/[0-9]/.test(last)) return word + (/[013678]/.test(last) ? withEnd : without);
+  return word + (/[aeiouyw]/.test(last) ? without : withEnd);
 }

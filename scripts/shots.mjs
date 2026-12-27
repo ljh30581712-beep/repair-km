@@ -32,9 +32,9 @@ await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile
 await mkdir(DOCS, { recursive: true });
 for (const [name, path] of [
   ['phone-home', '/'],
+  ['phone-product', '/laptop/'],
   ['phone-region', '/gangwon/donghae-si/'],
-  ['phone-brand', '/brand/roborock/?d=5117010100'],
-  ['phone-answers', '/ai-answers/'],
+  ['phone-brand', '/brand/cuckoo/?d=4480025000'],
 ]) {
   await page.goto(base + path, { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
