@@ -144,7 +144,8 @@ ${moved.length ? `<section class="block"><div class="head"><h2>지난주와 달�
 cards.push({ id: 'home', title: '고장 나면 수리센터까지 몇 km?', sub: '충남 홍성군 홍성읍에서', region: home, town: home.repTown });
 
 /* 시군구 화면 */
-const tableBrands = (week ? shown.map((g) => g.brand) : known).filter((b) => b.centers.kind === 'list');
+const listed = (brands) => brands.filter((b) => b.centers.kind === 'list');
+const tableBrands = listed(shown.map((g) => g.brand)).length ? listed(shown.map((g) => g.brand)) : listed(known);
 for (const r of regions) {
   const town = r.repTown;
   const list = tableBrands.map((b) => ({ b, x: reach(town, r, b) }));

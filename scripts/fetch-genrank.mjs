@@ -2,7 +2,7 @@
 // 실패해도 지난 자료를 지우지 않고, 무엇이 실패했는지 status.json에 적어 화면에 알린다.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { createClient, GenRankError } from './lib/genrank.mjs';
-import { repairCount, toWeek } from './lib/week.mjs';
+import { repairCount, shape, toWeek } from './lib/week.mjs';
 
 const DIR = new URL('../data/genrank/', import.meta.url);
 const WEEKS = new URL('weeks/', DIR);
@@ -40,9 +40,13 @@ export async function update({ client, dir = DIR, weeksDir = WEEKS, now = new Da
       try {
         const { body } = await client.get(`/questions/${QUESTION}/results`, { week });
         const data = toWeek(body);
+        if (data.entities.length === 0) {
+          log(`응답 모양: ${JSON.stringify(shape(body))}`);
+          throw new GenRankError(0, 'NO_ENTITIES', '답에 나온 제품을 읽지 못했습니다.');
+        }
         await writeJson(new URL(`${data.week}.json`, weeksDir), data);
         const n = repairCount(data);
-        log(`${data.week}: 답 ${n.total}개, A/S 말 ${n.said}개, 맡길 곳 ${n.where}개, 이름 ${data.entities.length}개`);
+        log(`${data.week}: 답 ${n.total}개, A/S 말 ${n.said}개, 맡길 곳 ${n.where}개, 제품 ${data.entities.length}개 (${data.entities.slice(0, 3).map((e) => `${e.name} ${e.mentions}/${data.trials}`).join(', ')})`);
       } catch (e) {
         // 예전 주는 측정하지 않았을 수 있다. 적어 두고 다시 묻지 않는다. 최신 주가 없을 때만 실패로 본다.
         if (e.code === 'WEEK_NOT_MEASURED' && week !== latest) { status.skip.push(week); continue; }

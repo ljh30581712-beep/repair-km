@@ -127,3 +127,11 @@ test('새 주만 받고, 실패해도 지난 자료를 지우지 않는다', asy
   assert.equal(bad.week, '2026-12-20');
   assert.deepEqual(await readdir(weeksDir), ['2026-12-20.json']);
 });
+
+test('제품 이름 목록이 응답 바깥쪽에 있어도 읽는다', () => {
+  const moved = structuredClone(sample);
+  moved.entities = moved.cells_4w.entities;
+  delete moved.cells_4w.entities;
+  for (const r of moved.responses) r.entities = [];
+  assert.deepEqual(toWeek(moved).entities.map((e) => [e.slug, e.mentions]), [['roborock-test', 4], ['samsung-test', 2]]);
+});
