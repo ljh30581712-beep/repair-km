@@ -8,8 +8,8 @@ import { readRepairTalk } from '../scripts/lib/answers.mjs';
 import { createClient, GenRankError } from '../scripts/lib/genrank.mjs';
 import { distance, showKm } from '../scripts/lib/geo.mjs';
 import { josa } from '../scripts/lib/html.mjs';
-import { groupBrands, loadAll, modelName, reach } from '../scripts/lib/model.mjs';
-import { changes, repairCount, toWeek } from '../scripts/lib/week.mjs';
+import { changes, groupBrands, loadAll, modelName, reach } from '../scripts/lib/model.mjs';
+import { repairCount, toWeek } from '../scripts/lib/week.mjs';
 
 const sample = JSON.parse(await readFile(new URL('fixtures/results.sample.json', import.meta.url), 'utf8'));
 const data = await loadAll();
@@ -71,11 +71,20 @@ test('브랜드로 묶고 제품 이름만 남긴다', () => {
   assert.equal(modelName({ name: 'LG전자 코드제로 R9' }, data.brands.find((b) => b.id === 'lg')), '코드제로 R9');
 });
 
-test('지난주보다 2번 넘게 달라진 제품만 고른다', () => {
-  const now = { entities: [{ slug: 'a', mentions: 9 }, { slug: 'b', mentions: 3 }, { slug: 'c', mentions: 2 }] };
-  const old = { entities: [{ slug: 'a', mentions: 5 }, { slug: 'b', mentions: 2 }] };
-  assert.deepEqual(changes(now, old).map((e) => [e.slug, e.was]), [['a', 5], ['c', 0]]);
-  assert.deepEqual(changes(now, undefined), []);
+test('지난주보다 답 2개 넘게 달라진 브랜드만 고른다', () => {
+  const week = (...answers) => ({ answers: answers.map((names) => ({ ok: true, named: names.map((name) => ({ name })) })) });
+  const old = week(['로보락 S10'], ['로보락 Q5', '로보락 S9'], ['삼성 비스포크'], ['LG 코드제로'], ['로보락 S10'], ['로보락 S10']);
+  const now = week(['드리미 X60'], ['드리미 L40s'], ['삼성 비스포크'], ['로보락 S10'], ['로보락 S10'], ['로보락 S10']);
+  assert.deepEqual(changes(now, old, data.brands).map((c) => [c.brand.id, c.was, c.now]), [['dreame', 0, 2]]);
+  assert.deepEqual(changes(now, undefined, data.brands), []);
+});
+
+test('다른 주의 4주 합계는 그 주 숫자로 쓰지 않는다', () => {
+  const late = structuredClone(sample);
+  late.cells_4w.to_week = '2026-12-27';
+  const w = toWeek(late);
+  assert.deepEqual([w.entities.length, w.trials], [0, 0]);
+  assert.equal(repairCount(w).total, 2);
 });
 
 test('조사를 맞게 붙인다', () => {

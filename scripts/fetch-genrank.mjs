@@ -1,6 +1,7 @@
 // 새 주가 끝났을 때만 GenRank.com API에서 받아 data/genrank에 저장한다.
 // 실패해도 지난 자료를 지우지 않고, 무엇이 실패했는지 status.json에 적어 화면에 알린다.
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
+import { borderline } from './lib/answers.mjs';
 import { createClient, GenRankError } from './lib/genrank.mjs';
 import { repairCount, shape, toWeek } from './lib/week.mjs';
 
@@ -40,13 +41,16 @@ export async function update({ client, dir = DIR, weeksDir = WEEKS, now = new Da
       try {
         const { body } = await client.get(`/questions/${QUESTION}/results`, { week });
         const data = toWeek(body);
-        if (data.entities.length === 0) {
+        if (week === latest && data.entities.length === 0) {
           log(`응답 모양: ${JSON.stringify(shape(body))}`);
           throw new GenRankError(0, 'NO_ENTITIES', '답에 나온 제품을 읽지 못했습니다.');
         }
         await writeJson(new URL(`${data.week}.json`, weeksDir), data);
         const n = repairCount(data);
-        log(`${data.week}: 답 ${n.total}개, A/S 말 ${n.said}개, 맡길 곳 ${n.where}개, 제품 ${data.entities.length}개 (${data.entities.slice(0, 3).map((e) => `${e.name} ${e.mentions}/${data.trials}`).join(', ')})`);
+        if (week === latest) log(`응답 칸: ${Object.keys(body).join(', ')} / cells_4w: ${Object.keys(body.cells_4w ?? {}).join(', ')}, ${body.cells_4w?.from_week}부터 ${body.cells_4w?.to_week}까지`);
+const top = data.entities.slice(0, 3).map((e) => `${e.name} ${e.mentions}/${data.trials}`).join(', ');
+        log(`${data.week}: 답 ${n.total}개, A/S 말 ${n.said}개, 맡길 곳 ${n.where}개, 답에 나온 이름 ${data.answers.reduce((a, x) => a + x.named.length, 0)}개${top ? `, 4주 합계 ${top}` : ''}`);
+        for (const r of body.responses ?? []) for (const s of borderline(r.response_text)) log(`  세지 않은 문장(${r.model_id}): ${s}`);
       } catch (e) {
         // 예전 주는 측정하지 않았을 수 있다. 적어 두고 다시 묻지 않는다. 최신 주가 없을 때만 실패로 본다.
         if (e.code === 'WEEK_NOT_MEASURED' && week !== latest) { status.skip.push(week); continue; }

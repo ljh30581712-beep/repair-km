@@ -16,7 +16,9 @@ export function toWeek(body) {
     ...(body.cells_4w?.entities ?? []),
     ...(body.entities ?? []),
   ].map((e) => [e.id, e]));
-  const cells = body.cells_4w?.cells ?? [];
+  // cells_4w는 어느 주를 물어도 가장 최근 4주 합계만 온다(2026-12-27 확인). 그 주의 합계일 때만 쓴다.
+  const window = body.cells_4w;
+  const cells = !window?.to_week || window.to_week === body.week_start ? window?.cells ?? [] : [];
   const count = new Map();
   for (const c of cells) {
     const row = count.get(c.entity_id) ?? { mentions: 0, by: {} };
@@ -48,7 +50,7 @@ export function toWeek(body) {
 
   return {
     week: body.week_start,
-    from: body.cells_4w?.from_week ?? null,
+    from: cells.length ? window.from_week ?? null : null,
     method: body.methodology_version ?? null,
     question: { slug: body.question?.slug, text: body.question?.text },
     trials,
@@ -64,15 +66,4 @@ export function repairCount(week) {
     said: list.filter((a) => a.said).length,
     where: list.filter((a) => a.where).length,
   };
-}
-
-// 최근 4주 횟수가 지난주보다 2번 넘게 달라진 제품과 새로 들어온 제품
-export function changes(week, before) {
-  if (!week || !before) return [];
-  const old = new Map(before.entities.map((e) => [e.slug, e.mentions]));
-  return week.entities
-    .map((e) => ({ ...e, was: old.get(e.slug) ?? 0 }))
-    .map((e) => ({ ...e, diff: e.mentions - e.was }))
-    .filter((e) => Math.abs(e.diff) >= 2)
-    .sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff) || b.mentions - a.mentions);
 }

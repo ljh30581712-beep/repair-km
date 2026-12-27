@@ -52,6 +52,30 @@ export function groupBrands(week, brands) {
   return { list, rest };
 }
 
+// 한 주의 답에서 브랜드마다 몇 개의 답에 나왔는지 센다.
+function tally(week, brands) {
+  const answers = week.answers.filter((a) => a.ok);
+  const n = new Map();
+  for (const a of answers) {
+    const ids = new Set(a.named.map((e) => brands.find((b) => hit(e.name, b.match))?.id).filter(Boolean));
+    for (const id of ids) n.set(id, (n.get(id) ?? 0) + 1);
+  }
+  return { total: answers.length, n };
+}
+
+// 지난주보다 나온 답의 비율이 0.3 넘게 달라진 브랜드(답이 6개면 2개 차이부터)
+export function changes(week, before, brands) {
+  if (!week || !before) return [];
+  const a = tally(week, brands);
+  const b = tally(before, brands);
+  if (!a.total || !b.total) return [];
+  return brands
+    .map((brand) => ({ brand, now: a.n.get(brand.id) ?? 0, total: a.total, was: b.n.get(brand.id) ?? 0, totalWas: b.total }))
+    .map((c) => ({ ...c, diff: c.now / c.total - c.was / c.totalWas }))
+    .filter((c) => Math.abs(c.diff) >= 0.3)
+    .sort((x, y) => Math.abs(y.diff) - Math.abs(x.diff));
+}
+
 export function modelName(entity, brand) {
   let n = entity.name;
   for (const w of [`${brand.name}전자`, brand.name, ...brand.match.filter((m) => m.trim().length > 1)]) {

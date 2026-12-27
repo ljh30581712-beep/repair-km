@@ -28,9 +28,16 @@ export function clip(sentence, max = 64) {
   return `${start > 0 ? '…' : ''}${cut}${start + max < sentence.length ? '…' : ''}`;
 }
 
+const about = (s) => SAID.test(s) || BROKEN.test(s);
+const tellsWhere = (s) => about(s) && ((PLACE.test(s) && ROUTE.test(s)) || PHONE.test(s));
+
+// 맡길 곳이나 맡기는 방법 중 하나만 있어서 세지 않은 문장. 규칙이 놓친 것이 없는지 기록에서 확인한다.
+export const borderline = (text) => splitSentences(text)
+  .filter((s) => about(s) && !tellsWhere(s) && (PLACE.test(s) || ROUTE.test(s))).map((s) => clip(s));
+
 export function readRepairTalk(text) {
   const all = splitSentences(text);
-  const where = all.filter((s) => (SAID.test(s) || BROKEN.test(s)) && ((PLACE.test(s) && ROUTE.test(s)) || PHONE.test(s)));
+  const where = all.filter(tellsWhere);
   const said = all.filter((s) => SAID.test(s) || where.includes(s));
   const pick = where[0] ?? said[0];
   return { said: said.length > 0, where: where.length > 0, quote: pick ? clip(pick) : null };

@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 import subsetFont from 'subset-font';
 import { esc, entityUrl, josa, jsonFor, kst, longDate, mapUrl, questionUrl, shortDate } from './lib/html.mjs';
 import { distance, median, textKm } from './lib/geo.mjs';
-import { dropPlaces, groupBrands, loadAll, modelName, reach } from './lib/model.mjs';
-import { changes, repairCount } from './lib/week.mjs';
+import { changes, dropPlaces, groupBrands, loadAll, modelName, reach } from './lib/model.mjs';
+import { repairCount } from './lib/week.mjs';
 import { dotMap, finder, landShape, mapKey, others, sign, source, STATE, ways, weekLabel } from './lib/parts.mjs';
 import { drawCards } from './og.mjs';
 
@@ -108,7 +108,7 @@ const brandLine = (b) => {
 };
 
 /* 첫 화면 */
-const moved = changes(week, weeks.at(-2));
+const moved = changes(week, weeks.at(-2), known);
 const home = regions.find((r) => r.name === '홍성군');
 const first = shown[0]?.brand.places.length ? shown[0].brand : brands.find((b) => b.id === 'roborock');
 const compare = brands.find((b) => b.id === 'lg');
@@ -137,7 +137,7 @@ ${finder({})}
 <div style="margin-top:12px">${source({ ctx })}${others({ groups, rest })}</div></div>
 </div>
 <section class="block"><div class="head"><h2>${esc(factTitle)}</h2><p>${esc(factText)}</p><p><a href="${href('far')}">어느 동네가 제일 먼지 보기</a></p></div><div class="body">${factMaps}</div></section>
-${moved.length ? `<section class="block"><div class="head"><h2>지난주와 달라진 추천</h2><p>${shortDate(weeks.at(-2).week)} 주와 비교해 AI 답에 나온 횟수가 2번 넘게 바뀐 제품입니다.</p><p class="src">출처: <a href="${questionUrl(week.question.slug)}">GenRank.com</a>, ${longDate(week.week)} 주</p></div><ul class="places body">${moved.slice(0, 5).map((e) => `<li><a href="${entityUrl(e.slug)}"><b>${esc(e.name)}</b></a><span class="d">${e.was}개 → ${e.mentions}개</span></li>`).join('')}</ul></section>` : ''}
+${moved.length ? `<section class="block"><div class="head"><h2>지난주와 달라진 추천</h2><p>${shortDate(weeks.at(-2).week)} 주와 비교해 AI 답에 나온 비율이 크게 바뀐 브랜드입니다.</p><p class="src">출처: <a href="${questionUrl(week.question.slug)}">GenRank.com</a>, ${longDate(week.week)} 주</p></div><ul class="places body">${moved.slice(0, 5).map((c) => `<li><a href="${href(`brand/${c.brand.id}`)}"><b>${esc(c.brand.name)}</b></a><span class="d">${c.total === c.totalWas ? `답 ${c.total}개 중 ${c.was}개 → ${c.now}개` : `${c.totalWas}개 중 ${c.was}개 → ${c.total}개 중 ${c.now}개`}</span></li>`).join('')}</ul></section>` : ''}
 <section class="block"><div class="head"><h2>브랜드로 찾기</h2><p class="small">출장이 되는지, 하이마트에 맡길 수 있는지, 사기 전에 무엇을 물어볼지 적어 두었습니다.</p></div><ul class="brands body">${known.map((b) => `<li><a href="${href(`brand/${b.id}`)}"><b>${esc(b.name)}</b><span>${esc(brandLine(b))}</span></a></li>`).join('')}</ul></section>
 <section class="block" id="areas"><div class="head"><h2>시·군·구로 찾기</h2></div><div class="areas body">${areaIndex(href)}</div></section>`,
 });
@@ -244,7 +244,7 @@ function answersPage(w, path, latest) {
   page({
     path,
     title: `${shortDate(w.week)} 주 AI 답 ${n.total}개, 고치는 곳을 알려 준 답은 ${n.where}개`,
-    desc: `"${w.question.text}"라고 물었을 때 AI ${w.answers.length}곳이 고장 난 뒤의 일을 말해 줬는지 답마다 확인했습니다. A/S 이야기가 나온 답은 ${n.said}개, 맡기는 곳까지 알려 준 답은 ${n.where}개입니다.`,
+    desc: `${longDate(w.week)} 주에 "${w.question.text}"라고 물었을 때 AI ${w.answers.length}곳이 고장 난 뒤의 일을 말해 줬는지 답마다 확인했습니다. A/S 이야기가 나온 답은 ${n.said}개, 맡기는 곳까지 알려 준 답은 ${n.where}개입니다.`,
     card: 'ai-answers',
     crumbs: latest ? [['ai-answers', 'AI 답 근거']] : [['ai-answers', 'AI 답 근거'], [path, `${shortDate(w.week)} 주`]],
     body: ({ href }) => `<div class="stage">
