@@ -1,0 +1,17 @@
+name: 가전 질문 목록 확인(임시)
+on:
+  push:
+    branches: [try-categories]
+permissions:
+  contents: read
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node tmp/list.mjs
+        env:
+          GENRANK_API_KEY: ${{ secrets.GENRANK_API_KEY }}
