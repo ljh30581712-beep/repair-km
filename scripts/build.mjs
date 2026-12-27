@@ -217,7 +217,7 @@ for (const b of known) {
 ${c.kind === 'list' ? finder({ goto: 'self', id: 'town-brand', label: '우리 동네에서 재기' }) : ''}
 <div><div class="sign"><div class="sign-in"><div class="sign-top"><strong>${esc(b.name)}</strong><span id="from">${c.kind === 'list' ? '동네를 넣으면 거리로 바뀝니다' : esc(longDate(ctx.checked))}</span></div>
 <div class="big" id="big">${big}</div></div></div>
-${c.note || c.confirm ? `<p class="small" style="margin-top:10px">${esc(c.note ?? '공식 목록이 아니라 블로그에 적힌 주소입니다. 가기 전에 전화로 확인하세요.')}</p>` : ''}</div>
+${c.note ? `<p class="small" style="margin-top:10px">${esc(c.note)}</p>` : ''}</div>
 ${askCard(b, '우리 동네')}
 </div>
 <div style="display:grid;gap:20px">

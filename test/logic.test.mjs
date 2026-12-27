@@ -8,7 +8,7 @@ import { readRepairTalk } from '../scripts/lib/answers.mjs';
 import { createClient, GenRankError } from '../scripts/lib/genrank.mjs';
 import { distance, showKm } from '../scripts/lib/geo.mjs';
 import { josa } from '../scripts/lib/html.mjs';
-import { changes, groupBrands, loadAll, modelName, reach } from '../scripts/lib/model.mjs';
+import { brandOf, changes, groupBrands, loadAll, modelName, reach } from '../scripts/lib/model.mjs';
 import { repairCount, toWeek } from '../scripts/lib/week.mjs';
 
 const sample = JSON.parse(await readFile(new URL('fixtures/results.sample.json', import.meta.url), 'utf8'));
@@ -143,4 +143,13 @@ test('제품 이름 목록이 응답 바깥쪽에 있어도 읽는다', () => {
   delete moved.cells_4w.entities;
   for (const r of moved.responses) r.entities = [];
   assert.deepEqual(toWeek(moved).entities.map((e) => [e.slug, e.mentions]), [['roborock-test', 4], ['samsung-test', 2]]);
+});
+
+test('제품 이름에서 브랜드를 찾는다', () => {
+  const id = (name) => brandOf(name, data.brands)?.id;
+  assert.equal(id('드리미 Qrevo 시리즈'), 'dreame');
+  assert.equal(id('로보락 Qrevo L Pro'), 'roborock');
+  assert.equal(id('S10 MaxV Slim'), 'roborock');
+  assert.equal(id('에브리봇 Q11 프레스티지'), 'everybot');
+  assert.equal(id('쿠쿠 파워클론 로봇청소기'), undefined);
 });

@@ -26,22 +26,30 @@ export async function loadAll(genrankDir = 'data/genrank/') {
   return { brands, checked, regions: [...byCode.values()], himart, status, weeks, week: weeks.at(-1) ?? null };
 }
 
-const hit = (name, words) => {
+// 이름에 브랜드가 둘 나오면 먼저 적힌 쪽으로 본다. AI가 '드리미 Qrevo'처럼 섞어 쓸 때가 있다.
+export function brandOf(name, brands) {
   const n = `${name.toLowerCase()} `;
-  return words.some((w) => n.includes(w.toLowerCase()));
-};
+  let best = null;
+  for (const brand of brands) {
+    for (const w of brand.match) {
+      const at = n.indexOf(w.toLowerCase());
+      if (at >= 0 && (!best || at < best.at)) best = { brand, at };
+    }
+  }
+  return best?.brand;
+}
 
 // AI 답에 나온 제품 이름을 브랜드로 묶는다. 'Qrevo'처럼 제품 이름으로도 찾는다.
 export function groupBrands(week, brands) {
   const groups = new Map();
   const rest = [];
   for (const e of week?.entities ?? []) {
-    const brand = brands.find((b) => hit(e.name, b.match));
+    const brand = brandOf(e.name, brands);
     if (!brand) { rest.push(e); continue; }
     if (!groups.has(brand.id)) groups.set(brand.id, { brand, items: [] });
     groups.get(brand.id).items.push(e);
   }
-  const named = (week?.answers ?? []).map((a) => new Set(a.named.map((n) => brands.find((b) => hit(n.name, b.match))?.id)));
+  const named = (week?.answers ?? []).map((a) => new Set(a.named.map((n) => brandOf(n.name, brands)?.id)));
   const list = [...groups.values()].map((g) => ({
     ...g,
     top: g.items[0],
@@ -57,7 +65,7 @@ function tally(week, brands) {
   const answers = week.answers.filter((a) => a.ok);
   const n = new Map();
   for (const a of answers) {
-    const ids = new Set(a.named.map((e) => brands.find((b) => hit(e.name, b.match))?.id).filter(Boolean));
+    const ids = new Set(a.named.map((e) => brandOf(e.name, brands)?.id).filter(Boolean));
     for (const id of ids) n.set(id, (n.get(id) ?? 0) + 1);
   }
   return { total: answers.length, n };

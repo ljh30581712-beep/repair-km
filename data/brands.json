@@ -4,7 +4,7 @@
     {
       "id": "roborock",
       "name": "로보락",
-      "match": ["로보락", "roborock", "qrevo", "q revo", "saros"],
+      "match": ["로보락", "roborock", "qrevo", "q revo", "saros", "s10 maxv"],
       "phone": "1577-8911",
       "centers": { "kind": "list", "file": "roborock" },
       "drop": true,
@@ -85,7 +85,7 @@
       "name": "에코백스",
       "match": ["에코백스", "에코벡스", "ecovacs", "deebot", "디봇"],
       "phone": "1588-8416",
-      "centers": { "kind": "list", "file": "ecovacs", "confirm": true },
+      "centers": { "kind": "list", "file": "ecovacs", "note": "공식 목록이 아니라 블로그에 적힌 주소입니다. 가기 전에 전화로 확인하세요." },
       "drop": false,
       "signNote": "가기 전에 전화 확인",
       "ways": [
@@ -149,7 +149,24 @@
       ]
     },
     { "id": "narwal", "name": "나르왈", "match": ["나르왈", "narwal"], "centers": { "kind": "todo" } },
-    { "id": "everybot", "name": "에브리봇", "match": ["에브리봇", "everybot"], "centers": { "kind": "todo" } },
+    {
+      "id": "everybot",
+      "name": "에브리봇",
+      "match": ["에브리봇", "everybot"],
+      "phone": "070-4938-7920",
+      "centers": { "kind": "list", "file": "everybot", "note": "공식 A/S 센터 주소지만, 들고 가도 되는지는 안내에 없습니다. 가기 전에 전화로 확인하세요." },
+      "drop": false,
+      "signNote": "가기 전에 전화 확인",
+      "ways": [
+        { "kind": "send", "state": "cond", "text": "공식몰 고객지원의 A/S 접수 화면에 가지러 올 주소를 적어 신청합니다. 가지러 오는 날과 비용은 접수한 뒤에 알려 줍니다.", "src": [1] },
+        { "kind": "go", "state": "call", "text": "공식 A/S 센터는 전국 {n}곳입니다. 들고 가도 되는지는 안내에 없으니 070-4938-7920으로 먼저 물어보세요.", "src": [0] }
+      ],
+      "ask": ["센터로 들고 가도 고쳐 주나요?", "택배로 보내면 배송비는 누가 내나요?", "고쳐서 돌려받기까지 며칠 걸리나요?"],
+      "sources": [
+        { "label": "에브리봇 공식 연락처", "url": "https://www.everybot.co.kr/contact", "date": "2026-12-27" },
+        { "label": "MAKE2T, 에브리봇 A/S 접수 방법(블로그)", "url": "https://www.make2t.kr/2026/12/everybot-customer-service-as.html", "date": "2026-12-27" }
+      ]
+    },
     { "id": "eufy", "name": "유피", "match": ["eufy", "유피", "앤커", "anker"], "centers": { "kind": "todo" } },
     { "id": "jonr", "name": "JONR", "match": ["jonr"], "centers": { "kind": "todo" } },
     { "id": "homeria", "name": "홈리아", "match": ["홈리아"], "centers": { "kind": "todo" } }
