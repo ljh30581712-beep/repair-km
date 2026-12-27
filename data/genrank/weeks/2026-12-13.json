@@ -1,0 +1,275 @@
+{
+ "week": "2026-12-13",
+ "from": null,
+ "method": "7.1",
+ "question": {
+  "slug": "home-vacuums-best-robot-vacuum",
+  "text": "물걸레까지 되는 올인원 로봇청소기 추천해 줘"
+ },
+ "trials": 0,
+ "entities": [],
+ "answers": [
+  {
+   "model": "anthropic/claude-haiku-5.5",
+   "name": "Claude Haiku 5.5",
+   "at": "2026-12-12T16:29:33.3+00:00",
+   "ok": true,
+   "named": [
+    {
+     "slug": "dreame-l10s-ultra-gen3",
+     "name": "Dreame L10s Ultra Gen3"
+    },
+    {
+     "slug": "프리티케어-l1-pro",
+     "name": "프리티케어 L1 Pro"
+    },
+    {
+     "slug": "홈리아-스마트-로봇청소기",
+     "name": "홈리아 스마트 로봇청소기"
+    },
+    {
+     "slug": "에브리봇-q11-프레스티지",
+     "name": "에브리봇 Q11 프레스티지"
+    },
+    {
+     "slug": "에코백스-t50-프로-옴니",
+     "name": "에코백스 T50 프로 옴니"
+    },
+    {
+     "slug": "dreame-l40s-pro-ultra",
+     "name": "Dreame L40s Pro Ultra"
+    },
+    {
+     "slug": "드리미-아쿠아10-울트라-롤러",
+     "name": "드리미 아쿠아10 울트라 롤러"
+    },
+    {
+     "slug": "로보락-s10-maxv-ultra",
+     "name": "로보락 S10 MaxV Ultra"
+    },
+    {
+     "slug": "삼성-비스포크-ai-스팀-로봇청소기",
+     "name": "삼성 비스포크 AI 스팀 로봇청소기"
+    },
+    {
+     "slug": "eufy-omni-c28-3",
+     "name": "Eufy Omni C28"
+    },
+    {
+     "slug": "narwal-flow-2-2",
+     "name": "Narwal Flow 2"
+    }
+   ],
+   "said": false,
+   "where": false,
+   "quote": null
+  },
+  {
+   "model": "google/gemini-3.5-flash-lite",
+   "name": "Gemini 3.5 Flash-Lite",
+   "at": "2026-12-12T16:29:26.01+00:00",
+   "ok": true,
+   "named": [
+    {
+     "slug": "로보락-s-시리즈",
+     "name": "로보락 S 시리즈"
+    },
+    {
+     "slug": "로보락-s10-maxv-ultra",
+     "name": "로보락 S10 MaxV Ultra"
+    },
+    {
+     "slug": "삼성-비스포크-ai-스팀-로봇청소기",
+     "name": "삼성 비스포크 AI 스팀 로봇청소기"
+    },
+    {
+     "slug": "드리미-l시리즈",
+     "name": "드리미 L시리즈"
+    },
+    {
+     "slug": "드리미-x시리즈",
+     "name": "드리미 X시리즈"
+    },
+    {
+     "slug": "드리미-l10s-ultra-gen2",
+     "name": "드리미 L10s Ultra GEN2"
+    },
+    {
+     "slug": "dreame-l40s-pro-ultra",
+     "name": "Dreame L40s Pro Ultra"
+    },
+    {
+     "slug": "에코벡스-디봇",
+     "name": "에코벡스 디봇"
+    },
+    {
+     "slug": "에코백스-t50-프로-옴니",
+     "name": "에코백스 T50 프로 옴니"
+    },
+    {
+     "slug": "t90-프로-옴니",
+     "name": "T90 프로 옴니"
+    },
+    {
+     "slug": "모바-s70-ultra",
+     "name": "모바 S70 Ultra"
+    },
+    {
+     "slug": "모바-p70-pro",
+     "name": "모바 P70 Pro"
+    }
+   ],
+   "said": true,
+   "where": false,
+   "quote": "국내 대기업 제품인 만큼 사후 서비스(AS)가 편리하다는 압도적인 장점이 있습니다."
+  },
+  {
+   "model": "openai/gpt-6-luna",
+   "name": "GPT-6 Luna",
+   "at": "2026-12-12T16:29:32.139+00:00",
+   "ok": true,
+   "named": [
+    {
+     "slug": "로보락-s10-maxv-ultra",
+     "name": "로보락 S10 MaxV Ultra"
+    },
+    {
+     "slug": "드리미-x60-ultra",
+     "name": "드리미 X60 Ultra"
+    },
+    {
+     "slug": "x60-마스터",
+     "name": "X60 마스터"
+    },
+    {
+     "slug": "삼성-비스포크-ai-스팀-로봇청소기",
+     "name": "삼성 비스포크 AI 스팀 로봇청소기"
+    },
+    {
+     "slug": "로보락",
+     "name": "로보락"
+    },
+    {
+     "slug": "dreame",
+     "name": "Dreame"
+    },
+    {
+     "slug": "삼성",
+     "name": "삼성"
+    }
+   ],
+   "said": true,
+   "where": false,
+   "quote": "예산을 안 알려주셔서 성능·가격·A/S 기준으로 3가지 골라봤어요."
+  },
+  {
+   "model": "serpapi/google-ai-overview",
+   "name": "Google AI Overviews",
+   "at": "2026-12-12T16:29:24.223+00:00",
+   "ok": true,
+   "named": [
+    {
+     "slug": "드리미-x60-ultra",
+     "name": "드리미 X60 Ultra"
+    },
+    {
+     "slug": "s10-maxv-slim",
+     "name": "S10 MaxV Slim"
+    },
+    {
+     "slug": "mova-p70-pro-ultra",
+     "name": "MOVA P70 Pro Ultra"
+    },
+    {
+     "slug": "dreame-l40s-pro-ultra",
+     "name": "Dreame L40s Pro Ultra"
+    },
+    {
+     "slug": "삼성-비스포크-ai-스팀-울트라",
+     "name": "삼성 비스포크 AI 스팀 울트라"
+    }
+   ],
+   "said": true,
+   "where": false,
+   "quote": "…움까지 한 번에 해결하는 올인원 로봇청소기는 예산과 집 환경(문턱, 카펫, AS 선호도)에 따라 고르는 게 좋아요."
+  },
+  {
+   "model": "serpapi/naver-ai-mode",
+   "name": "Naver AI Tab",
+   "at": "2026-12-12T16:30:46.634+00:00",
+   "ok": true,
+   "named": [
+    {
+     "slug": "에브리봇-q11-프레스티지",
+     "name": "에브리봇 Q11 프레스티지"
+    },
+    {
+     "slug": "모바-v70-ultra-complete",
+     "name": "모바 V70 Ultra Complete"
+    },
+    {
+     "slug": "로보락-s10-maxv-ultra",
+     "name": "로보락 S10 MaxV Ultra"
+    },
+    {
+     "slug": "삼성전자-비스포크ai-스팀-vr70f00agg",
+     "name": "삼성전자 비스포크AI 스팀 VR70F00AGG"
+    },
+    {
+     "slug": "narwal-freo-z10-ultra",
+     "name": "Narwal Freo Z10 Ultra"
+    },
+    {
+     "slug": "타마-올인원-ai-로봇청소기",
+     "name": "타마 올인원 AI 로봇청소기"
+    },
+    {
+     "slug": "드리미-l50s-pro",
+     "name": "드리미 L50s Pro"
+    },
+    {
+     "slug": "에브리봇-q9-ai",
+     "name": "에브리봇 Q9 AI"
+    },
+    {
+     "slug": "샤오미-h50",
+     "name": "샤오미 H50"
+    },
+    {
+     "slug": "티피링크-tapo-rv50-pro-omni",
+     "name": "티피링크 Tapo RV50 Pro Omni"
+    }
+   ],
+   "said": false,
+   "where": false,
+   "quote": null
+  },
+  {
+   "model": "serpapi/naver-ai-overview",
+   "name": "Naver AI Briefing",
+   "at": "2026-12-12T16:30:03.03+00:00",
+   "ok": true,
+   "named": [
+    {
+     "slug": "에코백스-t50s-물걸레-로봇청소기",
+     "name": "에코백스 T50S 물걸레 로봇청소기"
+    },
+    {
+     "slug": "삼성-비스포크-ai-스팀-울트라",
+     "name": "삼성 비스포크 AI 스팀 울트라"
+    },
+    {
+     "slug": "홈리아-ha-x520wds",
+     "name": "홈리아 HA-X520WDS"
+    },
+    {
+     "slug": "로보락-큐레보2-플러스",
+     "name": "로보락 큐레보2 플러스"
+    }
+   ],
+   "said": false,
+   "where": false,
+   "quote": null
+  }
+ ]
+}
