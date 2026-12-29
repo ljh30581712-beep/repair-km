@@ -128,7 +128,8 @@ $$('form.find').forEach((form) => {
     input.setAttribute('aria-expanded', String(hits.length > 0));
     active = -1;
   }
-  async function look() {
+  // typing: 한글을 조합하는 중('강ㄹ', '강르'). 아직 못 찾는 것이 당연하므로 앞서 찾은 목록을 그대로 둔다.
+  async function look({ typing = false } = {}) {
     const my = ++turn;
     const text = input.value;
     if (!text.trim()) { hits = []; say(); close(); return hits; }
@@ -139,7 +140,9 @@ $$('form.find').forEach((form) => {
     try {
       const all = await loadTowns();
       if (my !== turn) return hits;
-      hits = search(all, text);
+      const found = search(all, text);
+      if (!found.length && typing) return hits;
+      hits = found;
       if (hits.length) { say(); draw(); } else {
         close();
         say(`‘${text.trim()}’ 동네를 찾지 못했습니다. 읍·면·동 이름으로 적어 주세요. 리 이름이나 아파트 이름으로는 찾을 수 없습니다.`);
@@ -155,7 +158,8 @@ $$('form.find').forEach((form) => {
   }
 
   input.addEventListener('focus', () => { loadTowns().catch(() => {}); }, { once: true });
-  input.addEventListener('input', look);
+  input.addEventListener('input', (e) => look({ typing: e.isComposing }));
+  input.addEventListener('compositionend', () => look());
   input.addEventListener('blur', () => setTimeout(() => { if (!form.contains(document.activeElement)) close(); }, 150));
   input.addEventListener('keydown', (e) => {
     if (e.isComposing) return;
