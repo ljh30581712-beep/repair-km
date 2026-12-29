@@ -106,8 +106,9 @@ test/       시험
 ## 쓴 도구와 AI가 한 일
 
 - 만든 사람([ljh30581712-beep](https://github.com/ljh30581712-beep)): 주제를 고르고, 방향을 정하고, 결과를 확인합니다.
-- Claude(Anthropic): 코드 작성, 화면 디자인, 고치는 곳 자료 조사와 정리.
+- Claude(Anthropic): 코드 작성, 화면 디자인, 고치는 곳 자료 조사와 정리, 시연 영상과 배경음악 제작.
 - 라이브러리: [resvg-js](https://github.com/thx/resvg-js)(공유 그림), [subset-font](https://github.com/papandreou/subset-font)(글꼴 줄이기), [puppeteer-core](https://github.com/puppeteer/puppeteer)(화면 찍기).
+- 시연 영상의 배경음악과 효과음은 프로그램으로 직접 만든 소리입니다. 다른 사람의 곡이나 녹음은 쓰지 않았습니다.
 
 ## 자료와 이용 조건
 
