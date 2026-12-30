@@ -46,3 +46,6 @@ export function drawCards({ cards, week, fontDir }) {
     return [c.id, new Resvg(frame(inner), { font, fitTo: { mode: 'width', value: 1200 } }).render().asPng()];
   });
 }
+
+// 휴대폰 홈 화면에 놓는 그림
+export const drawIcon = (size) => new Resvg('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" fill="#0b6a4a"/><rect x="8" y="8" width="48" height="48" rx="8" fill="none" stroke="#fff" stroke-width="2.6"/><path d="M32 48V20M21.500 31L32 20.500L42.500 31" fill="none" stroke="#fff" stroke-width="6"/></svg>', { fitTo: { mode: 'width', value: size } }).render().asPng();

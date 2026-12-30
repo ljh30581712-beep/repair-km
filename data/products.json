@@ -14,282 +14,461 @@
    "name": "냉장고",
    "group": "주방",
    "q": "home-appliances-major-best-refrigerator",
-   "also": "1인용 소형"
+   "also": "1인용 소형",
+   "say": [
+    "냉장고"
+   ]
   },
   {
    "id": "kimchi-refrigerator",
    "name": "김치냉장고",
    "group": "주방",
    "q": "home-appliances-major-best-kimchi-refrigerator",
-   "also": "스탠드형"
+   "also": "스탠드형",
+   "say": [
+    "김치냉장고",
+    "김치 냉장고"
+   ]
   },
   {
    "id": "rice-cooker",
    "name": "전기밥솥",
    "group": "주방",
-   "q": "home-appliances-small-best-rice-cooker"
+   "q": "home-appliances-small-best-rice-cooker",
+   "say": [
+    "밥솥"
+   ]
   },
   {
    "id": "induction",
    "name": "인덕션",
    "group": "주방",
-   "q": "home-appliances-major-best-induction"
+   "q": "home-appliances-major-best-induction",
+   "say": [
+    "인덕션",
+    "전기레인지"
+   ]
   },
   {
    "id": "dishwasher",
    "name": "식기세척기",
    "group": "주방",
    "q": "home-appliances-major-best-dishwasher",
-   "also": "12인용"
+   "also": "12인용",
+   "say": [
+    "식기세척기",
+    "식세기"
+   ]
   },
   {
    "id": "water-purifier",
    "name": "정수기",
    "group": "주방",
-   "q": "home-water-purifiers-best-general"
+   "q": "home-water-purifiers-best-general",
+   "say": [
+    "정수기"
+   ]
   },
   {
    "id": "coffee-machine",
    "name": "커피머신",
    "group": "주방",
-   "q": "home-coffee-machines-best-fully-automatic"
+   "q": "home-coffee-machines-best-fully-automatic",
+   "say": [
+    "커피머신",
+    "커피 머신",
+    "에스프레소 머신"
+   ]
   },
   {
    "id": "air-fryer",
    "name": "에어프라이어",
    "group": "주방",
-   "q": "home-appliances-small-best-air-fryer"
+   "q": "home-appliances-small-best-air-fryer",
+   "say": [
+    "에어프라이어",
+    "에어 프라이어"
+   ]
   },
   {
    "id": "blender",
    "name": "믹서기",
    "group": "주방",
-   "q": "home-appliances-small-best-blender"
+   "q": "home-appliances-small-best-blender",
+   "say": [
+    "믹서기",
+    "블렌더"
+   ]
   },
   {
    "id": "food-disposer",
    "name": "음식물처리기",
    "group": "주방",
-   "q": "home-appliances-small-best-food-disposer"
+   "q": "home-appliances-small-best-food-disposer",
+   "say": [
+    "음식물처리기",
+    "음식물 처리기"
+   ]
   },
   {
    "id": "washer-dryer",
    "name": "세탁기·건조기",
    "group": "청소와 세탁",
    "q": "home-appliances-major-best-washing-machine",
-   "also": "일체형"
+   "also": "일체형",
+   "say": [
+    "세탁기",
+    "건조기"
+   ]
   },
   {
    "id": "cordless-vacuum",
    "name": "무선청소기",
    "group": "청소와 세탁",
-   "q": "home-vacuums-best-cordless-stick"
+   "q": "home-vacuums-best-cordless-stick",
+   "say": [
+    "무선청소기",
+    "무선 청소기",
+    "스틱청소기",
+    "스틱 청소기"
+   ]
   },
   {
    "id": "robot-vacuum",
    "name": "로봇청소기",
    "group": "청소와 세탁",
-   "q": "home-vacuums-best-robot-vacuum"
+   "q": "home-vacuums-best-robot-vacuum",
+   "say": [
+    "로봇청소기",
+    "로봇 청소기"
+   ]
   },
   {
    "id": "clothing-care",
    "name": "의류관리기",
    "group": "청소와 세탁",
-   "q": "home-appliances-major-best-clothing-care"
+   "q": "home-appliances-major-best-clothing-care",
+   "say": [
+    "의류관리기",
+    "의류 관리기",
+    "스타일러",
+    "에어드레서"
+   ]
   },
   {
    "id": "air-conditioner",
    "name": "에어컨",
    "group": "냉난방과 공기",
    "q": "home-appliances-major-transactional-air-conditioner",
-   "also": "벽걸이"
+   "also": "벽걸이",
+   "say": [
+    "에어컨"
+   ]
   },
   {
    "id": "fan",
    "name": "선풍기",
    "also": "서큘레이터",
    "group": "냉난방과 공기",
-   "q": "home-air-best-fan"
+   "q": "home-air-best-fan",
+   "say": [
+    "선풍기",
+    "서큘레이터",
+    "써큘레이터"
+   ]
   },
   {
    "id": "air-purifier",
    "name": "공기청정기",
    "group": "냉난방과 공기",
-   "q": "air-purifiers-offer-value-money-ko"
+   "q": "air-purifiers-offer-value-money-ko",
+   "say": [
+    "공기청정기",
+    "공기 청정기"
+   ]
   },
   {
    "id": "dehumidifier",
    "name": "제습기",
    "group": "냉난방과 공기",
-   "q": "home-air-best-humidity"
+   "q": "home-air-best-humidity",
+   "say": [
+    "제습기"
+   ]
   },
   {
    "id": "heated-mat",
    "name": "온수매트",
    "group": "냉난방과 공기",
-   "q": "home-air-best-heating"
+   "q": "home-air-best-heating",
+   "say": [
+    "온수매트",
+    "온수 매트",
+    "전기매트"
+   ]
   },
   {
    "id": "phone",
    "name": "휴대폰",
    "group": "휴대폰과 컴퓨터",
-   "q": "electronics-phones-best-general-2"
+   "q": "electronics-phones-best-general-2",
+   "say": [
+    "휴대폰",
+    "스마트폰",
+    "핸드폰"
+   ]
   },
   {
    "id": "tablet",
    "name": "태블릿",
    "also": "아이패드",
    "group": "휴대폰과 컴퓨터",
-   "q": "electronics-phones-best-general"
+   "q": "electronics-phones-best-general",
+   "say": [
+    "태블릿",
+    "아이패드"
+   ]
   },
   {
    "id": "laptop",
    "name": "노트북",
    "group": "휴대폰과 컴퓨터",
-   "q": "electronics-computers-best-general"
+   "q": "electronics-computers-best-general",
+   "say": [
+    "노트북"
+   ]
   },
   {
    "id": "desktop",
    "name": "컴퓨터",
    "also": "일체형 PC",
    "group": "휴대폰과 컴퓨터",
-   "q": "electronics-computers-best-general-3"
+   "q": "electronics-computers-best-general-3",
+   "say": [
+    "올인원 pc",
+    "올인원pc",
+    "일체형 pc",
+    "일체형pc",
+    "데스크톱",
+    "데스크탑"
+   ]
   },
   {
    "id": "monitor",
    "name": "모니터",
    "group": "휴대폰과 컴퓨터",
-   "q": "electronics-tvs-best-general-3"
+   "q": "electronics-tvs-best-general-3",
+   "say": [
+    "모니터"
+   ]
   },
   {
    "id": "keyboard",
    "name": "키보드",
    "group": "휴대폰과 컴퓨터",
    "q": "electronics-peripherals-best-general-2",
-   "also": "기계식"
+   "also": "기계식",
+   "say": [
+    "키보드"
+   ]
   },
   {
    "id": "mouse",
    "name": "마우스",
    "group": "휴대폰과 컴퓨터",
    "q": "electronics-peripherals-best-general-3",
-   "also": "버티컬"
+   "also": "버티컬",
+   "say": [
+    "마우스"
+   ]
   },
   {
    "id": "printer",
    "name": "프린터",
    "group": "휴대폰과 컴퓨터",
-   "q": "printers-overall-ko"
+   "q": "printers-overall-ko",
+   "say": [
+    "프린터",
+    "복합기"
+   ]
   },
   {
    "id": "smartwatch",
    "name": "스마트워치",
    "group": "휴대폰과 컴퓨터",
-   "q": "electronics-wearables-best-general"
+   "q": "electronics-wearables-best-general",
+   "say": [
+    "스마트워치",
+    "스마트 워치",
+    "애플워치",
+    "갤럭시 워치"
+   ]
   },
   {
    "id": "tv",
    "name": "TV",
    "group": "TV와 소리",
-   "q": "budget-tvs-great-performance-ko"
+   "q": "budget-tvs-great-performance-ko",
+   "say": [
+    "tv",
+    "티비"
+   ]
   },
   {
    "id": "projector",
    "name": "빔프로젝터",
    "group": "TV와 소리",
-   "q": "electronics-projectors-best-general"
+   "q": "electronics-projectors-best-general",
+   "say": [
+    "프로젝터"
+   ]
   },
   {
    "id": "earbuds",
    "name": "무선이어폰",
    "group": "TV와 소리",
-   "q": "electronics-audio-best-general"
+   "q": "electronics-audio-best-general",
+   "say": [
+    "이어폰",
+    "이어버드",
+    "에어팟",
+    "갤럭시 버즈"
+   ]
   },
   {
    "id": "headphones",
    "name": "헤드폰",
    "also": "헤드셋",
    "group": "TV와 소리",
-   "q": "noise-cancelling-headphones-available-ko"
+   "q": "noise-cancelling-headphones-available-ko",
+   "say": [
+    "헤드폰",
+    "헤드셋"
+   ]
   },
   {
    "id": "speaker",
    "name": "블루투스 스피커",
    "group": "TV와 소리",
-   "q": "electronics-speakers-best-general"
+   "q": "electronics-speakers-best-general",
+   "say": [
+    "스피커"
+   ]
   },
   {
    "id": "massage-chair",
    "name": "안마의자",
    "group": "몸과 집",
-   "q": "health-massage-best-massage-chair"
+   "q": "health-massage-best-massage-chair",
+   "say": [
+    "안마의자",
+    "안마 의자"
+   ]
   },
   {
    "id": "hair-dryer",
    "name": "헤어드라이어",
    "group": "몸과 집",
-   "q": "beauty-devices-best-hair-dryer"
+   "q": "beauty-devices-best-hair-dryer",
+   "say": [
+    "드라이어",
+    "드라이기"
+   ]
   },
   {
    "id": "shaver",
    "name": "전기면도기",
    "group": "몸과 집",
-   "q": "beauty-grooming-best-electric-shaver"
+   "q": "beauty-grooming-best-electric-shaver",
+   "say": [
+    "면도기"
+   ]
   },
   {
    "id": "bidet",
    "name": "비데",
    "group": "몸과 집",
-   "q": "home-bidets-best-general"
+   "q": "home-bidets-best-general",
+   "say": [
+    "비데"
+   ]
   },
   {
    "id": "door-lock",
    "name": "도어락",
    "group": "몸과 집",
-   "q": "electronics-smarthome-best-general-3"
+   "q": "electronics-smarthome-best-general-3",
+   "say": [
+    "도어락",
+    "도어록"
+   ]
   },
   {
    "id": "compact-car",
    "name": "경차",
    "group": "자동차와 오토바이",
-   "q": "vehicles-cars-best-general"
+   "q": "vehicles-cars-best-general",
+   "say": [
+    "경차"
+   ]
   },
   {
    "id": "sedan",
    "name": "세단",
    "group": "자동차와 오토바이",
-   "q": "vehicles-cars-choose-general"
+   "q": "vehicles-cars-choose-general",
+   "say": [
+    "세단"
+   ]
   },
   {
    "id": "suv",
    "name": "SUV",
    "group": "자동차와 오토바이",
-   "q": "vehicles-suvs-best-general"
+   "q": "vehicles-suvs-best-general",
+   "say": [
+    "suv"
+   ]
   },
   {
    "id": "electric-car",
    "name": "전기차",
    "group": "자동차와 오토바이",
-   "q": "vehicles-ev-best-general"
+   "q": "vehicles-ev-best-general",
+   "say": [
+    "전기차"
+   ]
   },
   {
    "id": "motorcycle",
    "name": "오토바이",
    "also": "125cc 스쿠터",
    "group": "자동차와 오토바이",
-   "q": "vehicles-motorcycles-best-general"
+   "q": "vehicles-motorcycles-best-general",
+   "say": [
+    "오토바이",
+    "스쿠터"
+   ]
   },
   {
    "id": "e-bike",
    "name": "전기자전거·킥보드",
    "group": "자동차와 오토바이",
-   "q": "e-bikes-e-scooters-commuting-ko"
+   "q": "e-bikes-e-scooters-commuting-ko",
+   "say": [
+    "전기자전거",
+    "전기 자전거",
+    "킥보드"
+   ]
   },
   {
    "id": "dash-cam",
    "name": "블랙박스",
    "group": "자동차와 오토바이",
-   "q": "vehicles-accessories-best-general"
+   "q": "vehicles-accessories-best-general",
+   "say": [
+    "블랙박스"
+   ]
   }
  ]
 }

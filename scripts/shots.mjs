@@ -1,46 +1,79 @@
-// 만든 사이트를 휴대폰 크기로 찍어 docs/에 넣는다. README가 이 그림을 쓴다. 주가 그대로면 건너뛴다.
-import { createReadStream, existsSync, statSync } from 'node:fs';
+// 만든 사이트를 휴대폰 크기로 찍고, 쪽마다 붙인 제목과 설명을 모아 docs/에 넣는다. README가 이 그림을 쓴다. 주가 그대로면 건너뛴다.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { createServer } from 'node:http';
-import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import puppeteer from 'puppeteer-core';
+import { listPages, serveDist } from './lib/serve.mjs';
 
-const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
-const DOCS = new URL('../docs/', import.meta.url);
-const status = JSON.parse(await readFile(new URL('../data/genrank/status.json', import.meta.url), 'utf8'));
+const ROOT = new URL('../', import.meta.url);
+const DOCS = new URL('docs/', ROOT);
+const { week } = JSON.parse(await readFile(new URL('data/genrank/status.json', ROOT), 'utf8'));
 const last = await readFile(new URL('week.txt', DOCS), 'utf8').catch(() => '');
-if (!status.week || last.trim() === status.week) {
+if (!week || (last.trim() === week && !process.argv.includes('--again'))) {
   console.log('새 주가 아니라서 화면을 다시 찍지 않습니다.');
   process.exit(0);
 }
-
-const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.json': 'application/json', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
-const server = createServer((req, res) => {
-  let f = join(DIST, normalize(decodeURIComponent(req.url.split('?')[0])));
-  if (existsSync(f) && statSync(f).isDirectory()) f = join(f, 'index.html');
-  if (!f.startsWith(DIST) || !existsSync(f)) { res.writeHead(404).end(); return; }
-  res.writeHead(200, { 'content-type': TYPE[extname(f)] ?? 'application/octet-stream' });
-  createReadStream(f).pipe(res);
-});
-await new Promise((r) => server.listen(0, '127.0.0.1', r));
-const base = `http://127.0.0.1:${server.address().port}`;
-
-const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
-const page = await browser.newPage();
-await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 await mkdir(DOCS, { recursive: true });
-for (const [name, path] of [
-  ['phone-home', '/'],
-  ['phone-product', '/laptop/'],
-  ['phone-region', '/gangwon/donghae-si/'],
-  ['phone-brand', '/brand/cuckoo/?d=4480025000'],
-]) {
+const { base, close } = await serveDist();
+
+/* 화면 찍기 */
+const HONGSEONG = '4480025000'; // 충남 홍성군 홍성읍
+const to = (sel, more = 0) => (page) => page.evaluate((q, m) => scrollTo(0, document.querySelector(q).getBoundingClientRect().top + scrollY + m), sel, more);
+const SHOTS = [
+  ['home', ''],
+  ['way', 'way/', to('.way-run', -8)],
+  ['paste', 'paste/', to('#noted-title', -16)],
+  // 제품을 하나 적어 두고 첫 화면을 다시 연다.
+  ['mine', `robot-vacuum/?d=${HONGSEONG}`, async (page) => {
+    await page.waitForFunction(() => localStorage.getItem('town'));
+    await page.evaluate((on) => localStorage.setItem('things', JSON.stringify([{ id: 't1', p: 'robot-vacuum', b: 'roborock', on, months: 12 }])), `${week.slice(0, 7)}-01`);
+    await page.goto(base, { waitUntil: 'networkidle0' });
+    await page.waitForSelector('#mine li');
+  }],
+  ['product', 'laptop/'],
+  ['region', 'gangwon/donghae-si/'],
+  ['brand', `brand/cuckoo/?d=${HONGSEONG}`],
+  ['arrive', 'way/', (page) => page.evaluate(() => scrollTo(0, document.querySelector('#arrive').getBoundingClientRect().bottom + scrollY - innerHeight + 24))],
+];
+const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+for (const [name, path, before] of SHOTS) {
+  const room = await browser.createBrowserContext(); // 찍을 때마다 저장된 것이 없는 새 창
+  const page = await room.newPage();
+  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.goto(base + path, { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
-  await page.screenshot({ path: fileURLToPath(new URL(`${name}.png`, DOCS)) });
+  await before?.(page);
+  await new Promise((r) => setTimeout(r, 400));
+  await page.screenshot({ path: fileURLToPath(new URL(`phone-${name}.png`, DOCS)) });
+  await room.close();
 }
 await browser.close();
-server.close();
-await writeFile(new URL('week.txt', DOCS), `${status.week}\n`);
-console.log(`${status.week} 주 화면 4장을 찍었습니다.`);
+close();
+
+/* 쪽마다 붙인 제목, 설명, 공유 그림 */
+const paths = await listPages();
+const get = async (path) => {
+  const html = await readFile(new URL(`dist/${path}index.html`, ROOT), 'utf8');
+  const pick = (re) => (html.match(re)?.[1] ?? '').replaceAll('&amp;', '&').replaceAll('&quot;', '"').replaceAll('|', '/');
+  return { path, url: pick(/rel="canonical" href="([^"]+)"/), title: pick(/<title>([^<]+)/), desc: pick(/name="description" content="([^"]+)"/), image: pick(/og:image" content="([^"]+)"/) };
+};
+const list = await Promise.all(paths.map(get));
+const region = (p) => p.split('/').length === 3 && !p.startsWith('brand/');
+const kinds = [
+  ['안내와 기능 화면', list.filter((x) => ['', 'way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
+  ['제품 화면', list.filter((x) => /^[a-z-]+\/$/.test(x.path) && !['way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
+  ['브랜드 화면', list.filter((x) => x.path.startsWith('brand/')), 20],
+  ['지역 화면', list.filter((x) => region(x.path)), 20],
+];
+const day = (d) => `${d.slice(0, 4)}년 ${Number(d.slice(5, 7))}월 ${Number(d.slice(8))}일`;
+await writeFile(new URL('pages.md', DOCS), `# 쪽마다 붙인 제목, 설명, 공유 그림
+
+${day(week)} 주 자료로 만든 ${list.length}쪽입니다. 새 주 자료가 나오면 이 문서도 다시 만듭니다(\`scripts/shots.mjs\`). 제목과 설명이 한 쪽이라도 겹치거나 공유 그림이 없으면 시험(\`test/site.test.mjs\`)이 실패해서 배포되지 않습니다.
+${kinds.map(([name, all, max]) => `
+## ${name} ${all.length}쪽${all.length > max ? ` 가운데 ${max}쪽` : ''}
+
+| 주소 | 제목 | 설명 | 공유 그림 |
+| --- | --- | --- | --- |
+${all.slice(0, max).map((x) => `| [/${x.path}](${x.url}) | ${x.title} | ${x.desc} | [${x.image.split('/og/')[1]}](${x.image}) |`).join('\n')}
+`).join('')}`);
+await writeFile(new URL('week.txt', DOCS), `${week}\n`);
+console.log(`${week} 주 화면 ${SHOTS.length}장을 찍고 쪽 ${list.length}개를 적었습니다.`);

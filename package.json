@@ -11,6 +11,8 @@
     "fetch": "node scripts/fetch-genrank.mjs",
     "build": "node scripts/build.mjs",
     "shots": "node scripts/shots.mjs",
+    "check-phone": "node scripts/check-phone.mjs",
+    "ride": "node scripts/ride.mjs",
     "preview": "EXPLICIT_INDEX=1 OUT_DIR=preview node scripts/build.mjs",
     "test": "node --test"
   },

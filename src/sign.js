@@ -55,15 +55,31 @@ export function underHtml(row, hit, brandHref) {
   return `<span>${esc(hit.place.name)}${say ? `. ${esc(say)}` : ''}</span>`;
 }
 
-// row: { id, name, model, slug, count, state, word, tip, also, find, file, tag, skip, page }
-export function rowHtml(row, i, { hit, total, brandHref, entityHref }) {
+// 길찾기. 회사가 위치까지 알려 준 곳은 바로 길찾기로, 주소만 있는 곳은 주소 찾기로 연다. 둘 다 키가 필요 없는 카카오맵 주소다.
+export const goUrl = (place, rough) => (rough
+  ? `https://map.kakao.com/link/search/${encodeURIComponent(place.addr)}`
+  : `https://map.kakao.com/link/to/${encodeURIComponent(place.name.replace(/[,/]/g, ' '))},${place.la},${place.lo}`);
+
+// 결과에서 바로 할 일: 전화, 길찾기, 엄지로 가 보기
+export function actsHtml(row, hit, wayHref) {
+  const tel = hit?.place.tel || row.phone;
+  const acts = [
+    tel && `<a href="tel:${esc(tel)}" aria-label="${esc(hit?.place.tel ? hit.place.name : row.name)}에 전화하기 ${esc(tel)}">전화</a>`,
+    hit && `<a href="${esc(goUrl(hit.place, row.rough))}" aria-label="${esc(hit.place.name)}까지 길찾기">길찾기</a>`,
+    hit && wayHref && `<a href="${esc(wayHref(row))}" aria-label="${esc(row.name)} 고치러 가는 길 가 보기">가 보기</a>`,
+  ].filter(Boolean);
+  return acts.length ? `<div class="acts">${acts.join('')}</div>` : '';
+}
+
+// row: { id, name, model, slug, count, state, word, tip, also, find, file, tag, skip, page, phone, rough }
+export function rowHtml(row, i, { hit, total, brandHref, entityHref, wayHref }) {
   const name = `<b>${esc(row.name)}</b><small>${esc(row.model)}</small>`;
   return `<li class="row" data-row="${i}">
 <span class="shield"><span class="sr">AI 답에 많이 나온 순서 </span>${i + 1}</span>
 <div class="who">${row.page ? `<a href="${brandHref(row)}">${name}</a>` : name}</div>
 <div class="far">${farHtml(row, hit)}</div>
-<div class="under">${underHtml(row, hit, brandHref)}<a href="${entityHref(row)}" title="GenRank.com에서 보기">AI 답 ${total}개 중 ${row.count}개</a></div>
-</li>`;
+<div class="under">${underHtml(row, hit, brandHref)}<a href="${entityHref(row)}" title="GenRank.com에서 ${esc(row.model || row.name)} 보기">AI 답 ${total}개 중 ${row.count}개<span class="sr">에 나옴. GenRank.com에서 보기</span></a></div>
+${actsHtml(row, hit, wayHref)}</li>`;
 }
 
 // 시군구 화면의 한 줄. b: [id, 이름, 이 브랜드 제품], d: { label, name, km, sea }

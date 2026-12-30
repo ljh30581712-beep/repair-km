@@ -91,6 +91,9 @@ const mapSearch = (name) => `https://map.naver.com/p/search/${encodeURIComponent
 // 이 브랜드의 이 제품은 어떻게 고치는지. 자기 센터 → 집으로 옴 → 하이마트 접수 → 전화 순서로 본다.
 // 화면과 브라우저가 같이 쓰는 한 줄로 만든다.
 export function fix(brand, product) {
+  return { ...way(brand, product), phone: brand.phone, rough: brand.rough };
+}
+function way(brand, product) {
   const come = brand.come?.includes(product) ?? false;
   const drop = brand.himart?.includes(product) ?? false;
   const tip = brand.tips?.[product];

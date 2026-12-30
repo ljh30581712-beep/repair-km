@@ -1,54 +1,8 @@
-// 제품 고르기, 동네 찾기, 거리 다시 재기, 복사, 내 제품 저장. 라이브러리 없이 쓴다.
-import { openTowns, search } from './search.js';
-import { areaRowHtml, areaTableRow, distance, headHtml, kmParts, kmText, nearest, onlyNote, overSea, rowHtml, unpack, usable, withAlt } from './sign.js';
-
-const html = document.documentElement;
-const ROOT = html.dataset.root || './';
-const INDEX = html.dataset.index || '';
-const $ = (q, el = document) => el.querySelector(q);
-const $$ = (q, el = document) => [...el.querySelectorAll(q)];
-const make = (tag, props = {}, ...kids) => {
-  const el = Object.assign(document.createElement(tag), props);
-  el.append(...kids.filter((k) => k != null));
-  return el;
-};
-const params = new URLSearchParams(location.search);
-const readData = (id) => { const el = $(`#${id}`); return el ? JSON.parse(el.textContent) : null; };
-
-// 저장소가 막힌 브라우저에서도 화면은 그대로 나온다.
-const keep = {
-  get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
-  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
-  del(k) { try { localStorage.removeItem(k); } catch { /* 지울 것이 없다 */ } },
-};
-const pageOf = (path, code) => `${ROOT}${path}/${INDEX}${code ? `?d=${code}` : ''}`;
-const entityHref = (r) => `https://www.genrank.com/ko-kr/e/${encodeURIComponent(r.slug)}`;
-
-/* 자료 받기: 한 번 받은 파일은 다시 받지 않는다 */
-const files = new Map();
-function load(path) {
-  if (!files.has(path)) {
-    files.set(path, fetch(`${ROOT}data/${path}.json`)
-      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
-      .catch((e) => { files.delete(path); throw e; }));
-  }
-  return files.get(path);
-}
-const loadPlaces = (file) => load(`places/${file}`).then((list) => list.map(unpack));
-let towns = null;
-const loadTowns = () => load('towns').then((d) => { towns ??= openTowns(d); return towns; });
-
-const remember = (t) => keep.set('town', { code: t.code, name: t.name, la: t.la, lo: t.lo, path: t.path, area: t.area });
-let town = null; // 지금 화면에 쓰는 동네
-function setTown(t, { url = true } = {}) {
-  town = t;
-  remember(t);
-  if (url) history.replaceState(null, '', `?d=${t.code}`);
-  $$('[data-town-name]').forEach((el) => { el.textContent = t.name; });
-  $$('[data-town-full]').forEach((el) => { el.textContent = `${t.area} ${t.name}`; }); // 판매자에게 보낼 말. 같은 이름의 동네가 많다
-  $$('a[data-keep]').forEach((a) => { a.href = `${a.href.split('?')[0].split('#')[0]}?d=${t.code}`; });
-  document.dispatchEvent(new CustomEvent('town', { detail: t }));
-}
+// 제품 고르기, 동네 찾기, 거리 다시 재기, 복사. 라이브러리 없이 쓴다.
+import { $, $$, copy, entityHref, INDEX, keep, load, loadPlaces, loadTowns, make, now, pageOf, params, questionHref, readData, remember, ROOT, setTown, share, wayOf } from './base.js';
+import { search } from './search.js';
+import { pickFar } from './way.js';
+import { areaRowHtml, areaTableRow, distance, goUrl, headHtml, kmParts, kmText, nearest, onlyNote, overSea, rowHtml, usable, withAlt } from './sign.js';
 
 const productSelect = $('[data-product]');
 
@@ -127,6 +81,7 @@ $$('form.find').forEach((form) => {
   }
 
   input.addEventListener('focus', () => { loadTowns().catch(() => {}); }, { once: true });
+  input.addEventListener('focus', () => input.select()); // 들어 있던 동네를 지우지 않고 바로 새로 적게 한다
   input.addEventListener('input', (e) => look({ typing: e.isComposing }));
   input.addEventListener('compositionend', () => look());
   input.addEventListener('blur', () => setTimeout(() => { if (!form.contains(document.activeElement)) close(); }, 150));
@@ -140,7 +95,7 @@ $$('form.find').forEach((form) => {
   });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    if (!input.value.trim() && town && form.dataset.goto === 'product') { location.href = pageOf(productSelect.value, town.code); return; }
+    if (!input.value.trim() && now.town && form.dataset.goto === 'product') { location.href = pageOf(productSelect.value, now.town.code); return; }
     if (!input.value.trim()) { say('동네 이름을 먼저 적어 주세요. 예: 홍성읍, 판교동'); input.focus(); return; }
     const found = await look();
     if (found.length) choose(found[Math.max(active, 0)]);
@@ -160,18 +115,32 @@ async function drawSign(product, from, area, example = false) {
     const need = [...new Set(product.rows.filter((r) => r.state === 'km').flatMap((r) => (r.alt ? [r.file, 'himart'] : [r.file])))];
     const got = new Map(await Promise.all(need.map(async (f) => [f, await loadPlaces(f)])));
     if (my !== signTurn) return;
+    const kms = [];
     ol.innerHTML = product.rows.map((row, i) => {
       const [h] = row.state === 'km' ? nearest(from, usable(got.get(row.file), row)) : [];
       const hit = h ? withAlt({ ...h, sea: overSea(area, h.place) }, row.alt ? nearest(from, got.get('himart'))[0] : null) : null;
-      return rowHtml(row, i, { hit, total: product.total, brandHref: (r) => pageOf(`brand/${r.id}`, from.code), entityHref });
+      if (hit) kms.push({ row, hit });
+      return rowHtml(row, i, { hit, total: product.total, brandHref: (r) => pageOf(`brand/${r.id}`, from.code), entityHref, wayHref: (r) => wayOf(product.id, r.id, from.code) });
     }).join('');
     $$('.far', ol).forEach((el) => el.classList.add('turn'));
+    drawTrip(product, from, kms);
   } catch {
     if (my !== signTurn) return;
     const again = make('button', { type: 'button', textContent: '다시 재기' });
     again.addEventListener('click', () => drawSign(product, from, area, example));
     ol.replaceChildren(make('li', { className: 'row say' }, '고치는 곳 목록을 불러오지 못했습니다. ', again));
   } finally { clearTimeout(wait); }
+}
+
+// 표지판 아래의 길: 먼 브랜드까지 엄지로 가 보게 한다.
+function drawTrip(product, from, kms) {
+  const trip = $('#trip');
+  if (!trip) return;
+  const far = pickFar(kms);
+  trip.hidden = !far || far.hit.km < 1;
+  if (trip.hidden) return;
+  trip.href = wayOf(product.id, far.row.id, from.code);
+  $('b', trip).textContent = `${far.row.name}까지 ${kmText(far.hit.km)}`;
 }
 
 /* 첫 화면: 제품을 바꾸면 표지판이 바로 바뀐다 */
@@ -181,7 +150,7 @@ if (all) {
   const from = saved?.code ? saved : all.home;
   const area = saved?.code ? saved.area : all.area;
   if (saved?.code) {
-    town = saved;
+    now.town = saved;
     $$('a[data-keep]').forEach((a) => { a.href = `${a.href.split('?')[0]}?d=${saved.code}`; });
     const input = $('form.find input');
     if (input) input.placeholder = `${saved.name} (지난번 동네)`;
@@ -189,10 +158,15 @@ if (all) {
   const show = () => {
     const p = all.products[productSelect.value];
     const q = $('[data-question]');
-    if (q) q.href = `https://www.genrank.com/ko-kr/q/${encodeURIComponent(p.q)}`;
+    if (q) q.href = questionHref(p.q);
     const ask = $('[data-question-text]');
     if (ask) ask.textContent = p.ask;
-    drawSign(p, from, area, !saved?.code);
+    const top = Number($('#result').dataset.top);
+    const more = $('#all-rows');
+    more.hidden = p.rows.length <= top;
+    more.href = pageOf(productSelect.value, from.code);
+    more.textContent = `${p.name} 브랜드 ${p.rows.length}개 모두 보기`;
+    drawSign({ id: productSelect.value, ...p, rows: p.rows.slice(0, top) }, from, area, !saved?.code);
   };
   const last = keep.get('product');
   if (last && all.products[last]) productSelect.value = last;
@@ -204,7 +178,7 @@ if (all) {
 const own = readData('product-data');
 if (own) {
   keep.set('product', own.id);
-  productSelect?.addEventListener('change', () => { location.href = pageOf(productSelect.value, town?.code ?? ''); });
+  productSelect?.addEventListener('change', () => { location.href = pageOf(productSelect.value, now.town?.code ?? ''); });
   document.addEventListener('town', (e) => drawSign(own, e.detail, e.detail.area));
 }
 
@@ -242,7 +216,7 @@ if (brand) {
       } else {
         ul.replaceChildren(...sorted.slice(0, 10).map((p) => make('li', {},
           make('b', { textContent: p.name }), make('span', { className: 'd', textContent: kmText(p.km) }),
-          make('span', { className: 'a' }, make('a', { href: `https://map.naver.com/p/search/${encodeURIComponent(p.addr)}`, textContent: p.addr }), ' ',
+          make('span', { className: 'a' }, make('a', { href: goUrl(p, brand.rough), textContent: p.addr }), ' ',
             p.tel ? make('a', { href: `tel:${p.tel}`, textContent: p.tel }) : null, onlyNote(p) ? make('em', { textContent: onlyNote(p) }) : null))));
         ul.classList.remove('short');
         $('.more')?.remove(); // 지역 목록이 열 곳으로 바뀌었으니 더 볼 것이 없다
@@ -273,7 +247,8 @@ if (area) {
 }
 
 /* 주소에 동네가 있으면 그 동네로, 없으면 지난번 동네로 연다 */
-if (own || brand) {
+const self = own || brand || $('[data-self]');
+if (self) {
   const code = params.get('d');
   const saved = keep.get('town');
   if (saved?.code && (!code || saved.code === code)) setTown(saved);
@@ -283,7 +258,7 @@ if (own || brand) {
   }
   const input = $('form.find input');
   document.addEventListener('town', (e) => { if (input) input.value = e.detail.name; });
-  if (town && input) input.value = town.name;
+  if (now.town && input) input.value = now.town.name;
 }
 
 /* 첫 화면: 지난번에 잰 동네 */
@@ -294,57 +269,27 @@ if (again && last?.path) {
   again.append('지난번 동네', make('a', { href: pageOf(last.path, last.code), textContent: `${last.name}에서 가까운 곳과 먼 곳` }));
 }
 
-/* 내 제품 */
-const mine = $('#mine');
-const saved = keep.get('mine');
-if (mine && saved?.brand && saved.maker) {
-  mine.hidden = false;
-  const off = make('button', { type: 'button', className: 'btn', textContent: '지우기' });
-  off.addEventListener('click', () => { keep.del('mine'); mine.hidden = true; });
-  mine.append(
-    make('h2', { textContent: `내 제품: ${saved.maker} ${saved.product}` }),
-    make('p', { textContent: saved.phone ? `고장 나면 먼저 ${saved.phone}에 전화하세요.` : '고객센터 번호를 확인하지 못한 브랜드입니다. 고치는 곳에 먼저 전화해 보세요.' }),
-    make('div', { className: 'btns' },
-      saved.phone ? make('a', { className: 'btn main', href: `tel:${saved.phone}`, textContent: '전화하기' }) : null,
-      make('a', { className: 'btn', href: pageOf(`brand/${saved.brand}`, last?.code), textContent: '고치는 곳 보기' }), off));
-}
-const save = $('#save-mine');
-if (save) {
-  save.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const ok = keep.set('mine', { brand: save.dataset.brand, maker: save.dataset.name, product: $('select', save).value, phone: save.dataset.phone || '' });
-    $('.said', save).textContent = ok
-      ? '저장했습니다. 고장 났을 때 첫 화면을 열면 전화번호와 고치는 곳이 맨 위에 나옵니다.'
-      : '이 브라우저에서는 저장할 수 없습니다. 이 화면을 즐겨찾기에 넣어 두세요.';
-  });
+/* 지난번에 본 뒤로 새 주 자료가 나왔으면 맨 위에 알린다 */
+const fresh = $('#fresh');
+if (fresh?.dataset.week) {
+  const seen = keep.get('seen');
+  if (seen && seen < fresh.dataset.week && $('#moved')) {
+    const [, m, d] = fresh.dataset.week.split('-').map(Number);
+    fresh.append(`${m}월 ${d}일 주 AI 답이 새로 나왔습니다.`, make('a', { href: '#moved', textContent: '달라진 추천 보기' }));
+    fresh.hidden = false;
+  }
+  keep.set('seen', fresh.dataset.week);
 }
 
 /* 복사와 공유 */
-async function copy(text) {
-  try { await navigator.clipboard.writeText(text); return true; } catch { /* 아래 방법으로 다시 해 본다 */ }
-  const box = make('textarea', { value: text });
-  box.style.cssText = 'position:fixed;opacity:0';
-  document.body.append(box);
-  box.select();
-  let ok = false;
-  try { ok = document.execCommand('copy'); } catch { ok = false; }
-  box.remove();
-  return ok;
-}
 $$('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
   const text = $$('li', $(b.dataset.copy)).map((li) => li.textContent.trim()).join('\n');
   const ok = await copy(text);
   $('.said', b.closest('.ask')).textContent = ok ? '복사했습니다. 판매자 문의 창에 붙여 넣으세요.' : '복사하지 못했습니다. 글을 길게 눌러 복사해 주세요.';
 }));
-$$('[data-share]').forEach((b) => b.addEventListener('click', async () => {
-  const said = b.parentElement.nextElementSibling;
-  if (navigator.share) {
-    try {
-      await navigator.share({ title: document.title, url: location.href });
-      return;
-    } catch (e) {
-      if (e.name === 'AbortError') return; // 공유 창을 그냥 닫았다
-    }
-  }
-  said.textContent = (await copy(location.href)) ? '주소를 복사했습니다.' : '주소를 복사하지 못했습니다.';
-}));
+$$('[data-share]').forEach((b) => b.addEventListener('click', () => share({ title: document.title, url: location.href, said: b.parentElement.nextElementSibling })));
+
+/* 화면마다 따로 쓰는 코드 */
+if ($('#way')) import('./way-page.js');
+if ($('#paste')) import('./paste-page.js');
+if ($('#mine') || $('#mine-list') || $('#save-mine')) import('./mine-page.js');

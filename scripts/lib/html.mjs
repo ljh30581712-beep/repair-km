@@ -4,7 +4,6 @@ export const jsonFor = (v) => JSON.stringify(v).replace(/</g, '\\u003c');
 export const GENRANK = 'https://www.genrank.com';
 export const entityUrl = (slug) => `${GENRANK}/ko-kr/e/${encodeURIComponent(slug)}`;
 export const questionUrl = (slug) => `${GENRANK}/ko-kr/q/${encodeURIComponent(slug)}`;
-export const mapUrl = (addr) => `https://map.naver.com/p/search/${encodeURIComponent(addr)}`;
 
 export const shortDate = (d) => `${Number(d.slice(5, 7))}월 ${Number(d.slice(8, 10))}일`;
 export const longDate = (d) => `${d.slice(0, 4)}년 ${shortDate(d)}`;

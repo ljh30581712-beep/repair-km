@@ -4,6 +4,10 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { loadAll, reach, rows } from '../scripts/lib/model.mjs';
+import { kmParts } from '../src/sign.js';
+
+const data = await loadAll();
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DIST = join(ROOT, process.env.OUT_DIR ?? 'dist');
@@ -29,9 +33,9 @@ const plain = (html) => html.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(
 const page = (f) => pages.find((p) => p.f === f).html;
 const opts = { skip: !ready && 'dist가 없습니다' };
 
-test('쪽마다 제목, 설명, 공유 그림이 있고 제목과 설명이 겹치지 않는다', opts, () => {
+test('쪽마다 제목, 설명, 공유 그림이 있고 서로 겹치지 않는다', opts, () => {
   assert.ok(pages.length > 320);
-  const seen = { title: new Map(), desc: new Map() };
+  const seen = { title: new Map(), desc: new Map(), image: new Map() };
   for (const { f, html } of pages) {
     const title = pick(html, /<title>([^<]+)<\/title>/);
     const desc = pick(html, /<meta name="description" content="([^"]+)"/);
@@ -39,8 +43,10 @@ test('쪽마다 제목, 설명, 공유 그림이 있고 제목과 설명이 겹�
     assert.ok(title && desc && image, f);
     assert.ok(!seen.title.has(title), `${f} 제목이 ${seen.title.get(title)}와 같음`);
     assert.ok(!seen.desc.has(desc), `${f} 설명이 ${seen.desc.get(desc)}와 같음`);
+    assert.ok(!seen.image.has(image), `${f} 공유 그림이 ${seen.image.get(image)}와 같음`);
     seen.title.set(title, f);
     seen.desc.set(desc, f);
+    seen.image.set(image, f);
     assert.ok(statSync(join(DIST, 'og', image.split('/og/')[1])).size > 5000, `${f} 그림`);
   }
 });
@@ -49,7 +55,7 @@ test('검색을 막지 않고, 출처가 화면에 보인다', opts, () => {
   for (const { f, html } of pages) {
     assert.ok(!/noindex/.test(html), f);
     assert.ok(/출처: (<a [^>]+>)?GenRank\.com/.test(html), f);
-    assert.equal(html.match(/<h1>/g)?.length, 1, f);
+    assert.equal(html.match(/<h1[ >]/g)?.length, 1, f);
   }
   assert.ok(!/Disallow: \//.test(readFileSync(join(DIST, 'robots.txt'), 'utf8')));
   assert.equal(readFileSync(join(DIST, 'sitemap.xml'), 'utf8').match(/<loc>/g).length, pages.length);
@@ -83,10 +89,49 @@ test('사이트 안 링크가 끊어지지 않았다', opts, () => {
 });
 
 test('자바스크립트 없이도 HTML 안에 브랜드와 거리가 들어 있다', opts, () => {
-  assert.match(plain(page('robot-vacuum/index.html')), /로보락 .{0,80}대전 대덕 75 km/);
-  assert.match(plain(page('rice-cooker/index.html')), /쿠쿠 .{0,80}서산 27 km/);
+  // 주마다 순서가 바뀌므로 브랜드 이름은 적어 두지 않고 자료에서 가져온다.
+  const [town] = data.regions.filter((r) => r.area === '강원 강릉시').map((r) => r.repTown);
+  let checked = 0;
+  for (const p of data.products) {
+    const text = plain(page(`${p.id}/index.html`));
+    for (const row of rows(p)) {
+      const hit = reach(town, '강원 강릉시', row, data.brands);
+      assert.ok(text.includes(row.name), `${p.id} ${row.name}`);
+      if (!hit) continue;
+      const [n, unit] = kmParts(hit.km);
+      assert.ok(text.includes(`${hit.place.label}${row.via ? ' 접수' : ''} ${n} ${unit}`), `${p.id} ${row.name} ${hit.place.label} ${n}${unit}`);
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 80, String(checked));
   assert.match(plain(page('chungnam/hongseong-gun/index.html')), /쿠쿠 .{0,80}서산 27km/);
-  assert.match(plain(page('index.html')), /km/);
+});
+
+test('표지판 줄마다 GenRank.com 원본, 전화, 길찾기, 가 보기가 이어진다', opts, () => {
+  for (const p of data.products) {
+    const list = page(`${p.id}/index.html`).match(/<li class="row" data-row[\s\S]*?<\/li>/g) ?? [];
+    const own = rows(p);
+    assert.equal(list.length, own.length, p.id);
+    list.forEach((li, i) => {
+      assert.match(li, /href="https:\/\/www\.genrank\.com\/ko-kr\/e\/[^"]+"/, `${p.id} ${own[i].name} 원본`);
+      if (own[i].state === 'km') {
+        assert.match(li, /href="https:\/\/map\.kakao\.com\/link\/(to|search)\/[^"]+"/, `${p.id} ${own[i].name} 길찾기`);
+        assert.match(li, /href="[^"]*way\/\?p=[^"]+"/, `${p.id} ${own[i].name} 가 보기`);
+      }
+    });
+  }
+});
+
+test('GenRank.com 숫자가 나오는 쪽은 저마다 그 질문으로 이어진다', opts, () => {
+  for (const p of data.products) assert.ok(page(`${p.id}/index.html`).includes(`https://www.genrank.com/ko-kr/q/${encodeURIComponent(p.q)}`), p.id);
+  const every = page('ai-answers/index.html');
+  for (const p of data.products) assert.ok(every.includes(`/ko-kr/q/${encodeURIComponent(p.q)}`), `ai-answers ${p.id}`);
+});
+
+test('홈 화면에 넣을 수 있게 아이콘과 이름이 있다', opts, () => {
+  const m = JSON.parse(readFileSync(join(DIST, 'manifest.webmanifest'), 'utf8'));
+  assert.equal(m.lang, 'ko');
+  for (const i of m.icons) assert.ok(statSync(join(DIST, i.src)).size > 1000, i.src);
 });
 
 test('브라우저가 받는 고치는 곳 목록이 원본과 같다', opts, () => {

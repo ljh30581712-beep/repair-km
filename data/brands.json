@@ -110,7 +110,8 @@
      "url": "https://www.samsungsvc.co.kr/solution/1014598",
      "date": "2026-12-28"
     }
-   ]
+   ],
+   "rough": true
   },
   {
    "id": "lg",
@@ -484,7 +485,8 @@
      "url": "https://www.mi.com/kr/support/",
      "date": "2026-12-27"
     }
-   ]
+   ],
+   "rough": true
   },
   {
    "id": "dyson",
@@ -505,7 +507,8 @@
     "url": "https://www.dyson.co.kr/stores/service-center",
     "date": "2026-12-28"
    },
-   "sources": []
+   "sources": [],
+   "rough": true
   },
   {
    "id": "sony",
@@ -531,7 +534,8 @@
     "url": "https://www.sony.co.kr/scs/handler/Service-AsCenter?asa=Sa",
     "date": "2026-12-28"
    },
-   "sources": []
+   "sources": [],
+   "rough": true
   },
   {
    "id": "epson",
@@ -555,7 +559,8 @@
     "url": "https://www.epson.co.kr/ServiceCenterLocator",
     "date": "2026-12-28"
    },
-   "sources": []
+   "sources": [],
+   "rough": true
   },
   {
    "id": "brother",
@@ -627,7 +632,8 @@
     "url": "https://www.fine-drive.com/custcenter/servicebranch.do",
     "date": "2026-12-28"
    },
-   "sources": []
+   "sources": [],
+   "rough": true
   },
   {
    "id": "yamaha",
@@ -647,7 +653,8 @@
     "url": "https://www.ysk.co.kr/support/find_dealer.php",
     "date": "2026-12-28"
    },
-   "sources": []
+   "sources": [],
+   "rough": true
   },
   {
    "id": "samchuly",
@@ -716,7 +723,8 @@
      "url": "https://cm.asiae.co.kr/en/article/2026022309575163566",
      "date": "2026-02-23"
     }
-   ]
+   ],
+   "rough": true
   },
   {
    "id": "ecovacs",
@@ -873,7 +881,8 @@
     "url": "https://www.hondakorea.co.kr/motorcycle/service/ServiceNetworkInfo.do",
     "date": "2026-12-28"
    },
-   "sources": []
+   "sources": [],
+   "rough": true
   },
   {
    "id": "skmagic",
@@ -960,7 +969,8 @@
     "url": "https://support.lenovo.com/kr/ko/solutions/HT100494",
     "date": "2026-12-28"
    },
-   "sources": []
+   "sources": [],
+   "rough": true
   },
   {
    "id": "logitech",
@@ -989,7 +999,8 @@
     "url": "https://support.logi.com/hc/ko/articles/360023351173",
     "date": "2026-12-28"
    },
-   "sources": []
+   "sources": [],
+   "rough": true
   },
   {
    "id": "chevrolet",

@@ -1,5 +1,6 @@
 // 여러 화면에서 같이 쓰는 조각
 import { headHtml, rowHtml } from '../../src/sign.js';
+import { pickFar, TRIP_CAR } from '../../src/way.js';
 import { kmText } from './geo.mjs';
 import { entityUrl, esc, GENRANK, jsonFor, longDate, questionUrl, shortDate } from './html.mjs';
 import { reach } from './model.mjs';
@@ -18,8 +19,18 @@ export function productSign({ ctx, product, rows, town, area, href, example }) {
   const body = rows.map((row, i) => rowHtml(row, i, {
     hit: reach(town, area, row, ctx.brands), total: product.total,
     brandHref: (r) => `${href(`brand/${r.id}`)}?d=${town.code}`, entityHref: (r) => entityUrl(r.slug),
+    wayHref: (r) => wayHref(href, product.id, r.id, town.code),
   })).join('\n');
   return board({ id: 'sign', top: headHtml({ town: town.name, name: product.name, rows, example }), body });
+}
+
+export const wayHref = (href, p, b, d) => `${href('way')}?p=${p}&b=${b}&d=${d}`;
+
+// 표지판이 서 있는 길. 누르면 제일 먼 브랜드까지 엄지로 가 본다.
+export function trip({ ctx, product, rows, town, area, href }) {
+  const far = pickFar(rows.filter((r) => r.state === 'km').map((row) => ({ row, hit: reach(town, area, row, ctx.brands) })));
+  if (!far || far.hit.km < 1) return '';
+  return `<a id="trip" class="trip" href="${wayHref(href, product.id, far.row.id, town.code)}">${TRIP_CAR}<span><b>${esc(far.row.name)}까지 ${kmText(far.hit.km)}</b><small>1km를 1cm로 그린 길, 엄지로 가 보기</small></span></a>`;
 }
 
 // 브라우저가 다른 동네로 바꿔 그릴 때 쓰는 자료
