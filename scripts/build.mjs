@@ -401,6 +401,9 @@ ${gap ? `<section class="block"><div class="head"><h2>${esc(gapTitle)}</h2><p>${
   cards.push({ id: 'far', title: '브랜드마다 고치러 가는 거리', sub: `50km 넘는 시·군·구: ${table.slice(0, 2).map((t) => `${t.b.name} ${t.over}곳`).join(', ')}`, plain: true });
 }
 
+// 주소에 제품이나 동네가 적혀 있으면 예시를 먼저 보여 주지 않고 그 자리에서 기다리게 한다.
+const waitFirst = (id) => `<script>try { if (/[?&][pbd]=/.test(location.search) || localStorage.getItem('town')) document.getElementById('${id}').classList.add('wait'); } catch {}</script>`;
+
 /* 고치러 가는 길: 1km를 1cm로 그린다 */
 const allTowns = regions.flatMap((r) => r.towns.map((t) => ({ la: t.la, lo: t.lo, area: r.area })));
 {
@@ -418,7 +421,7 @@ const allTowns = regions.flatMap((r) => r.towns.map((t) => ({ la: t.la, lo: t.lo
     crumbs: [['way', '가 보기']],
     question: first.week?.question.slug,
     body: ({ href }) => `<div id="way" class="way" data-self data-p="${first.id}" data-b="${go.row.id}" data-town='${jsonFor({ code: town.code, name: town.name, la: town.la, lo: town.lo, path: home.path, area: home.area })}'>
-<script>try { if (/[?&][pbd]=/.test(location.search) || localStorage.getItem('town')) document.getElementById('way').classList.add('wait'); } catch {}</script>
+${waitFirst('way')}
 <div class="way-head">
 <div><h1 id="way-title">${esc(josa(go.row.name, '을/를'))} 고치러 가는 길</h1>
 <p class="lead"><span id="way-from">${esc(home.area)} ${esc(town.name)}</span>에서 출발합니다. 1km를 1cm로 그렸으니 끝까지 밀어 보세요.</p></div>
@@ -457,6 +460,7 @@ ${finder({ goto: 'self', label: '우리 동네에서 출발하기', button: '바
     crumbs: [['look', '벽 너머 보기']],
     question: first.week?.question.slug,
     body: ({ href }) => `<div class="look" id="look" data-self data-start='${jsonFor({ p: first.id, town: { code: town.code, name: town.name, la: town.la, lo: town.lo, path: home.path, area: home.area }, heading: Math.round(heading * 10) / 10 })}'>
+${waitFirst('look')}
 <div class="look-head"><h1>벽 너머 고치는 곳은 어느 쪽?</h1>
 <p class="lead">휴대폰을 들고 돌면 고치는 곳 쪽에 표지판이 뜹니다. <span id="look-from">${esc(home.area)} ${esc(town.name)}</span>에서 보고 있습니다.</p></div>
 <div class="look-view">

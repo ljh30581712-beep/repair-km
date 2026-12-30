@@ -256,8 +256,9 @@ td.over span, .pairs .over { border-bottom: 3px solid var(--warn); }
 .way { display: grid; row-gap: 18px; padding-bottom: 44px; }
 .way > * { min-width: 0; }
 /* 다른 길을 그릴 때는 예시를 먼저 보여 주지 않는다. 4초가 지나도 그리지 못하면 예시라도 보여 준다. */
-.way.wait > * { visibility: hidden; animation: show 0s 4s forwards; }
-.way.wait::before { content: "길을 그리는 중입니다."; grid-column: 1 / -1; }
+.wait > * { visibility: hidden; animation: show 0s 4s forwards; }
+.wait::before { content: "길을 그리는 중입니다."; grid-column: 1 / -1; }
+.look.wait::before { content: "표지판을 세우는 중입니다."; }
 @keyframes show { to { visibility: visible; } }
 .way-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .way-head h2 { margin-bottom: 8px; }

@@ -103,6 +103,7 @@ async function draw() {
     posts = stand(group(from, list), scene.clientWidth / view);
     $('#look-from').textContent = now.at ? `지금 있는 곳(${town.name})` : `${town.area} ${town.name}`;
     document.title = `벽 너머 보기: ${town.name}에서 ${product.name} 고치는 곳은 어느 쪽?`;
+    box.classList.remove('wait');
     box.classList.toggle('none', !posts.length);
     if (!posts.length) {
       moving = [];
@@ -121,6 +122,7 @@ async function draw() {
     render();
   } catch {
     if (my !== turn) return;
+    box.classList.remove('wait');
     $('#aim').before(retry('표지판을 세울 자료를 받지 못했습니다. 아래는 강릉에서 본 예시입니다.', draw));
   }
 }
