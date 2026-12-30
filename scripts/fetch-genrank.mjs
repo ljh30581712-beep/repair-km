@@ -1,14 +1,14 @@
 // 새 주가 끝났을 때만 GenRank.com API에서 제품마다 AI 답을 받아 data/genrank/products에 저장한다.
 // 실패해도 지난 자료를 지우지 않고, 무엇이 실패했는지 status.json에 적어 화면에 알린다.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { borderline } from './lib/answers.mjs';
+import { borderline, RULE } from './lib/answers.mjs';
 import { createClient, GenRankError } from './lib/genrank.mjs';
 import { repairCount, shape, toWeek } from './lib/week.mjs';
 
 const DATA = new URL('../data/', import.meta.url);
 const KEEP = 12; // 제품마다 남겨 두는 주
 const NEED = 4; // 화면에서 합쳐 세는 주. 모자라면 지난주 답도 받는다
-const BACKFILL = 40; // 한 번 돌 때 지난주 답을 더 받는 횟수 (하루 한도 1,000번, 일요일 100번)
+const BACKFILL = Number(process.env.BACKFILL) || 40; // 한 번 돌 때 지난주 답을 더 받는 횟수 (하루 한도 1,000번, 일요일 100번)
 
 const readJson = async (url, fallback) => {
   try { return JSON.parse(await readFile(url, 'utf8')); } catch { return fallback; }
@@ -27,6 +27,8 @@ export async function update({ client, products, dir = new URL('genrank/', DATA)
   const saved = new Map();
   for (const p of products) saved.set(p.id, await readJson(new URL(`${p.id}.json`, folder), { id: p.id, q: p.q, weeks: [] }));
   const has = (p, week) => saved.get(p.id).weeks.some((w) => w.week === week);
+  // 글을 읽는 규칙이 바뀌었으면 받아 둔 주도 다시 읽는다.
+  const fresh = (p, week) => saved.get(p.id).weeks.some((w) => w.week === week && w.rule === RULE);
   const add = async (p, body) => {
     const week = toWeek(body);
     if (!week.week || week.answers.length === 0) return false;
@@ -50,7 +52,7 @@ export async function update({ client, products, dir = new URL('genrank/', DATA)
     if (!latest) throw new GenRankError(0, 'NO_WEEK', '끝난 주가 아직 없습니다.');
 
     // 새 주: 질문 50개까지 한 번에 받는다.
-    const want = products.filter((p) => !has(p, latest));
+    const want = products.filter((p) => !fresh(p, latest));
     if (want.length === 0) log(`${latest} 주 자료가 이미 있습니다.`);
     for (let i = 0; i < want.length; i += 50) {
       const part = want.slice(i, i + 50);
@@ -67,7 +69,7 @@ export async function update({ client, products, dir = new URL('genrank/', DATA)
       if (!has(p, latest)) older.push([p, latest]);
       for (let n = 1; n < NEED; n += 1) {
         const week = sundayBefore(latest, n);
-        if (!has(p, week) && !status.skip.includes(`${p.id} ${week}`)) older.push([p, week]);
+        if (!fresh(p, week) && !status.skip.includes(`${p.id} ${week}`)) older.push([p, week]);
       }
     }
     for (const [p, week] of older.slice(0, BACKFILL)) {
@@ -77,6 +79,8 @@ export async function update({ client, products, dir = new URL('genrank/', DATA)
       } catch (e) {
         // 측정하지 않은 주는 적어 두고 다시 묻지 않는다.
         if (e.code === 'WEEK_NOT_MEASURED') { status.skip.push(`${p.id} ${week}`); continue; }
+        // 이미 받아 둔 주를 다시 읽던 중이면 화면에는 문제가 없으니 여기서 멈추고 다음에 이어서 한다.
+        if (has(p, week)) { log(`지난주 답을 다시 읽다가 멈췄습니다 (${e.code}).`); break; }
         throw e;
       }
     }

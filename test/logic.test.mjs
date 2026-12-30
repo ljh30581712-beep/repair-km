@@ -1,16 +1,17 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, readdir } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { update } from '../scripts/fetch-genrank.mjs';
-import { readRepairTalk } from '../scripts/lib/answers.mjs';
+import { clip, readRepairTalk, RULE, splitSentences } from '../scripts/lib/answers.mjs';
 import { brandOf, modelName } from '../scripts/lib/brand.mjs';
 import { createClient, GenRankError } from '../scripts/lib/genrank.mjs';
 import { josa } from '../scripts/lib/html.mjs';
-import { changes, fix, loadAll, rank, reach, rows } from '../scripts/lib/model.mjs';
+import { changes, fix, loadAll, rank, reach, rows, townTable } from '../scripts/lib/model.mjs';
 import { repairCount, toWeek } from '../scripts/lib/week.mjs';
-import { distance, kmText, nearest, overSea, unpack, usable } from '../src/sign.js';
+import { openTowns, search } from '../src/search.js';
+import { distance, headHtml, kmText, nearest, overSea, unpack, usable } from '../src/sign.js';
 
 const sample = JSON.parse(await readFile(new URL('fixtures/results.sample.json', import.meta.url), 'utf8'));
 const data = await loadAll();
@@ -42,6 +43,30 @@ test('섬에서 육지에 있는 곳이 제일 가까우면 바다 건너라고 
   assert.equal(overSea('제주 제주시', { addr: '제주 제주시 어디' }), false);
   assert.equal(overSea('제주 제주시', { addr: '전남 목포시 어디' }), true);
   assert.equal(overSea('경북 울릉군', { addr: '경북 울릉군 어디' }), false);
+});
+
+/* 동네 찾기 */
+const towns = openTowns(townTable(data.regions));
+const find = (text) => search(towns, text).map((t) => (t.whole ? `${t.area} 전체` : `${t.area} ${t.name}`));
+
+test('시·도 이름을 길게 적어도 동네를 찾는다', () => {
+  for (const [text, first] of [
+    ['서울특별시 강남구', '서울 강남구 전체'], ['서울시 강남구 역삼동', '서울 강남구 역삼1동'], ['경기도 성남시', '경기 성남시 분당구 전체'],
+    ['충청남도 홍성군 홍북읍', '충남 홍성군 홍북읍'], ['강원특별자치도 강릉시', '강원 강릉시 전체'], ['전북특별자치도 전주시', '전북 전주시 덕진구 전체'],
+    ['제주도', '제주 서귀포시 전체'], ['세종특별자치시', '세종 세종시 전체'], ['부산광역시 해운대구', '부산 해운대구 전체'],
+    ['광주광역시 북구', '전남광주 북구 전체'], ['전라남도 목포시', '전남광주 목포시 전체'],
+  ]) assert.equal(find(text)[0], first, text);
+});
+
+test('띄어 쓰지 않거나 예전 이름, 섬 이름, 긴 주소로 적어도 찾는다', () => {
+  assert.equal(find('수원영통')[0], '경기 수원시 영통구 전체');
+  assert.equal(find('강남')[0], '서울 강남구 전체');
+  assert.deepEqual(find('인천 서구'), ['인천 검단구 전체', '인천 서해구 전체']);
+  assert.equal(find('울릉도')[0], '경북 울릉군 전체');
+  assert.equal(find('충남 예산군 예산읍 관작리 12')[0], '충남 예산군 예산읍');
+  assert.deepEqual(find('천안'), ['충남 천안시 동남구 전체', '충남 천안시 서북구 전체'], '옥천군 안내면이 섞이지 않는다');
+  assert.equal(find('광주').filter((x) => /군 전체$/.test(x)).length, 0, '광주라고 적으면 전남의 군은 나오지 않는다');
+  for (const text of ['', '  ', '없는동네이름']) assert.deepEqual(find(text), [], text);
 });
 
 /* 고치는 곳 자료 */
@@ -105,6 +130,20 @@ test('제품마다 GenRank 질문이 하나씩 있고 겹치지 않는다', () =
 });
 
 /* 어떻게 고치는지 */
+test('거리를 재지 않는 제품의 표지판에는 가는 길이라고 적지 않는다', () => {
+  const head = (pid) => headHtml({ town: '홍성읍', name: product(pid).name, rows: rows(product(pid)) }).replace(/<[^>]+>/g, '');
+  assert.equal(head('robot-vacuum'), '홍성읍에서 로봇청소기 고치러 가는 길직선거리');
+  assert.equal(head('refrigerator'), '냉장고 고치는 방법');
+});
+
+test('공식 목록이 없거나 모으지 못하게 막아 둔 브랜드는 거리를 재지 않는다', () => {
+  for (const [id, pid] of [['ecovacs', 'robot-vacuum'], ['inavi', 'dash-cam']]) {
+    assert.equal(brand(id).places.length, 0, id);
+    assert.equal(fix(brand(id), pid).state, 'call', id);
+    assert.ok(brand(id).phone && brand(id).site, id);
+  }
+});
+
 test('제품에 따라 들고 갈지, 집으로 오는지, 전화하는지, 확인하지 못했는지 나눈다', () => {
   assert.equal(fix(brand('delonghi'), 'coffee-machine').state, 'call');
   assert.equal(fix(brand('skmagic'), 'water-purifier').state, 'come');
@@ -151,6 +190,23 @@ test('A/S 말만 있는 답과 맡길 곳까지 알려 준 답을 나눈다', ()
   assert.deepEqual(say('하이마트 매장에 방문해 직접 보고 고르세요.'), [false, false]);
   assert.deepEqual(say('BASIC 모델은 1,590,000원입니다.'), [false, false]);
   assert.deepEqual(say(null), [false, false]);
+});
+
+test('AI 답에서 꾸밈만 걷어 내고 글자와 숫자는 그대로 둔다', () => {
+  const one = (s) => splitSentences(s);
+  assert.deepEqual(one('1. **LG 휘센**은 A/S망이 넓다는 평가가 많습니다.[1] 다음 문장입니다.[2, 3]'), ['LG 휘센은 A/S망이 넓다는 평가가 많습니다.', '다음 문장입니다.']);
+  assert.deepEqual(one('- 13만 원대이며 무상 보증은 2년입니다.'), ['13만 원대이며 무상 보증은 2년입니다.']);
+  assert.deepEqual(one('2026년 조사에서 1위였습니다.'), ['2026년 조사에서 1위였습니다.']);
+  assert.deepEqual(one('| 모델 | 특징 |\n|---|---|\n| **24MS500** | 서비스센터 접수 편함 |'), ['모델, 특징', '24MS500, 서비스센터 접수 편함']);
+  assert.deepEqual(one('[EV3](https://ko.example.org/EV3_(자동차))가 좋습니다.'), ['EV3가 좋습니다.']);
+});
+
+test('문장을 자를 때 낱말 가운데를 자르지 않는다', () => {
+  const words = '초음파·장애물 회피와 물걸레 세척과 건조 밸런스가 좋다는 평가를 받은 실속형 라인이고 국내 A/S 접수처가 다를 수 있으니 정식 유통 제품인지 꼭 확인하고 구매하시는 편이 좋습니다';
+  const cut = clip(words);
+  assert.ok(cut.length <= 72 && cut.includes('A/S'), cut);
+  for (const w of cut.replace(/^…|…$/g, '').split(' ')) assert.ok(words.split(' ').includes(w), w);
+  assert.equal(clip('짧은 A/S 문장입니다.'), '짧은 A/S 문장입니다.');
 });
 
 test('API 응답을 한 주 자료로 줄이고 답변 전문은 남기지 않는다', () => {
@@ -276,6 +332,15 @@ test('새 주는 한 번에 받고, 빠진 제품과 모자란 지난주만 하�
   calls.length = 0;
   assert.equal((await run()).week, '2026-12-27');
   assert.deepEqual(calls, ['/runs', '/questions/results q-one,q-two,q-three', '/questions/q-three/results 2026-12-27']);
+
+  // 글을 읽는 규칙이 바뀌면 받아 둔 주도 다시 읽는다
+  const old = new URL('products/one.json', dir);
+  const was = JSON.parse(await readFile(old, 'utf8'));
+  await writeFile(old, JSON.stringify({ ...was, weeks: was.weeks.map((w) => ({ ...w, rule: RULE - 1 })) }));
+  calls.length = 0;
+  await run();
+  assert.deepEqual(calls, ['/runs', '/questions/results q-one', '/questions/q-one/results 2026-12-20', '/questions/q-one/results 2026-12-13', '/questions/q-one/results 2026-12-06']);
+  assert.ok(JSON.parse(await readFile(old, 'utf8')).weeks.every((w) => w.rule === RULE));
 
   // GenRank가 쉬는 동안
   down = true;

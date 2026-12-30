@@ -1,15 +1,15 @@
 // 여러 화면에서 같이 쓰는 조각
-import { rowHtml } from '../../src/sign.js';
+import { headHtml, rowHtml } from '../../src/sign.js';
 import { kmText } from './geo.mjs';
-import { entityUrl, esc, jsonFor, longDate, questionUrl, shortDate } from './html.mjs';
+import { entityUrl, esc, GENRANK, jsonFor, longDate, questionUrl, shortDate } from './html.mjs';
 import { reach } from './model.mjs';
 import { repairCount } from './week.mjs';
 
 export const fullName = (p) => (p.also ? `${p.name}(${p.also})` : p.name);
 
 const posts = '<div class="posts" aria-hidden="true"><i></i><i></i></div>';
-export const board = ({ head, side = '직선거리', body, id = '' }) => `<div class="sign"${id ? ` id="${id}"` : ''}><div class="sign-in">
-<div class="sign-top"><strong>${head}</strong><span>${side}</span></div>
+export const board = ({ top, body, id = '' }) => `<div class="sign"${id ? ` id="${id}"` : ''}><div class="sign-in">
+<div class="sign-top">${top}</div>
 <ol>${body}</ol>
 </div></div>
 ${posts}`;
@@ -19,7 +19,7 @@ export function productSign({ ctx, product, rows, town, area, href, example }) {
     hit: reach(town, area, row, ctx.brands), total: product.total,
     brandHref: (r) => `${href(`brand/${r.id}`)}?d=${town.code}`, entityHref: (r) => entityUrl(r.slug),
   })).join('\n');
-  return board({ id: 'sign', head: `${example ? '예시: ' : ''}<span data-town-name>${esc(town.name)}</span>에서 <span data-product-name>${esc(product.name)}</span> 고치러 가는 길`, body });
+  return board({ id: 'sign', top: headHtml({ town: town.name, name: product.name, rows, example }), body });
 }
 
 // 브라우저가 다른 동네로 바꿔 그릴 때 쓰는 자료
@@ -34,8 +34,11 @@ export function plate({ product, href }) {
   return `<div class="plate"><b>${n.where}<small>/${n.total}</small></b><p>${text} ${n.said ? `A/S라는 말이 나온 답은 ${n.said}개입니다. ` : 'A/S라는 말도 나오지 않았습니다. '}<a href="${href}">답마다 확인하기</a></p></div>`;
 }
 
+// GenRank.com 숫자가 나오는 자리마다 붙이는 출처. 어느 주 자료인지와 원래 질문 주소를 같이 적는다.
+export const from = (week, { slug, span = ' 주까지 4주', more = '' } = {}) => `<p class="src">출처: <a href="${slug ? questionUrl(slug) : `${GENRANK}/ko-kr`}">GenRank.com</a>${week ? `, ${longDate(week)}${span}` : ''}${more}</p>`;
+
 export function source(product) {
-  if (!product.week) return '<p class="src">출처: GenRank.com</p>';
+  if (!product.week) return from(null);
   return `<p class="src">출처: <a href="${questionUrl(product.week.question.slug)}" data-question>GenRank.com</a>, ${longDate(product.week.week)} 주까지 4주. AI에게 물은 말은 "<span data-question-text>${esc(product.week.question.text)}</span>"입니다. 순서는 브랜드 이름이 나온 답의 수이고 GenRank.com 순위와 다를 수 있습니다.</p>`;
 }
 

@@ -13,13 +13,15 @@
    "id": "refrigerator",
    "name": "냉장고",
    "group": "주방",
-   "q": "home-appliances-major-best-refrigerator"
+   "q": "home-appliances-major-best-refrigerator",
+   "also": "1인용 소형"
   },
   {
    "id": "kimchi-refrigerator",
    "name": "김치냉장고",
    "group": "주방",
-   "q": "home-appliances-major-best-kimchi-refrigerator"
+   "q": "home-appliances-major-best-kimchi-refrigerator",
+   "also": "스탠드형"
   },
   {
    "id": "rice-cooker",
@@ -37,7 +39,8 @@
    "id": "dishwasher",
    "name": "식기세척기",
    "group": "주방",
-   "q": "home-appliances-major-best-dishwasher"
+   "q": "home-appliances-major-best-dishwasher",
+   "also": "12인용"
   },
   {
    "id": "water-purifier",
@@ -73,7 +76,8 @@
    "id": "washer-dryer",
    "name": "세탁기·건조기",
    "group": "청소와 세탁",
-   "q": "home-appliances-major-best-washing-machine"
+   "q": "home-appliances-major-best-washing-machine",
+   "also": "일체형"
   },
   {
    "id": "cordless-vacuum",
@@ -97,7 +101,8 @@
    "id": "air-conditioner",
    "name": "에어컨",
    "group": "냉난방과 공기",
-   "q": "home-appliances-major-transactional-air-conditioner"
+   "q": "home-appliances-major-transactional-air-conditioner",
+   "also": "벽걸이"
   },
   {
    "id": "fan",
@@ -160,13 +165,15 @@
    "id": "keyboard",
    "name": "키보드",
    "group": "휴대폰과 컴퓨터",
-   "q": "electronics-peripherals-best-general-2"
+   "q": "electronics-peripherals-best-general-2",
+   "also": "기계식"
   },
   {
    "id": "mouse",
    "name": "마우스",
    "group": "휴대폰과 컴퓨터",
-   "q": "electronics-peripherals-best-general-3"
+   "q": "electronics-peripherals-best-general-3",
+   "also": "버티컬"
   },
   {
    "id": "printer",

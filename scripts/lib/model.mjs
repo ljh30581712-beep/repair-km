@@ -36,6 +36,12 @@ export async function loadAll({ genrank = 'data/genrank/' } = {}) {
   return { groups, products, brands, checked, regions: [...byCode.values()], status, week: weeks.at(-1) ?? null, before: weeks.at(-2) ?? null };
 }
 
+// 브라우저가 동네를 찾을 때 받는 표
+export const townTable = (regions) => ({
+  r: regions.map((r) => [r.path, r.area, r.rep]),
+  t: regions.flatMap((r, i) => r.towns.map((t) => [t.code, t.name, i, t.la, t.lo])),
+});
+
 const okAnswers = (weeks) => weeks.flatMap((w) => w.answers.filter((a) => a.ok));
 
 // 최근 4주 답마다 어떤 브랜드가 나왔는지 센다. 한 답에 같은 브랜드가 여러 번 나와도 한 번으로 센다.

@@ -583,12 +583,7 @@
     "inavi"
    ],
    "phone": "1577-4242",
-   "file": "inavi",
-   "place": "아이나비 A/S 센터·지정점",
-   "takes": [
-    "dash-cam"
-   ],
-   "about": "아이나비 홈페이지에 있는 A/S 센터와 서비스 지정점입니다.",
+   "about": "아이나비 홈페이지에 A/S 센터와 지정점을 찾는 화면이 있습니다. 다만 이 홈페이지는 목록을 프로그램으로 모으는 것을 막아 두어서 여기서는 거리를 재지 않았습니다. 아래에 적은 주소에서 직접 찾거나 1577-4242에 전화하세요.",
    "site": {
     "label": "아이나비 서비스 센터안내",
     "url": "https://www.inavi.com/custcenter/list/",
@@ -600,7 +595,9 @@
      "url": "https://www.inavi.com/custcenter/aslocinfo-2/",
      "date": "2026-12-28"
     }
-   ]
+   ],
+   "call": "전화 접수",
+   "tip": "1577-4242"
   },
   {
    "id": "finevu",
@@ -723,20 +720,15 @@
     "디봇"
    ],
    "phone": "1588-8416",
-   "file": "ecovacs",
-   "place": "에코백스 지정점",
-   "takes": [
-    "robot-vacuum"
-   ],
-   "tip": "가기 전에 전화로 확인",
-   "about": "공식 목록을 찾지 못해 블로그에 적힌 지정점 5곳의 주소를 옮겼습니다. 가기 전에 1588-8416으로 꼭 확인하세요. 구로 지정점은 택배로도 받는다고 적혀 있습니다.",
-   "sources": [
-    {
-     "label": "walla7, 에코백스 지정점 5곳(블로그)",
-     "url": "https://walla7.com/entry/%EC%97%90%EC%BD%94%EB%B0%B1%EC%8A%A4-%EB%A1%9C%EB%B4%87%EC%B2%AD%EC%86%8C%EA%B8%B0-AS-%EC%84%9C%EB%B9%84%EC%8A%A4%EC%84%BC%ED%84%B0-%EC%88%98%EB%A6%AC%EB%B0%A9%EB%B2%95-%EB%B9%84%EC%9A%A9/",
-     "date": "2026-12-27"
-    }
-   ]
+   "tip": "1588-8416, 평일 18시까지",
+   "about": "에코백스 공식 홈페이지에는 고객센터 번호만 있고, 찾아갈 곳 목록이 없습니다. 고장 나면 1588-8416에 전화해서 가까운 곳에 맡길 수 있는지, 택배로 보내도 되는지 먼저 물어보세요. 평일 9시부터 18시까지 받고 12시부터 13시까지 쉽니다.",
+   "call": "전화 접수",
+   "site": {
+    "label": "에코백스 고객지원 연락처",
+    "url": "https://help.ecovacs.com/kr/support/contact-us",
+    "date": "2026-12-30"
+   },
+   "sources": []
   },
   {
    "id": "everybot",
@@ -811,7 +803,8 @@
     "url": "https://www.asus.com/kr/support/service-center/korea",
     "date": "2026-12-28"
    },
-   "sources": []
+   "sources": [],
+   "send": true
   },
   {
    "id": "tefal",

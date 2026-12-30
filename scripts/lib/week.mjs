@@ -1,5 +1,5 @@
 // API 응답 하나를 화면에 필요한 만큼만 줄인 한 주치 자료로 바꾼다. 답변 전문은 저장하지 않는다.
-import { readRepairTalk } from './answers.mjs';
+import { readRepairTalk, RULE } from './answers.mjs';
 
 // 응답에 어떤 칸이 몇 개 있는지만 적는다. 모양이 바뀌었을 때 기록만 보고 찾기 위한 것이다.
 export function shape(value, depth = 0) {
@@ -25,6 +25,7 @@ export function toWeek(body) {
   return {
     week: body.week_start,
     method: body.methodology_version ?? null,
+    rule: RULE,
     question: { slug: body.question?.slug, text: body.question?.text },
     answers,
   };

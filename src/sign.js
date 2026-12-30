@@ -34,6 +34,11 @@ export const placeNote = (place) => place.tags.map((t) => TAG_NOTE[t]).find(Bool
 const ONLY = { nopc: '휴대폰, 태블릿, 시계, 이어폰만 받음', nohome: '가전은 안 받음', nomac: '맥은 안 받음' };
 export const onlyNote = (place) => place.tags.map((t) => ONLY[t]).find(Boolean) ?? '';
 
+// 표지판 제목. 전부 집으로 오거나 전화로 접수하는 제품은 거리가 없으므로 '가는 길'이라고 적지 않는다.
+export const headHtml = ({ town, name, rows, example }) => (rows.some((r) => r.state === 'km')
+  ? `<strong>${example ? '예시: ' : ''}${esc(town)}에서 ${esc(name)} <span class="nb">고치러 가는 길</span></strong><span>직선거리</span>`
+  : `<strong>${esc(name)} 고치는 방법</strong>`);
+
 export function farHtml(row, hit) {
   if (hit) {
     const [n, unit] = kmParts(hit.km);

@@ -1,5 +1,6 @@
 // 제품 고르기, 동네 찾기, 거리 다시 재기, 복사, 내 제품 저장. 라이브러리 없이 쓴다.
-import { areaRowHtml, areaTableRow, distance, kmParts, kmText, nearest, onlyNote, overSea, rowHtml, unpack, usable, withAlt } from './sign.js';
+import { openTowns, search } from './search.js';
+import { areaRowHtml, areaTableRow, distance, headHtml, kmParts, kmText, nearest, onlyNote, overSea, rowHtml, unpack, usable, withAlt } from './sign.js';
 
 const html = document.documentElement;
 const ROOT = html.dataset.root || './';
@@ -35,40 +36,7 @@ function load(path) {
 }
 const loadPlaces = (file) => load(`places/${file}`).then((list) => list.map(unpack));
 let towns = null;
-const loadTowns = () => load('towns').then((d) => {
-  towns ??= d.t.map(([code, name, r, la, lo]) => ({ code, name, la, lo, path: d.r[r][0], area: d.r[r][1], alias: d.r[r][2] || '', rep: d.r[r][3] }));
-  return towns;
-});
-
-/* 동네 찾기 */
-const squash = (s) => s.toLowerCase().replace(/[\s·.,]/g, '');
-const noNumber = (s) => squash(s).replace(/제?\d+(?=가?동$|가$)/, ''); // 역삼1동 -> 역삼동
-function search(list, text) {
-  const words = text.trim().split(/\s+/).map(squash).filter(Boolean);
-  if (!words.length) return [];
-  const last = words.at(-1);
-  const out = [];
-  const areas = new Map();
-  for (const t of list) {
-    const name = squash(t.name);
-    const bare = noNumber(t.name);
-    const area = squash(t.area + t.alias);
-    if (!words.every((w) => name.includes(w) || bare.includes(w) || area.includes(w) || (area + name).includes(w))) continue;
-    const inName = name === last || bare === last ? 0 : name.startsWith(last) || bare.startsWith(last) ? 1 : name.includes(last) ? 2 : 9;
-    if (inName === 9) {
-      const same = squash(t.area.split(' ').slice(1).join('')) === last;
-      if (!areas.has(t.path)) areas.set(t.path, { ...t, whole: true, score: same ? 0 : 3 });
-      out.push({ ...t, score: 4 });
-      continue;
-    }
-    out.push({ ...t, score: inName });
-  }
-  // 시군구 이름만 적었으면 그 안의 동네까지, 여러 곳에 걸리면 시군구만 보여 준다.
-  const found = areas.size === 1 ? out : out.filter((t) => t.score < 4);
-  return [...areas.values(), ...found]
-    .sort((a, b) => a.score - b.score || a.name.length - b.name.length || a.area.localeCompare(b.area, 'ko'))
-    .slice(0, 7);
-}
+const loadTowns = () => load('towns').then((d) => { towns ??= openTowns(d); return towns; });
 
 const remember = (t) => keep.set('town', { code: t.code, name: t.name, la: t.la, lo: t.lo, path: t.path, area: t.area });
 let town = null; // 지금 화면에 쓰는 동네
@@ -180,11 +148,12 @@ $$('form.find').forEach((form) => {
 
 /* 표지판 다시 그리기 */
 let signTurn = 0;
-async function drawSign(product, from, area) {
+async function drawSign(product, from, area, example = false) {
   const sign = $('#sign');
   if (!sign) return;
   const my = ++signTurn;
   const ol = $('ol', sign);
+  $('.sign-top', sign).innerHTML = headHtml({ town: from.name, name: product.name, rows: product.rows, example });
   const wait = setTimeout(() => { if (my === signTurn) ol.replaceChildren(make('li', { className: 'row say', textContent: '거리를 재는 중입니다.' })); }, 250);
   try {
     const need = [...new Set(product.rows.filter((r) => r.state === 'km').flatMap((r) => (r.alt ? [r.file, 'himart'] : [r.file])))];
@@ -199,11 +168,10 @@ async function drawSign(product, from, area) {
   } catch {
     if (my !== signTurn) return;
     const again = make('button', { type: 'button', textContent: '다시 재기' });
-    again.addEventListener('click', () => drawSign(product, from, area));
+    again.addEventListener('click', () => drawSign(product, from, area, example));
     ol.replaceChildren(make('li', { className: 'row say' }, '고치는 곳 목록을 불러오지 못했습니다. ', again));
   } finally { clearTimeout(wait); }
 }
-const signHead = (word) => { const el = $('#sign .sign-top strong'); if (el?.firstChild?.nodeType === 3) el.firstChild.textContent = word; };
 
 /* 첫 화면: 제품을 바꾸면 표지판이 바로 바뀐다 */
 const all = readData('all-products');
@@ -219,14 +187,11 @@ if (all) {
   }
   const show = () => {
     const p = all.products[productSelect.value];
-    $$('[data-product-name]').forEach((el) => { el.textContent = p.name; });
-    $$('[data-town-name]').forEach((el) => { el.textContent = from.name; });
-    if (saved?.code) signHead('');
     const q = $('[data-question]');
     if (q) q.href = `https://www.genrank.com/ko-kr/q/${encodeURIComponent(p.q)}`;
     const ask = $('[data-question-text]');
     if (ask) ask.textContent = p.ask;
-    drawSign(p, from, area);
+    drawSign(p, from, area, !saved?.code);
   };
   const last = keep.get('product');
   if (last && all.products[last]) productSelect.value = last;
@@ -239,14 +204,14 @@ const own = readData('product-data');
 if (own) {
   keep.set('product', own.id);
   productSelect?.addEventListener('change', () => { location.href = pageOf(productSelect.value, town?.code ?? ''); });
-  document.addEventListener('town', (e) => { signHead(''); drawSign(own, e.detail, e.detail.area); });
+  document.addEventListener('town', (e) => drawSign(own, e.detail, e.detail.area));
 }
 
 /* 긴 목록은 열 곳만 보여 주고 나머지는 눌러서 편다 */
 const long = $('#places');
 if (long && long.children.length > 14) {
   long.classList.add('short');
-  const more = make('button', { type: 'button', className: 'btn more', textContent: `${long.children.length}곳 모두 보기` });
+  const more = make('button', { type: 'button', className: 'btn more', textContent: `${long.children.length}${long.dataset.unit} 모두 보기` });
   more.addEventListener('click', () => { long.classList.remove('short'); more.remove(); });
   long.after(more);
 }
