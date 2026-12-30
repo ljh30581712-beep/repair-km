@@ -189,6 +189,8 @@ test('A/S 말만 있는 답과 맡길 곳까지 알려 준 답을 나눈다', ()
   assert.deepEqual(say('A/S 접수는 1577-8911로 하면 됩니다.'), [true, true]);
   assert.deepEqual(say('하이마트 매장에 방문해 직접 보고 고르세요.'), [false, false]);
   assert.deepEqual(say('BASIC 모델은 1,590,000원입니다.'), [false, false]);
+  assert.deepEqual(say('LG 퓨리케어 AS186HWWA나 코드제로 AS520, 대림바스 DDS-S100AS를 추천합니다.'), [false, false], '모델 번호는 세지 않는다');
+  assert.deepEqual(say('27년형 3년AS 블랙박스입니다.'), [true, false]);
   assert.deepEqual(say(null), [false, false]);
 });
 
@@ -199,6 +201,8 @@ test('AI 답에서 꾸밈만 걷어 내고 글자와 숫자는 그대로 둔다'
   assert.deepEqual(one('2026년 조사에서 1위였습니다.'), ['2026년 조사에서 1위였습니다.']);
   assert.deepEqual(one('| 모델 | 특징 |\n|---|---|\n| **24MS500** | 서비스센터 접수 편함 |'), ['모델, 특징', '24MS500, 서비스센터 접수 편함']);
   assert.deepEqual(one('[EV3](https://ko.example.org/EV3_(자동차))가 좋습니다.'), ['EV3가 좋습니다.']);
+  assert.deepEqual(one('[[5년 무상 AS] 세라젬 M8](https://shop.example.com/a?b=c)'), ['[5년 무상 AS] 세라젬 M8']);
+  assert.deepEqual(one('[[설치비 포함](https://a.example/1) 27년형 3년AS 블랙박스](https://a.example/2)'), ['설치비 포함 27년형 3년AS 블랙박스']);
 });
 
 test('문장을 자를 때 낱말 가운데를 자르지 않는다', () => {

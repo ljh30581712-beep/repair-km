@@ -1,7 +1,7 @@
 // 새 주가 끝났을 때만 GenRank.com API에서 제품마다 AI 답을 받아 data/genrank/products에 저장한다.
 // 실패해도 지난 자료를 지우지 않고, 무엇이 실패했는지 status.json에 적어 화면에 알린다.
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { borderline, RULE } from './lib/answers.mjs';
+import { borderline, readRepairTalk, RULE, untidy } from './lib/answers.mjs';
 import { createClient, GenRankError } from './lib/genrank.mjs';
 import { repairCount, shape, toWeek } from './lib/week.mjs';
 
@@ -40,7 +40,11 @@ export async function update({ client, products, dir = new URL('genrank/', DATA)
     const file = saved.get(p.id);
     file.weeks = [...file.weeks.filter((w) => w.week !== week.week), week].sort((a, b) => a.week.localeCompare(b.week)).slice(-KEEP);
     await writeFile(new URL(`${p.id}.json`, folder), JSON.stringify(file));
-    for (const r of body.responses ?? []) for (const s of borderline(r.response_text)) log(`  세지 않은 문장(${p.id}, ${r.model_id}): ${s}`);
+    for (const r of body.responses ?? []) {
+      for (const s of borderline(r.response_text)) log(`  세지 않은 문장(${p.id}, ${r.model_id}): ${s}`);
+      const { quote } = readRepairTalk(r.response_text);
+      if (untidy(quote)) { const at = r.response_text.indexOf(quote.replace(/^\W+/, '').slice(0, 9)); log(`  덜 다듬어진 문장(${p.id}, ${r.model_id}): ${JSON.stringify(r.response_text.slice(Math.max(0, at - 90), at + 60))}`); }
+    }
     return week.week;
   };
 

@@ -1,12 +1,12 @@
 // AI 답변 글에서 수리 이야기를 찾는다. 규칙은 세 줄이고, 화면에 찾은 문장을 같이 보여 준다.
 
 // 문장을 읽고 자르는 방법을 바꾸면 이 숫자를 올린다. 예전 방법으로 읽어 둔 답은 다음에 받을 때 다시 읽는다.
-export const RULE = 2;
+export const RULE = 3;
 
-// 1. A/S 이야기가 나온 문장
-export const SAID = /(?<![A-Za-z])A\s?\/?\s?S(?![A-Za-z])|에이에스|애프터\s?서비스|사후\s?(?:관리|서비스|지원)|서비스\s?센터|수리|무상\s?보증|보증\s?(?:기간|수리|서비스)/;
+// 1. A/S 이야기가 나온 문장. 'AS186HWWA', 'DDS-S100AS' 같은 모델 번호는 A/S가 아니다.
+export const SAID = /(?<![A-Za-z])A\s?\/\s?S(?![A-Za-z])|(?<![A-Za-z0-9-])AS(?![A-Za-z0-9-])|에이에스|애프터\s?서비스|사후\s?(?:관리|서비스|지원)|서비스\s?센터|수리|무상\s?보증|보증\s?(?:기간|수리|서비스)/;
 // 2. 맡길 곳 이름과 맡기는 방법이 같은 문장에 있거나
-const PLACE = /하이마트|(?:서비스|수리|A\s?\/?\s?S)\s?센터|지정점|대리점|직영점|매장/;
+const PLACE = /하이마트|(?:서비스|수리|A\/?S)\s?센터|지정점|대리점|직영점|매장/;
 const ROUTE = /접수|맡기|맡길|방문|출장|택배|수거|예약|문의/;
 const BROKEN = /고장/;
 // 3. 전화번호가 있으면 '어디로 가야 하는지 알려 준 답'으로 센다
@@ -19,16 +19,21 @@ function undress(line) {
   const row = /^\s*\|.*\|\s*$/.test(line) ? line.split('|').map((c) => c.trim()).filter(Boolean).join(', ') : line;
   return row.replace(MARK, '').replace(/\*+|__|`/g, '').replace(/\|/g, ' ').replace(/\s+/g, ' ').trim();
 }
+// [글자](주소)에서 글자만 남긴다. 글자 안에 괄호나 다른 링크가 또 있을 수 있어서 바뀌지 않을 때까지 되풀이한다.
+const LINK = /\[((?:[^[\]]|\[[^[\]]*\])*)\]\((?:[^()\n]|\([^()\n]*\))*\)/g;
+function unlink(text) {
+  let now = text;
+  for (let i = 0; i < 4; i += 1) { const next = now.replace(LINK, '$1'); if (next === now) break; now = next; }
+  return now;
+}
 export function splitSentences(text) {
-  return String(text ?? '')
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-    .replace(/\[([^\]]+)\]\((?:[^()\s]|\([^()]*\))*\)/g, '$1')
+  return unlink(String(text ?? '').replace(/!\[[^\]]*\]\([^)]*\)/g, ''))
     .replace(/\s?\[\^?\d+(?:\s*[,–-]\s*\d+)*\]/g, '')
     .replace(/https?:\/\/\S+/g, '')
     .replace(/<br\s*\/?>/gi, '\n').replace(/<\/?[a-z][^<>]*>/gi, '')
     .split(/\n+/).map(undress)
     .flatMap((line) => line.split(/(?<=[.!?。])\s+/))
-    .map((s) => s.replace(MARK, '').trim())
+    .map((x) => x.replace(MARK, '').trim())
     .filter(Boolean);
 }
 
@@ -51,6 +56,9 @@ const tellsWhere = (s) => about(s) && ((PLACE.test(s) && ROUTE.test(s)) || PHONE
 // 맡길 곳이나 맡기는 방법 중 하나만 있어서 세지 않은 문장. 규칙이 놓친 것이 없는지 기록에서 확인한다.
 export const borderline = (text) => splitSentences(text)
   .filter((s) => about(s) && !tellsWhere(s) && (PLACE.test(s) || ROUTE.test(s))).map((s) => clip(s));
+
+// 꾸밈이 덜 걷힌 문장. 기록에 남겨서 규칙을 고칠 때 본다.
+export const untidy = (quote) => /\]\(|\[\[|\*\*|^[:)\]]/.test(quote ?? '');
 
 export function readRepairTalk(text) {
   const all = splitSentences(text);
