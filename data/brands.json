@@ -21,7 +21,9 @@
     "dw90",
     "df90",
     "qn90",
-    "wd80"
+    "wd80",
+    "vs90f",
+    "버즈 프로"
    ],
    "not": [
     "갤럭시아"
@@ -135,7 +137,9 @@
     "bef3",
     "fc25",
     "w20w",
-    "sc5m"
+    "sc5m",
+    "워시타워",
+    "나노셀"
    ],
    "phone": "1544-7777",
    "file": "lg",
@@ -306,7 +310,8 @@
     "gv70",
     "gv80",
     "g70",
-    "g80"
+    "g80",
+    "eq900"
    ],
    "only": [
     "compact-car",
@@ -486,7 +491,8 @@
    "name": "다이슨",
    "match": [
     "다이슨",
-    "dyson"
+    "dyson",
+    "v12 디텍트"
    ],
    "phone": "1588-4253",
    "send": true,
@@ -580,7 +586,9 @@
    "name": "아이나비",
    "match": [
     "아이나비",
-    "inavi"
+    "inavi",
+    "thinkware",
+    "팅크웨어"
    ],
    "phone": "1577-4242",
    "about": "아이나비 홈페이지에 A/S 센터와 지정점을 찾는 화면이 있습니다. 다만 이 홈페이지는 목록을 프로그램으로 모으는 것을 막아 두어서 여기서는 거리를 재지 않았습니다. 아래에 적은 주소에서 직접 찾거나 1577-4242에 전화하세요.",
@@ -604,7 +612,8 @@
    "name": "파인뷰",
    "match": [
     "파인뷰",
-    "finevu"
+    "finevu",
+    "파인디지털"
    ],
    "phone": "1588-4458",
    "file": "finevu",
@@ -717,7 +726,8 @@
     "에코벡스",
     "ecovacs",
     "deebot",
-    "디봇"
+    "디봇",
+    "t90 프로 옴니"
    ],
    "phone": "1588-8416",
    "tip": "1588-8416, 평일 18시까지",
@@ -784,7 +794,10 @@
    "name": "ASUS",
    "match": [
     "asus",
-    "에이수스"
+    "에이수스",
+    "프로아트",
+    "proart",
+    "rog"
    ],
    "phone": "1566-6868",
    "file": "asus",
@@ -843,7 +856,9 @@
    "match": [
     "혼다",
     "honda",
-    "pcx"
+    "pcx",
+    "비전 110",
+    "비전110"
    ],
    "only": [
     "motorcycle"
@@ -925,7 +940,9 @@
     "thinkpad",
     "씽크패드",
     "아이디어패드",
-    "ideapad"
+    "ideapad",
+    "legion",
+    "샤오신패드"
    ],
    "phone": "1670-0088",
    "file": "lenovo",
@@ -952,7 +969,8 @@
     "로지텍",
     "logitech",
     "lift",
-    "mx vertical"
+    "mx vertical",
+    "mx master"
    ],
    "only": [
     "mouse",
@@ -1134,7 +1152,8 @@
    "name": "드리미",
    "match": [
     "드리미",
-    "dreame"
+    "dreame",
+    "x60 마스터"
    ],
    "phone": "1566-8134",
    "himart": [
@@ -1256,7 +1275,10 @@
     "philips",
     "라떼고",
     "lattego",
-    "바리스티나"
+    "바리스티나",
+    "bhd",
+    "ep1220",
+    "hr3752"
    ],
    "phone": "080-600-6600",
    "himart": [
@@ -1292,7 +1314,8 @@
    "match": [
     "파나소닉",
     "panasonic",
-    "람대쉬"
+    "람대쉬",
+    "es-lv"
    ],
    "himart": [
     "shaver",
@@ -1313,7 +1336,8 @@
    "name": "브라운",
    "match": [
     "브라운",
-    "braun"
+    "braun",
+    "시리즈 9"
    ],
    "only": [
     "shaver",
@@ -1337,7 +1361,10 @@
    "name": "닌자",
    "match": [
     "닌자",
-    "ninja"
+    "ninja",
+    "오토 아이큐",
+    "bl871",
+    "tb401"
    ],
    "himart": [
     "blender"
@@ -1355,7 +1382,8 @@
    "id": "jmw",
    "name": "JMW",
    "match": [
-    "jmw"
+    "jmw",
+    "제이엠더블유"
    ],
    "himart": [
     "hair-dryer"
@@ -1463,7 +1491,8 @@
     "드롱기",
     "de’longhi",
     "de'longhi",
-    "delonghi"
+    "delonghi",
+    "ecam"
    ],
    "phone": "080-848-8800",
    "call": "전화 접수",
@@ -1619,7 +1648,10 @@
    "name": "가민",
    "match": [
     "가민",
-    "garmin"
+    "garmin",
+    "포러너",
+    "forerunner",
+    "venu"
    ],
    "call": "온라인 접수",
    "tip": "가민 지원 센터에서 접수",
