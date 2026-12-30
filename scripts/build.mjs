@@ -413,6 +413,7 @@ const allTowns = regions.flatMap((r) => r.towns.map((t) => ({ la: t.la, lo: t.lo
     crumbs: [['way', '가 보기']],
     question: first.week?.question.slug,
     body: ({ href }) => `<div id="way" class="way" data-self data-p="${first.id}" data-b="${go.row.id}" data-town='${jsonFor({ code: town.code, name: town.name, la: town.la, lo: town.lo, path: home.path, area: home.area })}'>
+<script>try { if (/[?&][pbd]=/.test(location.search) || localStorage.getItem('town')) document.getElementById('way').classList.add('wait'); } catch {}</script>
 <div class="way-head">
 <div><h1 id="way-title">${esc(josa(go.row.name, '을/를'))} 고치러 가는 길</h1>
 <p class="lead"><span id="way-from">${esc(home.area)} ${esc(town.name)}</span>에서 출발합니다. 1km를 1cm로 그렸으니 끝까지 밀어 보세요.</p></div>

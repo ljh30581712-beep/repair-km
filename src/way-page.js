@@ -1,5 +1,5 @@
 // 고치러 가는 길 화면. 스크롤한 만큼 차가 간다.
-import { $, load, loadPlaces, loadTowns, now, pageOf, params, retry, share, wayOf } from './base.js';
+import { $, load, loadPlaces, loadTowns, now, pageOf, params, retry, setTown, share, wayOf } from './base.js';
 import { kmText, nearest, overSea, usable } from './sign.js';
 import { arriveHtml, barsHtml, passing, pickFar, roadHtml, stops } from './way.js';
 
@@ -34,9 +34,13 @@ const shareWay = () => $('#way-share')?.addEventListener('click', () => share({ 
 let turn = 0;
 async function draw() {
   const my = ++turn;
-  const town = now.town ?? JSON.parse(box.dataset.town);
   try {
     const [all, towns] = await Promise.all([load('all'), loadTowns()]);
+    if (my !== turn) return;
+    // 다시 불러오기를 눌렀을 때: 주소에 적힌 동네를 이제 알았으면 그 동네로 다시 그린다.
+    const asked = now.town ? null : towns.find((t) => t.code === params.get('d'));
+    if (asked) { setTown(asked); return; }
+    const town = now.town ?? JSON.parse(box.dataset.town);
     const p = all[params.get('p')] ? params.get('p') : box.dataset.p;
     const product = all[p];
     const list = (await Promise.all(product.rows.filter((r) => r.state === 'km').map(async (row) => {
@@ -63,10 +67,12 @@ async function draw() {
     road.innerHTML = roadHtml({ km, marks, start, goal: hit.place.label, others: stops(list, go) });
     $('#arrive').innerHTML = arriveHtml({ row, hit, from: `${town.area} ${town.name}`, brandUrl: pageOf(`brand/${row.id}`, town.code) });
     document.title = `엄지로 가 보는 ${kmText(km)}: ${town.name}에서 ${row.name} 고치러 가는 길`;
+    box.classList.remove('wait');
     shareWay();
     drive();
   } catch {
     if (my !== turn) return;
+    box.classList.remove('wait');
     $('#way-bars').prepend(retry('길을 그릴 자료를 받지 못했습니다. 아래는 강릉에서 출발한 예시입니다.', () => { $('.trouble')?.remove(); draw(); }));
   }
 }
@@ -74,4 +80,4 @@ async function draw() {
 shareWay();
 drive();
 document.addEventListener('town', draw);
-if (now.town || params.has('p') || params.has('b')) draw();
+if (now.town || params.has('p') || params.has('b')) draw(); else if (!params.has('d')) box.classList.remove('wait');

@@ -254,7 +254,12 @@ if (self) {
   if (saved?.code && (!code || saved.code === code)) setTown(saved);
   else if (code) {
     loadTowns().then((list) => { const t = list.find((x) => x.code === code); if (t) setTown(t); })
-      .catch(() => { const s = $('form.find .state'); if (s) { s.textContent = '동네 정보를 못 불러왔습니다. 동네 이름을 다시 넣어 주세요.'; s.hidden = false; } });
+      .catch(() => {
+        const s = $('form.find .state');
+        if (!s || $('#way')) return; // 길 화면은 길 위에 따로 알린다
+        s.textContent = '동네 정보를 못 불러왔습니다. 동네 이름을 다시 넣어 주세요.';
+        s.hidden = false;
+      });
   }
   const input = $('form.find input');
   document.addEventListener('town', (e) => { if (input) input.value = e.detail.name; });
