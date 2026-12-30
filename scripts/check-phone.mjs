@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises';
 import puppeteer from 'puppeteer-core';
 import { listPages, serveDist } from './lib/serve.mjs';
 
-const WIDTHS = [320, 360, 375, 390, 412, 430];
+const WIDTHS = process.argv.includes('--first') ? [] : [320, 360, 375, 390, 412, 430]; // --first: 첫 화면 자리만 재서 보여 준다
 const { base, close } = await serveDist();
 const paths = await listPages();
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox', '--hide-scrollbars'] });
@@ -14,7 +14,7 @@ function measure() {
   const rgb = (s) => s.match(/[\d.]+/g).map(Number);
   const light = ([r, g, b]) => [r, g, b].map((v) => v / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
   const back = (el) => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.length < 4 || c[3] > 0.99) return c; } return [255, 255, 255]; };
-  const tap = [...document.querySelectorAll('button, .btn, .acts a, .uses a, .trip, select, input, textarea, summary, .shelf a, .links a, .areas a, .bars a, #all-rows')].filter(seen).map((el) => ({ h: Math.round(el.getBoundingClientRect().height * 10) / 10, what: `${el.tagName} ${el.className || el.id} ${el.textContent.trim().slice(0, 16)}` }));
+  const tap = [...document.querySelectorAll('button, .btn, .acts a, .uses a, .trip, .peek, select, input, textarea, summary, .shelf a, .links a, .areas a, .bars a, #all-rows')].filter(seen).map((el) => ({ h: Math.round(el.getBoundingClientRect().height * 10) / 10, what: `${el.tagName} ${el.className || el.id} ${el.textContent.trim().slice(0, 16)}` }));
   let font = 99; let contrast = 99; let dim = '';
   for (const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); walk.nextNode();) {
     const el = walk.currentNode.parentElement;
@@ -57,13 +57,14 @@ for (const [width, height] of [[320, 568], [360, 640], [375, 667], [390, 844], [
   const page = await room.newPage();
   await page.setViewport({ width, height, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   await page.goto(base, { waitUntil: 'networkidle0' });
-  const at = await page.evaluate(() => ['h1', '#product', '#town-input', '#sign .row .far', '#sign .row .acts', '#sign .row:nth-child(2) .far'].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().bottom)));
+  const at = await page.evaluate(() => ['h1', '#product', '#town-input', '#peek', '#sign .row .far', '#sign .row .acts'].map((q) => Math.round(document.querySelector(q).getBoundingClientRect().bottom)));
   folds.push({ width, height, at });
   console.log(`${width}x${height}  첫 화면 ${at.join(', ')}`);
   await room.close();
 }
 await browser.close();
 close();
+if (!WIDTHS.length) process.exit(0);
 
 const day = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'long' }).format(new Date());
 await writeFile(new URL('../docs/phone-check.md', import.meta.url), `# 휴대폰 크기 검사
@@ -78,7 +79,7 @@ ${rows.map((r) => `| ${r.width}px | ${r.pages} | ${r.wide} | ${r.tap}px | ${r.fo
 
 칸에 적은 숫자는 그 부분의 아래 끝이 화면 맨 위에서 몇 px인지입니다. 화면 높이보다 크면 밀어야 보입니다.
 
-| 화면 | 제목 | 제품 고르기 | 동네 칸 | 첫 브랜드의 거리 | 전화·길찾기·가 보기 | 둘째 브랜드의 거리 |
+| 화면 | 제목 | 제품 고르기 | 동네 칸 | 벽 너머 보기 | 첫 브랜드의 거리 | 전화·길찾기·가 보기 |
 | --- | --- | --- | --- | --- | --- | --- |
 ${folds.map(({ width, height, at }) => `| ${width}×${height} | ${at.map((v) => (v <= height ? `${v}` : `밀어야 보임(${v})`)).join(' | ')} |`).join('\n')}
 

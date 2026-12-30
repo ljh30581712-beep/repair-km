@@ -1,6 +1,6 @@
 // 화면마다 같이 쓰는 것: 요소 만들기, 저장소, 자료 받기, 지금 동네
 import { openTowns } from './search.js';
-import { unpack } from './sign.js';
+import { nearest, unpack } from './sign.js';
 
 const html = document.documentElement;
 export const ROOT = html.dataset.root || './';
@@ -27,6 +27,8 @@ export const entityHref = (r) => `https://www.genrank.com/ko-kr/e/${encodeURICom
 export const questionHref = (slug) => `https://www.genrank.com/ko-kr/q/${encodeURIComponent(slug)}`;
 // 고치러 가는 길 화면. p: 제품, b: 브랜드, d: 동네
 export const wayOf = (p, b, d) => `${ROOT}way/${INDEX}?p=${p}&b=${b}&d=${d}`;
+// 벽 너머 보기 화면
+export const lookOf = (p, d) => `${ROOT}look/${INDEX}?p=${p}&d=${d}`;
 
 /* 자료 받기: 한 번 받은 파일은 다시 받지 않는다 */
 const files = new Map();
@@ -43,7 +45,7 @@ let towns = null;
 export const loadTowns = () => load('towns').then((d) => { towns ??= openTowns(d); return towns; });
 
 export const remember = (t) => keep.set('town', { code: t.code, name: t.name, la: t.la, lo: t.lo, path: t.path, area: t.area });
-export const now = { town: null }; // 지금 화면에 쓰는 동네
+export const now = { town: null, at: null }; // 지금 화면에 쓰는 동네. at: 사람이 지금 있는 곳을 알려 주었을 때의 위치
 export function setTown(t, { url = true } = {}) {
   now.town = t;
   remember(t);
@@ -56,6 +58,16 @@ export function setTown(t, { url = true } = {}) {
   $$('[data-town-full]').forEach((el) => { el.textContent = `${t.area} ${t.name}`; }); // 판매자에게 보낼 말. 같은 이름의 동네가 많다
   $$('a[data-keep]').forEach((a) => { a.href = `${a.href.split('?')[0].split('#')[0]}?d=${t.code}`; });
   document.dispatchEvent(new CustomEvent('town', { detail: t }));
+}
+
+// 지금 있는 곳에서 제일 가까운 동네. 위치는 이 기기 안에서만 쓴다.
+export async function here() {
+  const [list, spot] = await Promise.all([loadTowns(), new Promise((ok, no) => {
+    if (!navigator.geolocation) { no(new Error('없음')); return; }
+    navigator.geolocation.getCurrentPosition((p) => ok({ la: p.coords.latitude, lo: p.coords.longitude }), no, { timeout: 9000, maximumAge: 6e5 });
+  })]);
+  const [near] = nearest(spot, list);
+  return { town: near.place, at: spot, km: near.km };
 }
 
 export async function copy(text) {

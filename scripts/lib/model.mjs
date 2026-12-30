@@ -124,7 +124,7 @@ export function goodExample(products, from, area, brands) {
     const top = p.rows.slice(0, 5);
     const own = top.filter((r) => (r.state === 'km' && !r.via) || r.state === 'come');
     const kms = own.map((r) => reach(from, area, r, brands)?.km).filter((k) => k != null);
-    return own.length * 10 + new Set(kms.map((k) => Math.round(k / 10))).size * 8 + (p.total ? top[0].count / p.total : 0);
+    return own.length * 10 + new Set(kms.map((k) => Math.round(k / 10))).size * 8 + (top[0] ? top[0].count / p.total : 0);
   };
   return [...products].sort((a, b) => score(b) - score(a))[0];
 }

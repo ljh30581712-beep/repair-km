@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const css = read('src/style.css').replace(/\/\*[\s\S]*?\*\//g, '');
+const css = ['style', 'phone', 'wide'].map((f) => read(`src/${f}.css`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, sel, body]) => ({ sel: sel.trim(), body }));
 const color = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{3,6});`))[1];
 const code = ['scripts/build.mjs', 'scripts/og.mjs', ...['src', 'scripts/lib'].flatMap((d) => readdirSync(new URL(`../${d}`, import.meta.url)).filter((f) => /\.m?js$/.test(f)).map((f) => `${d}/${f}`))].map((f) => [f, read(f)]);
@@ -21,7 +21,7 @@ test('그라데이션은 도로의 차선과 길에만 쓰고, 번지는 그림�
 test('정해 둔 색 말고는 쓰지 않는다', () => {
   const palette = new Set(['#dfe5e3', '#16201d', '#3d4a46', '#b3bfbb', '#0b6a4a', '#5fa48c', '#1c4f9c', '#f2b705', '#1b1600', '#84928d', '#2b302f', '#fff',
     '#6a7672', '#e4efe9', '#c4ccc9', '#c6d0cc', '#cfe0d8', '#cfd6d3']);
-  for (const [f, text] of [['style.css', css], ...code]) {
+  for (const [f, text] of [['스타일', css], ...code]) {
     for (const [c] of text.matchAll(/(?<!&)#(?:[0-9a-f]{6}|[0-9a-f]{3})\b/gi)) assert.ok(palette.has(c.toLowerCase()), `${f} ${c}는 정해 둔 색이 아닙니다`);
   }
 });

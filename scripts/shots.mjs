@@ -20,7 +20,7 @@ const HONGSEONG = '4480025000'; // 충남 홍성군 홍성읍
 const to = (sel, more = 0) => (page) => page.evaluate((q, m) => scrollTo(0, document.querySelector(q).getBoundingClientRect().top + scrollY + m), sel, more);
 const SHOTS = [
   ['home', ''],
-  ['way', 'way/', to('.way-run', -8)],
+  ['look', 'look/'],
   ['paste', 'paste/', to('#noted-title', -16)],
   // 제품을 하나 적어 두고 첫 화면을 다시 연다.
   ['mine', `robot-vacuum/?d=${HONGSEONG}`, async (page) => {
@@ -32,7 +32,6 @@ const SHOTS = [
   ['product', 'laptop/'],
   ['region', 'gangwon/donghae-si/'],
   ['brand', `brand/cuckoo/?d=${HONGSEONG}`],
-  ['arrive', 'way/', (page) => page.evaluate(() => scrollTo(0, document.querySelector('#arrive').getBoundingClientRect().bottom + scrollY - innerHeight + 24))],
 ];
 const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH ?? '/usr/bin/google-chrome', args: ['--no-sandbox'] });
 for (const [name, path, before] of SHOTS) {
@@ -59,8 +58,8 @@ const get = async (path) => {
 const list = await Promise.all(paths.map(get));
 const region = (p) => p.split('/').length === 3 && !p.startsWith('brand/');
 const kinds = [
-  ['안내와 기능 화면', list.filter((x) => ['', 'way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
-  ['제품 화면', list.filter((x) => /^[a-z-]+\/$/.test(x.path) && !['way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
+  ['안내와 기능 화면', list.filter((x) => ['', 'look/', 'way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
+  ['제품 화면', list.filter((x) => /^[a-z-]+\/$/.test(x.path) && !['look/', 'way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
   ['브랜드 화면', list.filter((x) => x.path.startsWith('brand/')), 20],
   ['지역 화면', list.filter((x) => region(x.path)), 20],
 ];

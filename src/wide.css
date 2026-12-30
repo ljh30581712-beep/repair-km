@@ -1,0 +1,40 @@
+/* 넓은 화면 배치: 폭 900px부터. 왼쪽 5, 오른쪽 6으로 나누고 결과를 오른쪽에 세운다. 휴대폰은 phone.css. */
+h1 { font-size: 40px; line-height: 1.26; }
+h2 { font-size: 27px; }
+.lead { font-size: 18px; }
+.stage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 56px; padding-top: 18px; padding-bottom: 64px; align-items: start; }
+.stage .left { display: grid; gap: 22px; position: sticky; top: 20px; }
+.stage.three { grid-template-rows: auto 1fr; }
+.stage.three .left { position: static; }
+.stage.three .right { grid-column: 2; grid-row: 1 / span 2; }
+.stage.three .low { grid-column: 1; }
+.sign-in { padding: 18px 24px 8px; }
+.row { grid-template-columns: 54px minmax(0, 1fr) auto; column-gap: 16px; padding: 14px 0 13px; }
+.shield { width: 54px; height: 38px; font-size: 21px; }
+.who b { font-size: 25px; }
+.far .num { font-size: 44px; }
+.block { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 56px; padding: 56px 0; }
+.block > .head { grid-column: 1; display: grid; gap: 12px; align-content: start; }
+.block > .body, .block > .more { grid-column: 2; }
+.acts { grid-column: 2 / -1; grid-template-columns: repeat(3, minmax(0, 112px)); }
+.acts a { min-height: 40px; }
+.trip { padding: 14px 24px; }
+.trip b { font-size: 23px; }
+.way { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 56px; align-items: start; padding-top: 18px; }
+.way-head { position: sticky; top: 20px; }
+.way-run { grid-column: 2; }
+.car { top: 176px; }
+.way .arrive { grid-column: 2; }
+.bars { margin-right: 0; }
+.road { margin-inline: 0; }
+.posts-km li { font-size: 15px; }
+.uses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.areas { columns: 2; column-gap: 40px; }
+.areas details { break-inside: avoid; }
+.maps { gap: 40px; }
+.big .num { font-size: 120px; }
+.big .place { font-size: 40px; }
+.look { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; gap: 24px 56px; padding: 18px 0 64px; align-items: start; }
+.look-view { grid-column: 2; grid-row: 1 / span 2; }
+.look-pick { grid-column: 1; }
+.scene { height: max(460px, var(--high, 0px)); border-inline: 2px solid var(--ink); border-radius: 8px; }

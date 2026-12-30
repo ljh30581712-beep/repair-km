@@ -78,9 +78,15 @@ export function rowHtml(row, i, { hit, total, brandHref, entityHref, wayHref }) 
 <span class="shield"><span class="sr">AI 답에 많이 나온 순서 </span>${i + 1}</span>
 <div class="who">${row.page ? `<a href="${brandHref(row)}">${name}</a>` : name}</div>
 <div class="far">${farHtml(row, hit)}</div>
-<div class="under">${underHtml(row, hit, brandHref)}<a href="${entityHref(row)}" title="GenRank.com에서 ${esc(row.model || row.name)} 보기">AI 답 ${total}개 중 ${row.count}개<span class="sr">에 나옴. GenRank.com에서 보기</span></a></div>
+<div class="under">${underHtml(row, hit, brandHref)}<a href="${entityHref(row)}" title="GenRank.com에서 ${esc(row.name)} ${esc(row.model)} 보기">GenRank.com: AI 답 ${total}개 중 ${row.count}개</a></div>
 ${actsHtml(row, hit, wayHref)}</li>`;
 }
+
+// 새 주 자료를 받지 못했을 때(API 오류나 한도). 지난 자료를 보여 주면서 맨 위에 알린다.
+export const staleText = (when, week) => `${when}에 새 자료를 받지 못해 ${week} 주 자료를 보여 줍니다. 몇 시간 뒤에 다시 받습니다.`;
+
+// 추천이 하나도 없을 때(빈 결과). 빈 표지판을 두지 않고 원래 답으로 이어 준다.
+export const emptyHtml = (name, question) => `<li class="row say">최근 4주 AI 답에서 ${esc(name)} 브랜드를 찾지 못했습니다. <a href="${esc(question)}">GenRank.com에서 원래 답 보기</a></li>`;
 
 // 시군구 화면의 한 줄. b: [id, 이름, 이 브랜드 제품], d: { label, name, km, sea }
 export function areaRowHtml([id, name, what], d, href) {

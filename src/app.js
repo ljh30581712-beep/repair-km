@@ -1,10 +1,14 @@
 // 제품 고르기, 동네 찾기, 거리 다시 재기, 복사. 라이브러리 없이 쓴다.
-import { $, $$, copy, entityHref, INDEX, keep, load, loadPlaces, loadTowns, make, now, pageOf, params, questionHref, readData, remember, ROOT, setTown, share, wayOf } from './base.js';
+import { $, $$, copy, entityHref, here, INDEX, keep, load, loadPlaces, loadTowns, lookOf, make, now, pageOf, params, questionHref, readData, remember, ROOT, setTown, share, wayOf } from './base.js';
 import { search } from './search.js';
 import { pickFar } from './way.js';
-import { areaRowHtml, areaTableRow, distance, goUrl, headHtml, kmParts, kmText, nearest, onlyNote, overSea, rowHtml, usable, withAlt } from './sign.js';
+import { areaRowHtml, areaTableRow, distance, emptyHtml, staleText, goUrl, headHtml, kmParts, kmText, nearest, onlyNote, overSea, rowHtml, usable, withAlt } from './sign.js';
 
 const productSelect = $('[data-product]');
+// 안내가 어떻게 나오는지 미리 보는 주소. ?state=empty 빈 결과, slow 느림, error 자료를 못 받음, old 새 주 자료를 못 받음
+const state = params.get('state');
+let broken = state === 'error';
+if (state === 'old') $('header')?.append(make('p', { className: 'notice', textContent: staleText('오늘 06:20', $('#fresh')?.dataset.week.replace(/^\d+-0?(\d+)-0?(\d+)$/, '$1월 $2일') ?? '지난') }));
 
 $$('form.find').forEach((form) => {
   const input = $('input', form);
@@ -17,7 +21,8 @@ $$('form.find').forEach((form) => {
   const say = (...kids) => { state.replaceChildren(...kids); state.hidden = kids.length === 0; if (kids.length) list.hidden = true; };
   const close = () => { list.hidden = true; input.setAttribute('aria-expanded', 'false'); active = -1; };
 
-  async function choose(t) {
+  async function choose(t, at = null) {
+    now.at = at;
     // 시군구 전체를 고르면 그곳 한가운데 동네로 잰다.
     const to = t.whole ? (await loadTowns()).find((x) => x.code === t.rep) ?? t : t;
     if (form.dataset.goto === 'self') {
@@ -93,6 +98,14 @@ $$('form.find').forEach((form) => {
       mark((active + (e.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length);
     }
   });
+  $('.here', form)?.addEventListener('click', async () => {
+    say('지금 있는 곳을 찾는 중입니다.');
+    try {
+      const { town, at, km } = await here();
+      if (km > 30) { say('우리나라 밖으로 나옵니다. 동네 이름을 적어 주세요.'); return; }
+      choose(town, at);
+    } catch { say('위치를 알 수 없습니다. 휴대폰의 위치 설정을 켜거나 동네 이름을 적어 주세요.'); }
+  });
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!input.value.trim() && now.town && form.dataset.goto === 'product') { location.href = pageOf(productSelect.value, now.town.code); return; }
@@ -110,8 +123,12 @@ async function drawSign(product, from, area, example = false) {
   const my = ++signTurn;
   const ol = $('ol', sign);
   $('.sign-top', sign).innerHTML = headHtml({ town: from.name, name: product.name, rows: product.rows, example });
-  const wait = setTimeout(() => { if (my === signTurn) ol.replaceChildren(make('li', { className: 'row say', textContent: '거리를 재는 중입니다.' })); }, 250);
+  if (state === 'empty') { ol.innerHTML = emptyHtml(product.name, questionHref(product.q)); return; }
+  const tell = (ms, text) => setTimeout(() => { if (my === signTurn) ol.replaceChildren(make('li', { className: 'row say', textContent: text })); }, ms);
+  const wait = [tell(250, '거리를 재는 중입니다.'), tell(4000, '조금 늦어지고 있습니다. 인터넷이 느리면 아래 출처에서 추천 순서를 먼저 볼 수 있습니다.')];
   try {
+    if (state === 'slow') await new Promise((r) => setTimeout(r, 8000));
+    if (broken) { broken = false; throw new Error('미리 보기'); }
     const need = [...new Set(product.rows.filter((r) => r.state === 'km').flatMap((r) => (r.alt ? [r.file, 'himart'] : [r.file])))];
     const got = new Map(await Promise.all(need.map(async (f) => [f, await loadPlaces(f)])));
     if (my !== signTurn) return;
@@ -121,7 +138,7 @@ async function drawSign(product, from, area, example = false) {
       const hit = h ? withAlt({ ...h, sea: overSea(area, h.place) }, row.alt ? nearest(from, got.get('himart'))[0] : null) : null;
       if (hit) kms.push({ row, hit });
       return rowHtml(row, i, { hit, total: product.total, brandHref: (r) => pageOf(`brand/${r.id}`, from.code), entityHref, wayHref: (r) => wayOf(product.id, r.id, from.code) });
-    }).join('');
+    }).join('') || emptyHtml(product.name, questionHref(product.q));
     $$('.far', ol).forEach((el) => el.classList.add('turn'));
     drawTrip(product, from, kms);
   } catch {
@@ -129,11 +146,13 @@ async function drawSign(product, from, area, example = false) {
     const again = make('button', { type: 'button', textContent: '다시 재기' });
     again.addEventListener('click', () => drawSign(product, from, area, example));
     ol.replaceChildren(make('li', { className: 'row say' }, '고치는 곳 목록을 불러오지 못했습니다. ', again));
-  } finally { clearTimeout(wait); }
+  } finally { wait.forEach(clearTimeout); }
 }
 
-// 표지판 아래의 길: 먼 브랜드까지 엄지로 가 보게 한다.
+// 표지판 위의 '벽 너머 보기'와 아래의 길. 찾아갈 곳이 있는 제품에만 나온다.
 function drawTrip(product, from, kms) {
+  const peek = $('#peek');
+  if (peek) { peek.href = lookOf(product.id, from.code); peek.hidden = !kms.length; }
   const trip = $('#trip');
   if (!trip) return;
   const far = pickFar(kms);
@@ -170,7 +189,7 @@ if (all) {
   };
   const last = keep.get('product');
   if (last && all.products[last]) productSelect.value = last;
-  if (saved?.code || last) show();
+  if (saved?.code || last || state) show();
   productSelect.addEventListener('change', () => { keep.set('product', productSelect.value); show(); });
 }
 
@@ -256,7 +275,7 @@ if (self) {
     loadTowns().then((list) => { const t = list.find((x) => x.code === code); if (t) setTown(t); })
       .catch(() => {
         const s = $('form.find .state');
-        if (!s || $('#way')) return; // 길 화면은 길 위에 따로 알린다
+        if (!s || $('#way') || $('#look')) return; // 길과 벽 너머 화면은 그림 옆에 따로 알린다
         s.textContent = '동네 정보를 못 불러왔습니다. 동네 이름을 다시 넣어 주세요.';
         s.hidden = false;
       });
@@ -296,5 +315,6 @@ $$('[data-share]').forEach((b) => b.addEventListener('click', () => share({ titl
 
 /* 화면마다 따로 쓰는 코드 */
 if ($('#way')) import('./way-page.js');
+if ($('#look')) import('./look-page.js');
 if ($('#paste')) import('./paste-page.js');
 if ($('#mine') || $('#mine-list') || $('#save-mine')) import('./mine-page.js');

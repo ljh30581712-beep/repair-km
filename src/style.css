@@ -67,16 +67,16 @@ button { cursor: pointer; }
 .crumb li + li::before { content: "/"; margin-right: 8px; color: var(--post); }
 .crumb li { display: flex; align-items: center; }
 
-h1 { font-size: 26px; line-height: 1.34; font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
-h2 { font-size: 21px; line-height: 1.38; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
+h1 { font-weight: 800; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { line-height: 1.38; font-weight: 800; letter-spacing: -0.01em; text-wrap: balance; }
 h3 { font-size: 17px; line-height: 1.4; font-weight: 800; }
-.lead { margin-top: 8px; font-size: 16px; color: var(--soft); }
+.lead { margin-top: 8px; color: var(--soft); }
 .small { font-size: 14px; line-height: 1.6; color: var(--soft); }
 .src { font-size: 13px; line-height: 1.6; color: var(--soft); }
 
-.stage { display: grid; gap: 18px; padding-bottom: 44px; }
+.stage { display: grid; row-gap: 18px; }
 .stage > * { min-width: 0; }
-.block { padding: 36px 0; border-top: 2px solid var(--ink); display: grid; gap: 16px; }
+.block { border-top: 2px solid var(--ink); display: grid; row-gap: 16px; }
 .block > * { min-width: 0; }
 
 /* 제품 고르기와 동네 찾기 */
@@ -110,29 +110,30 @@ h3 { font-size: 17px; line-height: 1.4; font-weight: 800; }
 .state button { height: 44px; margin-top: 8px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: none; }
 .again { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 14px; }
 .again a, .again button { min-height: 44px; display: inline-flex; align-items: center; font-weight: 800; }
+.label { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.here { min-height: 44px; margin: -11px 0 -8px; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
 .pick { display: grid; gap: 6px; }
 .pick label { font-size: 14px; font-weight: 800; }
 
 /* 초록 표지판 */
 .sign { background: var(--sign); color: var(--white); border-radius: 14px; padding: 5px; }
-.sign-in { border: 2px solid var(--white); border-radius: 10px; padding: 12px 14px 4px; }
+.sign-in { border: 2px solid var(--white); border-radius: 10px; }
 .sign-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-bottom: 10px; font-size: 14px; line-height: 1.4; }
 .sign-top strong { font-size: 17px; font-weight: 800; text-wrap: balance; }
 .sign-top > span { flex: none; }
 .sign-top.loose { flex-wrap: wrap; row-gap: 0; }
 .row {
-  position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; column-gap: 11px; align-items: center;
-  padding: 12px 0 11px; border-top: 1px solid var(--sign-line);
+  position: relative; display: grid; align-items: center; border-top: 1px solid var(--sign-line);
 }
-.shield { width: 44px; height: 32px; display: grid; place-items: center; border: 2px solid var(--white); border-radius: 50%; background: var(--shield); font-size: 18px; font-weight: 800; line-height: 1; }
+.shield { display: grid; place-items: center; border: 2px solid var(--white); border-radius: 50%; background: var(--shield); font-weight: 800; line-height: 1; }
 .who a { display: block; color: inherit; text-decoration: none; }
 .who a::after { content: ""; position: absolute; inset: 0; }
-.who b { display: block; font-size: 21px; line-height: 1.22; font-weight: 800; }
+.who b { display: block; line-height: 1.22; font-weight: 800; }
 .who small { display: block; font-size: 14px; line-height: 1.35; }
 .row:hover .who b { text-decoration: underline; text-decoration-thickness: 2px; }
 .far { text-align: right; line-height: 1; white-space: nowrap; }
 .far .place { display: block; margin-bottom: 5px; font-size: 16px; font-weight: 700; }
-.far .num { font-size: 37px; font-weight: 800; letter-spacing: -0.01em; }
+.far .num { font-weight: 800; letter-spacing: -0.01em; }
 .far .unit { margin-left: 2px; font-size: 16px; font-weight: 800; }
 .tag { display: inline-block; padding: 6px 9px; border-radius: 4px; background: var(--warn); color: var(--warn-ink); font-size: 16px; line-height: 1.2; font-weight: 800; }
 .tag.good { background: var(--white); color: var(--sign); }
@@ -151,16 +152,16 @@ h3 { font-size: 17px; line-height: 1.4; font-weight: 800; }
 .under { grid-column: 2 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; margin-top: 5px; font-size: 13px; line-height: 1.5; }
 .under a { position: relative; z-index: 1; padding: 4px 0; margin: -4px 0; }
 /* 결과에서 바로 할 일: 전화, 길찾기, 가 보기 */
-.acts { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 9px; }
-.acts a { position: relative; z-index: 1; display: grid; place-items: center; min-height: 44px; border: 2px solid var(--sign-line); border-radius: 8px; font-size: 15px; font-weight: 800; text-decoration: none; }
+.acts { display: grid; gap: 8px; margin-top: 9px; }
+.acts a { position: relative; z-index: 1; display: grid; place-items: center; border: 2px solid var(--sign-line); border-radius: 8px; font-size: 15px; font-weight: 800; text-decoration: none; }
 .acts a:hover { border-color: var(--white); }
 .posts { display: flex; justify-content: space-between; padding: 0 19%; }
 .posts i { width: 10px; height: 16px; background: var(--post); }
 .posts + .trip { margin-top: 0; }
 /* 표지판이 서 있는 길 */
-.trip { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; min-height: 76px; padding: 12px 16px; background: var(--road); color: var(--white); border-top: 5px solid var(--post); text-decoration: none; overflow: hidden; }
+.trip { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; min-height: 76px; background: var(--road); color: var(--white); border-top: 5px solid var(--post); text-decoration: none; overflow: hidden; }
 .trip::after { content: ""; position: absolute; left: 0; right: 0; bottom: 7px; height: 4px; background: repeating-linear-gradient(90deg, var(--white) 0 26px, transparent 26px 48px); opacity: 0.55; }
-.trip b { display: block; font-size: 19px; line-height: 1.3; font-weight: 800; }
+.trip b { display: block; line-height: 1.3; font-weight: 800; }
 .trip small { display: block; font-size: 14px; line-height: 1.45; padding-bottom: 8px; }
 .trip:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
 .plate { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 14px 16px; border: 2px solid var(--ink); border-radius: 8px; background: var(--white); }
@@ -173,8 +174,8 @@ h3 { font-size: 17px; line-height: 1.4; font-weight: 800; }
 
 /* 브랜드 큰 표지판 */
 .big { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 4px 0 10px; }
-.big .place { font-size: 30px; line-height: 1.15; font-weight: 800; padding-bottom: 6px; }
-.big .num { font-size: 88px; line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; }
+.big .place { line-height: 1.15; font-weight: 800; padding-bottom: 6px; }
+.big .num { line-height: 0.95; font-weight: 800; letter-spacing: -0.03em; }
 .big .unit { margin-left: 3px; font-size: 28px; font-weight: 800; }
 .big .tag { font-size: 28px; padding: 10px 14px; margin-bottom: 6px; }
 .big .side { white-space: nowrap; }
@@ -216,7 +217,7 @@ td.over span, .pairs .over { border-bottom: 3px solid var(--warn); }
 .pairs td b { font-weight: 800; }
 .pairs td span { white-space: nowrap; }
 .pairs td small { display: block; margin-top: 3px; font-size: 13px; line-height: 1.4; color: var(--soft); }
-.maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.maps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .maps figcaption { font-size: 15px; font-weight: 800; line-height: 1.45; }
 .maps figcaption b { display: block; font-size: 34px; line-height: 1.1; }
 .maps svg { display: block; width: 100%; height: auto; margin-top: 6px; }
@@ -252,7 +253,7 @@ td.over span, .pairs .over { border-bottom: 3px solid var(--warn); }
 .answers q { display: block; font-size: 16px; line-height: 1.55; }
 
 /* 고치러 가는 길: 1km에 1cm */
-.way { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; padding-bottom: 44px; }
+.way { display: grid; row-gap: 18px; padding-bottom: 44px; }
 .way > * { min-width: 0; }
 /* 다른 길을 그릴 때는 예시를 먼저 보여 주지 않는다. 4초가 지나도 그리지 못하면 예시라도 보여 준다. */
 .way.wait > * { visibility: hidden; animation: show 0s 4s forwards; }
@@ -260,7 +261,7 @@ td.over span, .pairs .over { border-bottom: 3px solid var(--warn); }
 @keyframes show { to { visibility: visible; } }
 .way-head { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 .way-head h2 { margin-bottom: 8px; }
-.bars { display: grid; gap: 4px; overflow: hidden; margin-right: -16px; }
+.bars { display: grid; gap: 4px; overflow: hidden; }
 .bars a { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-height: 44px; align-content: end; padding-bottom: 6px; text-decoration: none; }
 .bars b { font-size: 17px; font-weight: 800; }
 .bars a:hover b { text-decoration: underline; }
@@ -273,7 +274,7 @@ td.over span, .pairs .over { border-bottom: 3px solid var(--warn); }
 .way-sign small { display: block; font-size: 14px; line-height: 1.4; }
 .way-sign .far .num { font-size: 42px; font-variant-numeric: tabular-nums; }
 .way-sign .far .place { font-size: 14px; margin-bottom: 3px; }
-.road { position: relative; height: calc(var(--km) * var(--cm)); min-height: 150px; margin: 14px -16px 0; background: radial-gradient(circle at 93% 96px, #c6d0cc 15px, transparent 16px) 0 0 / 100% 460px, radial-gradient(circle at 74% 236px, #c6d0cc 21px, transparent 22px) 0 0 / 100% 610px, radial-gradient(circle at 5% 330px, #c6d0cc 12px, transparent 13px) 0 0 / 100% 540px, linear-gradient(90deg, transparent 0 12%, #cfd6d3 12% 13.2%, var(--road) 13.2% 55.8%, #cfd6d3 55.8% 57%, transparent 57%); }
+.road { position: relative; height: calc(var(--km) * var(--cm)); min-height: 150px; margin-top: 14px; background: radial-gradient(circle at 93% 96px, #c6d0cc 15px, transparent 16px) 0 0 / 100% 460px, radial-gradient(circle at 74% 236px, #c6d0cc 21px, transparent 22px) 0 0 / 100% 610px, radial-gradient(circle at 5% 330px, #c6d0cc 12px, transparent 13px) 0 0 / 100% 540px, linear-gradient(90deg, transparent 0 12%, #cfd6d3 12% 13.2%, var(--road) 13.2% 55.8%, #cfd6d3 55.8% 57%, transparent 57%); }
 .road::before { content: ""; position: absolute; left: 34%; width: 6px; top: 0; bottom: 0; background: repeating-linear-gradient(var(--white) 0 calc(var(--cm) * 0.5), transparent calc(var(--cm) * 0.5) var(--cm)); }
 .marks li { position: absolute; left: 60%; right: 14px; top: calc(var(--at) * var(--cm)); margin-top: -2px; padding: 8px 10px 6px; background: var(--sign); color: var(--white); border-radius: 6px; box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 3.5px var(--white); line-height: 1.3; }
 .marks b { display: block; font-size: 16px; font-weight: 800; }
@@ -282,10 +283,64 @@ td.over span, .pairs .over { border-bottom: 3px solid var(--warn); }
 .marks .other, .marks .half { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 2px var(--white), inset 0 0 0 3.5px var(--ink); }
 .marks .start { margin-top: 0; }
 .marks .goal { margin-top: 0; transform: translateY(-100%); }
-.posts-km li { position: absolute; left: 0; width: 12%; top: calc(var(--at) * var(--cm)); transform: translateY(-50%); padding-right: 7px; text-align: right; font-size: 14px; line-height: 1; font-weight: 800; color: var(--soft); }
-.car { position: sticky; top: 44vh; top: 44svh; left: 0; width: 72px; height: 124px; margin-left: calc(45% - 33px); }
+.posts-km li { position: absolute; left: 0; width: 12%; top: calc(var(--at) * var(--cm)); transform: translateY(-50%); padding-right: 7px; text-align: right; line-height: 1; font-weight: 800; color: var(--soft); }
+.car { position: sticky; left: 0; width: 72px; height: 124px; margin-left: calc(45% - 33px); }
 .arrive { display: grid; gap: 12px; padding: 18px 16px; border: 2px solid var(--ink); border-radius: 8px; background: var(--white); }
 .arrive p { font-size: 16px; }
+
+/* 벽 너머 보기 */
+.peek { display: grid; grid-template-columns: 36px minmax(0, 1fr); align-items: center; gap: 14px; padding: 6px 14px; background: var(--road); color: var(--white); border-radius: 8px; text-decoration: none; }
+.peek svg { display: block; }
+.peek b { display: block; font-size: 19px; line-height: 1.3; font-weight: 800; }
+.peek small { display: block; font-size: 14px; line-height: 1.45; }
+.peek:hover b { text-decoration: underline; text-decoration-thickness: 2px; }
+.three-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.three-btns .btn { padding: 0 4px; }
+.look > * { min-width: 0; }
+.look-view { display: grid; gap: 12px; }
+.look-pick { display: grid; gap: 14px; }
+.scene { position: relative; height: max(400px, var(--high, 0px)); overflow: hidden; background: var(--ground); border-block: 2px solid var(--ink); touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.scene.cam { height: max(72vh, var(--high, 0px)); height: max(72svh, var(--high, 0px)); background: var(--road); }
+.scene video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.scene.cam .hills, .scene.cam .land, .scene.cam .cities, .scene.cam .lanes { display: none; }
+.picture { position: absolute; inset: 0; }
+.scene.cam .picture { bottom: calc(50% - 150px); } /* 카메라를 똑바로 들면 지평선이 화면 가운데에 온다 */
+.look.none .scene, .look.none .three-btns, .look.none .ways-box { display: none; }
+.land { position: absolute; left: 0; right: 0; bottom: -60px; height: 210px; background: #cfd6d3; border-top: 2px solid var(--line); }
+.hills { position: absolute; left: 0; right: 0; bottom: 149px; height: 40px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 40' preserveAspectRatio='none'%3E%3Cpath fill='%23c6d0cc' d='M0 40L0 10L10 9L20 15L30 22L40 26L50 23L60 18L70 16L80 19L90 22L100 24L110 24L120 26L130 32L140 37L150 37L160 35L170 26L180 20L190 20L200 21L210 21L220 18L230 17L240 19L250 23L260 23L270 18L280 11L290 8L300 12L310 19L320 25L330 26L340 28L350 32L360 36L370 37L380 31L390 24L400 20L410 23L420 28L430 30L440 27L450 24L460 22L470 22L480 20L490 14L500 7L510 6L520 11L530 20L540 26L550 26L560 25L570 25L580 28L590 29L600 27L610 23L620 23L630 28L640 35L650 37L660 34L670 27L680 21L690 20L700 18L710 14L720 10L720 40z'/%3E%3Cg fill='%23b3bfbb'%3E%3Cellipse cx='8' cy='31.5' rx='2.2' ry='7.5'/%3E%3Cellipse cx='27' cy='32.8' rx='1.8' ry='6.2'/%3E%3Cellipse cx='60' cy='29.5' rx='2.8' ry='9.5'/%3E%3Cellipse cx='72' cy='29.6' rx='2.8' ry='9.4'/%3E%3Cellipse cx='114' cy='33.3' rx='1.7' ry='5.7'/%3E%3Cellipse cx='135' cy='32.8' rx='1.8' ry='6.2'/%3E%3Cellipse cx='170' cy='30.0' rx='2.7' ry='9.0'/%3E%3Cellipse cx='206' cy='34.4' rx='1.4' ry='4.6'/%3E%3Cellipse cx='215' cy='32.3' rx='2.0' ry='6.7'/%3E%3Cellipse cx='249' cy='31.6' rx='2.2' ry='7.4'/%3E%3Cellipse cx='265' cy='34.5' rx='1.3' ry='4.5'/%3E%3Cellipse cx='293' cy='33.7' rx='1.6' ry='5.3'/%3E%3Cellipse cx='333' cy='31.7' rx='2.1' ry='7.3'/%3E%3Cellipse cx='357' cy='29.7' rx='2.7' ry='9.3'/%3E%3Cellipse cx='385' cy='30.5' rx='2.5' ry='8.5'/%3E%3Cellipse cx='410' cy='32.4' rx='2.0' ry='6.6'/%3E%3Cellipse cx='432' cy='30.4' rx='2.5' ry='8.6'/%3E%3Cellipse cx='446' cy='30.3' rx='2.6' ry='8.7'/%3E%3Cellipse cx='480' cy='31.3' rx='2.3' ry='7.7'/%3E%3Cellipse cx='493' cy='33.0' rx='1.8' ry='6.0'/%3E%3Cellipse cx='533' cy='31.4' rx='2.2' ry='7.6'/%3E%3Cellipse cx='556' cy='34.4' rx='1.4' ry='4.6'/%3E%3Cellipse cx='595' cy='33.8' rx='1.5' ry='5.2'/%3E%3Cellipse cx='620' cy='32.5' rx='1.9' ry='6.5'/%3E%3Cellipse cx='636' cy='33.7' rx='1.6' ry='5.3'/%3E%3Cellipse cx='649' cy='33.1' rx='1.7' ry='5.9'/%3E%3Cellipse cx='686' cy='33.3' rx='1.7' ry='5.7'/%3E%3Cellipse cx='715' cy='31.5' rx='2.2' ry='7.5'/%3E%3C/g%3E%3C/svg%3E") calc(var(--pan) * 1%) 100% / 600% 100% repeat-x; }
+.cities li, .ruler li, .lanes li, .gantry { position: absolute; left: calc(var(--x) * 1%); transform: translateX(-50%); white-space: nowrap; }
+.cities li { bottom: 152px; font-size: 13px; line-height: 1.2; color: var(--soft); }
+.lanes li { bottom: -60px; width: 230px; height: 209px; }
+.lanes svg { display: block; width: 100%; height: 100%; fill: var(--road); }
+.lanes .dash { fill: var(--white); }
+.ruler { position: absolute; top: 0; left: 0; right: 0; height: 30px; background: var(--ink); color: var(--white); }
+.ruler li { top: 4px; font-size: 14px; line-height: 22px; font-weight: 800; }
+.needle { position: absolute; top: 24px; left: 50%; width: 14px; height: 14px; margin-left: -7px; background: var(--warn); transform: rotate(45deg); }
+.gantry { bottom: var(--low); }
+.gantry.close { --base: 56px; }
+.gantry.mid { --base: 104px; }
+.gantry.away { --base: 146px; }
+.gantry i { position: absolute; top: 100%; left: 12%; width: 5px; height: calc(var(--low) - var(--base)); background: var(--post); }
+.gantry i + i { left: auto; right: 12%; }
+.board { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: var(--sign); color: var(--white); box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 5px var(--white); text-align: left; line-height: 1.2; }
+.gantry.on .board { box-shadow: inset 0 0 0 3px var(--sign), inset 0 0 0 6px var(--warn); }
+.board .to b { display: block; font-size: 15px; font-weight: 800; }
+.board .to small { display: block; font-size: 14px; }
+.board .num { font-size: 20px; font-weight: 800; }
+.board .num small { margin-left: 1px; font-size: 15px; }
+.mid .board { height: 54px; }
+.mid .to b { font-size: 17px; }
+.mid .num { font-size: 26px; }
+.close .board { height: 66px; }
+.close .to b { font-size: 19px; }
+.close .num { font-size: 34px; }
+.turn-to { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); padding: 4px 12px; background: var(--ink); color: var(--white); border-radius: 6px; font-size: 15px; font-weight: 800; white-space: nowrap; }
+.turn-to:empty { display: none; }
+.ways { display: flex; flex-wrap: wrap; gap: 8px; }
+.ways button { display: grid; min-height: 44px; padding: 6px 12px; border: 2px solid var(--ink); border-radius: 8px; background: none; text-align: left; line-height: 1.35; }
+.ways b { font-size: 16px; font-weight: 800; }
+.ways span { font-size: 14px; }
+.ways [aria-pressed="true"] { background: var(--ink); color: var(--white); }
 
 /* AI 답에 km 달기 */
 .pasted textarea { display: block; width: 100%; min-height: 168px; padding: 12px 14px; border: 2px solid var(--ink); border-radius: 8px; background: var(--white); color: inherit; font: inherit; font-size: 16px; line-height: 1.55; resize: vertical; }
@@ -327,59 +382,6 @@ td.over span, .pairs .over { border-bottom: 3px solid var(--warn); }
 
 .nb { white-space: nowrap; }
 
-@media (max-width: 380px) {
-  .big .place { font-size: 26px; }
-  table { font-size: 13px; }
-  thead th { font-size: 13px; }
-  th, td { padding-inline: 4px; }
-}
-@media (max-width: 359px) {
-  .far .num { font-size: 31px; }
-  .who b { font-size: 19px; }
-  .big .num { font-size: 72px; }
-}
-
-@media (min-width: 900px) {
-  h1 { font-size: 40px; line-height: 1.26; }
-  h2 { font-size: 27px; }
-  .lead { font-size: 18px; }
-  .stage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 56px; padding-top: 18px; padding-bottom: 64px; align-items: start; }
-  .stage .left { display: grid; gap: 22px; position: sticky; top: 20px; }
-  .stage.three { grid-template-rows: auto 1fr; }
-  .stage.three .left { position: static; }
-  .stage.three .right { grid-column: 2; grid-row: 1 / span 2; }
-  .stage.three .low { grid-column: 1; }
-  .sign-in { padding: 18px 24px 8px; }
-  .row { grid-template-columns: 54px minmax(0, 1fr) auto; column-gap: 16px; padding: 14px 0 13px; }
-  .shield { width: 54px; height: 38px; font-size: 21px; }
-  .who b { font-size: 25px; }
-  .far .num { font-size: 44px; }
-  .block { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 56px; padding: 56px 0; }
-  .block > .head { grid-column: 1; display: grid; gap: 12px; align-content: start; }
-  .block > .body, .block > .more { grid-column: 2; }
-  .acts { grid-column: 2 / -1; grid-template-columns: repeat(3, minmax(0, 112px)); }
-  .acts a { min-height: 40px; }
-  .trip { padding: 14px 24px; }
-  .trip b { font-size: 23px; }
-  .way { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 56px; align-items: start; padding-top: 18px; }
-  .way-head { position: sticky; top: 20px; }
-  .way-run { grid-column: 2; }
-  .car { top: 176px; }
-  .arrive { grid-column: 2; }
-  .bars { margin-right: 0; }
-  .road { margin-inline: 0; }
-  .posts-km li { font-size: 15px; }
-  .uses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .areas { columns: 2; column-gap: 40px; }
-  .areas details { break-inside: avoid; }
-  .maps { gap: 40px; }
-  .big .num { font-size: 120px; }
-  .big .place { font-size: 40px; }
-}
-@media (max-width: 899px) {
-  .stage .left { display: grid; gap: 16px; }
-  .block > .head { display: grid; gap: 8px; }
-}
 @media (prefers-reduced-motion: no-preference) {
   .far.turn, .big.turn { animation: turn 0.32s ease-out; }
   @keyframes turn { from { transform: rotateX(80deg); opacity: 0.2; } to { transform: none; opacity: 1; } }

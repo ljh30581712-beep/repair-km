@@ -1,5 +1,5 @@
 // 여러 화면에서 같이 쓰는 조각
-import { headHtml, rowHtml } from '../../src/sign.js';
+import { emptyHtml, headHtml, rowHtml } from '../../src/sign.js';
 import { pickFar, TRIP_CAR } from '../../src/way.js';
 import { kmText } from './geo.mjs';
 import { entityUrl, esc, GENRANK, jsonFor, longDate, questionUrl, shortDate } from './html.mjs';
@@ -20,7 +20,7 @@ export function productSign({ ctx, product, rows, town, area, href, example }) {
     hit: reach(town, area, row, ctx.brands), total: product.total,
     brandHref: (r) => `${href(`brand/${r.id}`)}?d=${town.code}`, entityHref: (r) => entityUrl(r.slug),
     wayHref: (r) => wayHref(href, product.id, r.id, town.code),
-  })).join('\n');
+  })).join('\n') || emptyHtml(product.name, questionUrl(product.q));
   return board({ id: 'sign', top: headHtml({ town: town.name, name: product.name, rows, example }), body });
 }
 
@@ -32,6 +32,11 @@ export function trip({ ctx, product, rows, town, area, href }) {
   if (!far || far.hit.km < 1) return '';
   return `<a id="trip" class="trip" href="${wayHref(href, product.id, far.row.id, town.code)}">${TRIP_CAR}<span><b>${esc(far.row.name)}까지 ${kmText(far.hit.km)}</b><small>1km를 1cm로 그린 길, 엄지로 가 보기</small></span></a>`;
 }
+
+// 첫 화면과 제품 화면에서 '벽 너머 보기'로 들어가는 곳. 휴대폰 안에 표지판이 선 그림을 붙인다.
+const PHONE = '<svg viewBox="0 0 40 60" width="36" height="54" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="57" rx="6" fill="#dfe5e3" stroke="#fff" stroke-width="3"/><path d="M3 38h34v17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#cfd6d3"/><path d="M19 38h2l12 20H7z" fill="#2b302f"/><path d="M9 27v13M31 27v13" stroke="#84928d" stroke-width="2.4"/><rect x="6" y="13" width="28" height="15" rx="2.5" fill="#0b6a4a"/><rect x="7.8" y="14.8" width="24.4" height="11.4" rx="1.4" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M11 20.5h9M23 20.5h6" stroke="#fff" stroke-width="2.6"/></svg>';
+export const lookHref = (href, p, d) => `${href('look')}?p=${p}&d=${d}`;
+export const peek = ({ product, rows, town, href }) => `<a id="peek" class="peek" href="${lookHref(href, product.id, town.code)}"${rows.some((r) => r.state === 'km') ? '' : ' hidden'}>${PHONE}<span><b>벽 너머 보기</b><small>휴대폰을 돌리면 그쪽에 표지판이 뜹니다</small></span></a>`;
 
 // 브라우저가 다른 동네로 바꿔 그릴 때 쓰는 자료
 export const rowData = (product, rows) => ({ name: product.name, total: product.total, rows: rows.map((r) => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== undefined && v !== false && v !== ''))) });
@@ -65,7 +70,7 @@ export const productOptions = (ctx, chosen) => ctx.groups.map((g) => `<optgroup 
 export const productPick = (ctx, chosen) => `<div class="pick"><label for="product">제품</label><select id="product" data-product>${productOptions(ctx, chosen)}</select></div>`;
 
 export const finder = ({ goto = '', id = 'town-input', label = '우리 동네', before = '', button = '거리 재기' }) => `<form class="find" ${goto ? `data-goto="${goto}"` : ''} role="search">
-${before}<div class="town"><label for="${id}">${label}</label>
+${before}<div class="town"><div class="label"><label for="${id}">${label}</label><button type="button" class="here">지금 있는 곳으로</button></div>
 <div class="field"><input id="${id}" type="text" autocomplete="off" enterkeyhint="search" placeholder="예: 홍성읍, 판교동" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="${id}-list"><button type="submit">${button}</button></div>
 <ul class="hits" id="${id}-list" role="listbox" aria-label="동네 이름" hidden></ul>
 <div class="state" role="status" hidden></div></div>
