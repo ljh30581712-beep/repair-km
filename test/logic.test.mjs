@@ -191,6 +191,7 @@ test('A/S 말만 있는 답과 맡길 곳까지 알려 준 답을 나눈다', ()
   assert.deepEqual(say('BASIC 모델은 1,590,000원입니다.'), [false, false]);
   assert.deepEqual(say('LG 퓨리케어 AS186HWWA나 코드제로 AS520, 대림바스 DDS-S100AS를 추천합니다.'), [false, false], '모델 번호는 세지 않는다');
   assert.deepEqual(say('27년형 3년AS 블랙박스입니다.'), [true, false]);
+  assert.deepEqual(say('오래 써도 정수리가 아프지 않습니다.'), [false, false], '정수리는 수리가 아니다');
   assert.deepEqual(say(null), [false, false]);
 });
 
@@ -203,6 +204,7 @@ test('AI 답에서 꾸밈만 걷어 내고 글자와 숫자는 그대로 둔다'
   assert.deepEqual(one('[EV3](https://ko.example.org/EV3_(자동차))가 좋습니다.'), ['EV3가 좋습니다.']);
   assert.deepEqual(one('[[5년 무상 AS] 세라젬 M8](https://shop.example.com/a?b=c)'), ['[5년 무상 AS] 세라젬 M8']);
   assert.deepEqual(one('[[설치비 포함](https://a.example/1) 27년형 3년AS 블랙박스](https://a.example/2)'), ['설치비 포함 27년형 3년AS 블랙박스']);
+  assert.deepEqual(one('- : 203L 모델이고 4만 원대 \\~ 6만 원대입니다.'), ['203L 모델이고 4만 원대 ~ 6만 원대입니다.']);
 });
 
 test('문장을 자를 때 낱말 가운데를 자르지 않는다', () => {
