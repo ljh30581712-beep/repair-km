@@ -61,7 +61,7 @@ ${before}<div class="town"><label for="${id}">${label}</label>
 </form>`;
 
 export const askCard = (questions, town, phone) => `<div class="ask"><h2>사기 전에 판매자에게 물어볼 말</h2>
-<ul id="ask-list">${questions.map((q) => `<li><span>${esc(q).replace('{town}', `<span data-town-name>${esc(town)}</span>`)}</span></li>`).join('')}</ul>
+<ul id="ask-list">${questions.map((q) => `<li><span>${esc(q).replace('{town}', `<span data-town-full>${esc(town)}</span>`)}</span></li>`).join('')}</ul>
 <div class="btns"><button type="button" class="btn main" data-copy="#ask-list">복사하기</button>${phone ? `<a class="btn" href="tel:${phone}">${phone} 전화하기</a>` : ''}</div>
 <p class="said" role="status"></p></div>`;
 

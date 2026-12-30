@@ -45,6 +45,7 @@ function setTown(t, { url = true } = {}) {
   remember(t);
   if (url) history.replaceState(null, '', `?d=${t.code}`);
   $$('[data-town-name]').forEach((el) => { el.textContent = t.name; });
+  $$('[data-town-full]').forEach((el) => { el.textContent = `${t.area} ${t.name}`; }); // 판매자에게 보낼 말. 같은 이름의 동네가 많다
   $$('a[data-keep]').forEach((a) => { a.href = `${a.href.split('?')[0].split('#')[0]}?d=${t.code}`; });
   document.dispatchEvent(new CustomEvent('town', { detail: t }));
 }
