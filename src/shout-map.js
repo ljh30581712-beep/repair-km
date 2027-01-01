@@ -83,7 +83,7 @@ export function drawMap(pen, m) {
     face(15);
     const seen = inside(x, y, 6);
     if (p.d * s < 34) continue;
-    const arrow = seen ? 0 : 15; // 화면 밖이면 그쪽을 가리키는 세모를 앞에 단다
+    const arrow = seen ? 0 : 19; // 화면 밖이면 그쪽을 가리키는 화살표를 앞에 단다
     const w = arrow + pen.measureText(name).width + pen.measureText(km).width + 30;
     const h = seen ? 32 : 28;
     const k = Math.min((cx - 10) / Math.abs(p.x || 1e-6), (cy - 10) / Math.abs(p.y || 1e-6));
@@ -98,6 +98,7 @@ export function drawMap(pen, m) {
     if (!spot) continue;
     const [left, top] = spot;
     taken.push([left - 3, top - 3, w + 6, h + 6]);
+    if (seen && answered) taken.push([left + w - 24, top - 22, 44, 24]); // "네!" 말풍선 자리
     if (seen) {
       pen.strokeStyle = COLOR.name; pen.lineWidth = 2.5; pen.beginPath(); pen.moveTo(x, y); pen.lineTo(Math.max(left + 6, Math.min(left + w - 6, x)), Math.max(top, Math.min(top + h, y))); pen.stroke();
       pen.fillStyle = COLOR.sign; box(left, top, w, h, 6); pen.fill();
@@ -105,8 +106,8 @@ export function drawMap(pen, m) {
     } else {
       pen.fillStyle = COLOR.sea; box(left, top, w, h, 6); pen.fill();
       pen.strokeStyle = COLOR.off; pen.lineWidth = 1.5; pen.stroke();
-      pen.save(); pen.translate(left + 16, top + h / 2); pen.rotate(Math.atan2(p.y, p.x));
-      pen.fillStyle = COLOR.on; pen.beginPath(); pen.moveTo(7, 0); pen.lineTo(-5, 6); pen.lineTo(-5, -6); pen.fill(); pen.restore();
+      pen.save(); pen.translate(left + 17, top + h / 2); pen.rotate(Math.atan2(p.y, p.x));
+      pen.fillStyle = COLOR.on; pen.beginPath(); pen.moveTo(9, 0); pen.lineTo(-7, 6); pen.lineTo(-3.5, 0); pen.lineTo(-7, -6); pen.fill(); pen.restore();
     }
     pen.fillStyle = COLOR.white;
     pen.textAlign = 'left'; pen.fillText(name, left + arrow + 11, top + h / 2 + 1);

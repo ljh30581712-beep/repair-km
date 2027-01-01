@@ -6,7 +6,7 @@
 
 | 주소 | 제목 | 설명 | 공유 그림 |
 | --- | --- | --- | --- |
-| [/](https://ljh30581712-beep.github.io/repair-km/) | AI가 추천한 제품, 고장 나면 고치는 곳까지 몇 km? | 냉장고, 노트북, 휴대폰, 자동차까지 45가지. 제품과 동네를 고르면 AI가 추천한 브랜드마다 제일 가까운 고치는 곳까지 몇 km인지 재고, 휴대폰을 돌리면 벽 너머 그쪽에 표지판을 세웁니다. | [home.png](https://ljh30581712-beep.github.io/repair-km/og/home.png) |
+| [/](https://ljh30581712-beep.github.io/repair-km/) | AI가 추천한 제품, 고장 나면 고치는 곳까지 몇 km? | 휴대폰에 대고 “고장 났어요!” 외치면 그 소리가 AI가 추천한 브랜드의 고치는 곳까지 진짜 빠르기로 날아갑니다. 강릉에서 로봇청소기가 고장 나면 로보락은 7분 41초 뒤에 듣습니다. 제품 45가지와 우리 동네를 고르면 몇 km인지도 나옵니다. | [home.png](https://ljh30581712-beep.github.io/repair-km/og/home.png) |
 | [/ai-answers/](https://ljh30581712-beep.github.io/repair-km/ai-answers/) | AI 답 1,080개를 봤더니, 고칠 곳을 말한 답은 3개 | 제품 45가지를 AI 6곳에 물은 최근 4주 답에서 고장 난 뒤의 이야기를 찾았습니다. A/S라는 말이 나온 답은 251개, 맡길 곳까지 말한 답은 3개입니다. | [ai-answers.png](https://ljh30581712-beep.github.io/repair-km/og/ai-answers.png) |
 | [/far/](https://ljh30581712-beep.github.io/repair-km/far/) | 고치러 제일 멀리 가야 하는 브랜드는? 보스 180곳, 에브리봇 180곳, 파인뷰 108곳 | 브랜드 26개의 고치는 곳까지 전국 시·군·구 256곳에서 쟀습니다. 50km 넘게 가야 하는 시·군·구 수와 제일 먼 동네를 비교합니다. | [far.png](https://ljh30581712-beep.github.io/repair-km/og/far.png) |
 | [/way/](https://ljh30581712-beep.github.io/repair-km/way/) | 엄지로 가 보는 157km: 강릉에서 로보락 고치러 가는 길 | 1km를 1cm로 그린 길을 화면에서 밀면서 고치는 곳까지 가 봅니다. 강릉에서 로봇청소기를 고치려면 삼성은 2cm, 로보락은 157cm를 밀어야 합니다. 우리 동네로도 바꿀 수 있습니다. | [way.png](https://ljh30581712-beep.github.io/repair-km/og/way.png) |
