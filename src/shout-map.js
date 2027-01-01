@@ -6,7 +6,7 @@ import { kmText } from './sign.js';
 const COLOR = { sea: '#16201d', land: '#2b302f', off: '#6a7672', on: '#f2b705', white: '#fff', sign: '#0b6a4a', me: '#1c4f9c', name: '#b3bfbb' };
 const STEPS = [1200, 600, 300, 180, 120, 60, 30, 20, 10, 5, 3, 2, 1]; // 외치기 전에 그려 두는 동그라미(초)
 
-// m: { W, H, s: 1km가 몇 px인지, clock: 외친 뒤 몇 초, state, force: 외친 크기, loud: 지금 들리는 크기, shore, dots, areas, cities, posts }
+// m: { W, H, s: 1km가 몇 px인지, clock: 외친 뒤 몇 초, state, force: 외친 크기, loud: 지금 들리는 크기, shore, dots, areas, cities, posts, used: 지도 위에 얹은 글자의 자리 }
 export function drawMap(pen, m) {
   const { W, H, s, state } = m;
   const cx = W / 2;
@@ -18,7 +18,7 @@ export function drawMap(pen, m) {
   const ring = (q, width, alpha) => { if (q <= 0) return; pen.globalAlpha = alpha; pen.lineWidth = width; pen.beginPath(); pen.arc(cx, cy, q, 0, 7); pen.stroke(); pen.globalAlpha = 1; };
   const box = (x, y, w, h, round) => { pen.beginPath(); if (pen.roundRect) pen.roundRect(x, y, w, h, round); else pen.rect(x, y, w, h); };
   // 글자끼리 겹치지 않게 이미 쓴 자리를 적어 둔다.
-  const taken = [[cx - 20, cy - 20, 40, 40]];
+  const taken = [[cx - 20, cy - 20, 40, 40], ...(m.used ?? [])];
   const free = (x, y, w, h) => x >= 4 && y >= 4 && x + w <= W - 4 && y + h <= H - 4 && !taken.some(([a, b, c, d]) => x < a + c && a < x + w && y < b + d && b < y + h);
   const word = (text, x, y, color) => { pen.lineJoin = 'round'; pen.lineWidth = 4; pen.strokeStyle = COLOR.sea; pen.strokeText(text, x, y); pen.fillStyle = color; pen.fillText(text, x, y); };
   pen.textBaseline = 'middle';

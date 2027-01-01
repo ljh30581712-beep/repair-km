@@ -76,7 +76,7 @@ test('자바스크립트 없이도 그림에 표지판과 거리, 할 일이 들
   for (const x of posts) assert.ok(html.includes(x.rows[0].name), x.rows[0].name);
   const say = aimHtml(posts[0], { product: p, wayHref: () => '#', entityHref: () => 'https://www.genrank.com/ko-kr/e/x' });
   assert.match(say, /map\.kakao\.com/);
-  assert.match(say, /GenRank\.com [^<]+ 제품 페이지: 답 \d+개 중 \d+개/);
+  assert.match(say, /GenRank\.com [^<]+: 답 \d+개 중 \d+개/);
   assert.ok(!cities(repTown).some((c) => c.name === '강릉'), '지금 있는 도시는 적지 않는다');
 });
 

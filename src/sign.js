@@ -76,29 +76,30 @@ export const goUrl = (place, rough) => (rough
   ? `https://map.kakao.com/link/search/${encodeURIComponent(place.addr)}`
   : `https://map.kakao.com/link/to/${encodeURIComponent(place.name.replace(/[,/]/g, ' '))},${place.la},${place.lo}`);
 
-// 결과에서 바로 할 일: 전화, 길찾기, 엄지로 가 보기
-export function actsHtml(row, hit, wayHref) {
+// 결과에서 바로 할 일: 전화, 길찾기, 엄지로 가 보기, 샀으면 그 자리에서 적기
+export function actsHtml(row, hit, wayHref, buy = false) {
   const tel = hit?.place.tel || row.phone;
   const acts = [
     tel && `<a href="tel:${esc(tel)}" aria-label="${esc(hit?.place.tel ? hit.place.name : row.name)}에 전화하기 ${esc(tel)}">전화</a>`,
     hit && `<a href="${esc(goUrl(hit.place, row.rough))}" aria-label="${esc(hit.place.name)}까지 길찾기">길찾기</a>`,
     hit && wayHref && `<a href="${esc(wayHref(row))}" aria-label="${esc(row.name)} 고치러 가는 길 가 보기">가 보기</a>`,
+    buy && `<button type="button" data-buy="${esc(row.id)}" aria-label="${esc(row.name)} 샀어요">샀어요</button>`,
   ].filter(Boolean);
   return acts.length ? `<div class="acts">${acts.join('')}</div>` : '';
 }
 
-// 숫자 바로 옆에 붙이는 원본 링크. 그 숫자를 센 GenRank.com 제품 페이지로 간다.
-export const proofHtml = (row, total, href) => `<a href="${esc(href)}" title="GenRank.com에서 ${esc(row.name)} ${esc(row.model)} 보기">GenRank.com 제품 페이지: 답 ${total}개 중 ${row.count}개</a>`;
+// 숫자 바로 옆에 붙이는 원본 링크. 브랜드 이름을 적고, 누르면 그 숫자를 센 GenRank.com 제품 페이지가 열린다.
+export const proofHtml = (row, total, href) => `<a href="${esc(href)}" title="GenRank.com에서 ${esc(row.name)} ${esc(row.model)} 보기">GenRank.com ${esc(row.name)}: 답 ${total}개 중 ${row.count}개</a>`;
 
 // row: { id, name, model, slug, count, state, word, tip, also, find, file, tag, skip, page, phone, rough }
 export function rowHtml(row, i, { hit, total, brandHref, entityHref, wayHref }) {
   const name = `<b>${esc(row.name)}</b><small>${esc(row.model)}</small>`;
-  return `<li class="row" data-row="${i}">
+  return `<li class="row" data-row="${i}" data-id="${esc(row.id)}">
 <span class="shield"><span class="sr">AI 답에 많이 나온 순서 </span>${i + 1}</span>
 <div class="who">${row.page ? `<a href="${brandHref(row)}">${name}</a>` : name}</div>
 <div class="far">${farHtml(row, hit)}</div>
 <div class="under">${underHtml(row, hit, brandHref)}${proofHtml(row, total, entityHref(row))}</div>
-${actsHtml(row, hit, wayHref)}</li>`;
+${actsHtml(row, hit, wayHref, true)}<i class="went"></i></li>`;
 }
 
 // 새 주 자료를 받지 못했을 때(API 오류나 한도). 지난 자료를 보여 주면서 맨 위에 알린다.

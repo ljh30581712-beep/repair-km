@@ -16,8 +16,8 @@ h2 { font-size: 27px; }
 .block { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); column-gap: 56px; padding: 56px 0; }
 .block > .head { grid-column: 1; display: grid; gap: 12px; align-content: start; }
 .block > .body, .block > .more { grid-column: 2; }
-.acts { grid-column: 2 / -1; grid-template-columns: repeat(3, minmax(0, 112px)); }
-.acts a { min-height: 40px; }
+.acts { grid-column: 2 / -1; grid-template-columns: repeat(4, minmax(0, 104px)); }
+.acts a, .acts button { min-height: 40px; }
 .trip { padding: 14px 24px; }
 .trip b { font-size: 23px; }
 .way { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 56px; align-items: start; padding-top: 18px; }
@@ -46,4 +46,6 @@ h2 { font-size: 27px; }
 .shout .arrive { grid-column: 1; }
 .shout .hear-list { grid-column: 2; }
 .air { height: 540px; border-radius: 8px; }
+.horn .air { height: 360px; }
+.horn #sec .num { font-size: 42px; }
 #sec .num { font-size: 60px; }

@@ -1,7 +1,8 @@
 // 내 제품. 산 제품을 이 기기에 적어 두고, 보증이 며칠 남았는지와 고치는 곳을 보여 준다.
+// 표지판의 '샀어요'를 누르면 쪽을 옮기지 않고 그 자리에서 적고, 달력 알림까지 넣는다.
 import { $, $$, keep, load, loadPlaces, make, now, pageOf, params, retry, ROOT, INDEX, wayOf } from './base.js';
 import { esc, goUrl, kmText, nearest, usable } from './sign.js';
-import { before, calendar, daysLeft, endOf, thingHtml } from './things.js';
+import { before, calendar, daysLeft, endOf, leftText, thingHtml } from './things.js';
 
 // 오늘 날짜(휴대폰 시계 기준)
 const today = () => { const d = new Date(); return [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((n) => String(n).padStart(2, '0')).join('-'); };
@@ -56,9 +57,9 @@ function toCalendar(x) {
 const acts = (x, full) => [
   x.tel && `<a class="btn main" href="tel:${esc(x.tel)}">전화</a>`,
   x.hit && `<a class="btn" href="${esc(goUrl(x.hit.place, x.row.rough))}">길찾기</a>`,
-  x.hit && `<a class="btn" href="${esc(wayOf(x.t.p, x.t.b, x.town.code))}">가 보기</a>`,
+  full && x.hit && `<a class="btn" href="${esc(wayOf(x.t.p, x.t.b, x.town.code))}">가 보기</a>`,
   !x.hit && x.page && `<a class="btn" href="${esc(pageOf(`brand/${x.t.b}`, x.town?.code))}">맡기는 방법</a>`,
-  full && x.end && x.left >= 0 && '<button type="button" class="btn" data-act="cal">달력에 넣기</button>',
+  x.end && x.left >= 0 && '<button type="button" class="btn" data-act="cal">달력에 넣기</button>',
   full && '<button type="button" class="btn" data-act="del">지우기</button>',
 ].filter(Boolean).join('');
 
@@ -85,7 +86,7 @@ async function draw() {
     const some = make('ul', { className: 'things' });
     fill(some, got.slice(0, 2), false);
     top.replaceChildren(make('h2', { textContent: `내 제품 ${list.length}개` }), some,
-      make('p', {}, make('a', { href: `${ROOT}mine/${INDEX}`, textContent: list.length > 2 ? '전부 보기, 달력에 넣기' : '달력에 넣기, 더 적기, 지우기' })));
+      make('p', {}, make('a', { href: `${ROOT}mine/${INDEX}`, textContent: list.length > 2 ? '전부 보기' : '더 적기, 지우기' })));
   }
   if (ul) {
     $('#mine-title').textContent = list.length ? `적어 둔 제품 ${list.length}개` : '이렇게 나옵니다';
@@ -97,6 +98,47 @@ const safeDraw = () => draw().catch(() => {
   if (!at || $('.trouble')) return;
   at.before(retry('고치는 곳 자료를 받지 못했습니다. 적어 둔 제품은 그대로 있습니다.', () => { $('.trouble')?.remove(); safeDraw(); }));
 });
+
+/* 표지판의 '샀어요' */
+const sign = $('#sign');
+const which = () => $('[data-product]')?.value;
+const bought = (b) => things().find((t) => t.p === which() && t.b === b);
+function mark() {
+  $$('[data-buy]', sign).forEach((b) => { const has = Boolean(bought(b.dataset.buy)); b.textContent = has ? '적어 둠' : '샀어요'; b.classList.toggle('has', has); });
+}
+function openNote(b) {
+  const li = b.closest('li');
+  const t = bought(b.dataset.buy);
+  const box = make('div', { className: 'note' });
+  const say = make('p');
+  say.setAttribute('role', 'status');
+  const tell = (x) => { const end = endOf(x.on, x.months); say.innerHTML = `<b>보증 ${leftText(daysLeft(end, today()))}</b> 다음에 열면 맨 위에 나옵니다.`; };
+  const on = make('input', { type: 'date', value: t.on, max: today(), required: true });
+  on.addEventListener('change', () => { if (!on.value) return; write(things().map((x) => (x.id === t.id ? { ...x, on: on.value } : x))); tell({ ...t, on: on.value }); });
+  const cal = make('button', { type: 'button', textContent: '달력에 알림 넣기' });
+  cal.addEventListener('click', async () => { try { const [x] = await look(things().filter((y) => y.id === t.id)); toCalendar(x); } catch { say.textContent = '고치는 곳 자료를 받지 못했습니다. 다시 눌러 주세요.'; } });
+  const del = make('button', { type: 'button', textContent: '지우기' });
+  del.addEventListener('click', () => { write(things().filter((x) => x.id !== t.id)); box.remove(); mark(); b.focus(); if (top && !top.hidden) safeDraw(); });
+  tell(t);
+  box.append(say, make('label', {}, '산 날', on), cal, del);
+  li.append(box);
+}
+if (sign) {
+  sign.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-buy]');
+    if (!b) return;
+    const li = b.closest('li');
+    if ($('.note', li)) { $('.note', li).remove(); return; }
+    if (!bought(b.dataset.buy)) {
+      const ok = write([...things(), { id: `t${Date.now()}`, p: which(), b: b.dataset.buy, on: today(), months: 12 }]);
+      if (!ok) { li.append(make('p', { className: 'note', textContent: '이 브라우저에서는 저장할 수 없습니다. 이 화면을 즐겨찾기에 넣어 두세요.' })); return; }
+      mark();
+    }
+    openNote(b);
+  });
+  document.addEventListener('sign', mark);
+  mark();
+}
 
 /* 저장하기 */
 const form = $('#save-mine');

@@ -126,7 +126,7 @@ test('표지판 줄마다 GenRank.com 원본, 전화, 길찾기, 가 보기가 �
 test('숫자 바로 옆 링크에 그 숫자를 센 GenRank.com 제품 페이지가 적혀 있다', opts, () => {
   for (const p of data.products) {
     const html = page(`${p.id}/index.html`);
-    for (const r of rows(p)) assert.ok(html.includes(`<a href="https://www.genrank.com/ko-kr/e/${encodeURIComponent(r.slug)}" title="GenRank.com에서 ${esc(r.name)} ${esc(r.model)} 보기">GenRank.com 제품 페이지: 답 ${p.total}개 중 ${r.count}개</a>`), `${p.id} ${r.name}`);
+    for (const r of rows(p)) assert.ok(html.includes(`<a href="https://www.genrank.com/ko-kr/e/${encodeURIComponent(r.slug)}" title="GenRank.com에서 ${esc(r.name)} ${esc(r.model)} 보기">GenRank.com ${esc(r.name)}: 답 ${p.total}개 중 ${r.count}개</a>`), `${p.id} ${r.name}`);
   }
 });
 
@@ -143,6 +143,17 @@ test('첫 HTML에 외친 소리가 닿는 시간이 들어 있다', opts, () => 
   }
   const goal = goalOf(list);
   for (const f of ['shout/index.html', 'index.html']) assert.ok(plain(page(f)).includes(`${josa(goal.row.name, '은/는')} ${timeText(goal.sec)} 뒤에`), f);
+});
+
+test('첫 화면은 아무것도 고르지 않아도 외칠 수 있고, 이번 주 소식과 산 제품 적기가 같이 있다', opts, () => {
+  const html = page('index.html');
+  const at = (s) => { const i = html.indexOf(s); assert.ok(i > 0, s); return i; };
+  // 소식, 제목, 지도, 외치기가 제품 고르기보다 먼저 나온다
+  const order = ['id="news"', '<h1>', 'id="air"', 'id="go-shout"', 'id="product"', 'id="sign"'].map(at);
+  assert.deepEqual(order, [...order].sort((a, b) => a - b));
+  assert.match(plain(html.match(/<a id="news"[\s\S]*?<\/a>/)[0]), /이번 주 바뀜 .+ AI 답 \d+개 → \d+개/);
+  const list = html.match(/<li class="row" data-row[\s\S]*?<\/li>/g);
+  for (const li of list) assert.match(li, /<button type="button" data-buy="[\w-]+"[^>]*>샀어요<\/button>/);
 });
 
 test('쪽마다 첫 HTML 안에 색과 휴대폰 배치가 그대로 들어 있다', opts, () => {

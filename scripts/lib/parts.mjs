@@ -1,6 +1,6 @@
 // 여러 화면에서 같이 쓰는 조각
-import { goalOf, MEGAPHONE, timeText, yellText } from '../../src/shout.js';
-import { distance, emptyHtml, headHtml, rowHtml } from '../../src/sign.js';
+import { goalOf, MEGAPHONE, timeHtml, timeText, yellText } from '../../src/shout.js';
+import { distance, emptyHtml, headHtml, josa, rowHtml } from '../../src/sign.js';
 import { pickFar, TRIP_CAR } from '../../src/way.js';
 import { kmText } from './geo.mjs';
 import { entityUrl, esc, GENRANK, jsonFor, longDate, questionUrl, shortDate } from './html.mjs';
@@ -38,11 +38,12 @@ export function trip({ ctx, product, rows, town, area, href }) {
 const PHONE = '<svg viewBox="0 0 40 60" width="30" height="45" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="57" rx="6" fill="#dfe5e3" stroke="#fff" stroke-width="3"/><path d="M3 38h34v17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#cfd6d3"/><path d="M19 38h2l12 20H7z" fill="#2b302f"/><path d="M9 27v13M31 27v13" stroke="#84928d" stroke-width="2.4"/><rect x="6" y="13" width="28" height="15" rx="2.5" fill="#0b6a4a"/><rect x="7.8" y="14.8" width="24.4" height="11.4" rx="1.4" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M11 20.5h9M23 20.5h6" stroke="#fff" stroke-width="2.6"/></svg>';
 export const lookHref = (href, p, d) => `${href('look')}?p=${p}&d=${d}`;
 export const shoutHref = (href, p, d) => `${href('shout')}?p=${p}&d=${d}`;
+export const peek = ({ product, town, href }) => `<a id="peek" class="door" href="${lookHref(href, product.id, town.code)}">${PHONE}<span><b>벽 너머 보기</b><small>휴대폰을 돌리면 그쪽에 표지판</small></span></a>`;
 export function doors({ ctx, product, rows, town, area, href }) {
   const far = goalOf(rows.filter((r) => r.state === 'km').map((row) => ({ row, hit: reach(town, area, row, ctx.brands) })));
   return `<div id="doors" class="doors"${far ? '' : ' hidden'}>
 <a id="yell" class="door yell" href="${shoutHref(href, product.id, town.code)}">${MEGAPHONE}<span><b>외쳐 보기</b><small>${far ? esc(yellText(far)) : ''}</small></span></a>
-<a id="peek" class="door" href="${lookHref(href, product.id, town.code)}">${PHONE}<span><b>벽 너머 보기</b><small>휴대폰을 돌리면 그쪽에 표지판</small></span></a>
+${peek({ product, town, href })}
 </div>`;
 }
 
@@ -83,6 +84,24 @@ ${before}<div class="town"><div class="label"><label for="${id}">${label}</label
 <ul class="hits" id="${id}-list" role="listbox" aria-label="동네 이름" hidden></ul>
 <div class="state" role="status" hidden></div></div>
 </form>`;
+
+// 첫 화면: 제품과 동네를 한 줄에 놓는다. 고르면 쪽을 옮기지 않고 위의 지도와 아래 표지판이 그 자리에서 바뀐다.
+export const picks = (ctx, chosen) => `<form class="find picks" data-goto="self" role="search">
+${productPick(ctx, chosen)}
+<div class="town"><div class="label"><label for="town-input">우리 동네</label><button type="button" class="here">지금 여기로</button></div>
+<div class="field"><input id="town-input" type="text" autocomplete="off" enterkeyhint="search" placeholder="예: 홍성읍" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="town-input-list"><button type="submit">재기</button></div></div>
+<ul class="hits" id="town-input-list" role="listbox" aria-label="동네 이름" hidden></ul>
+<div class="state" role="status" hidden></div>
+</form>`;
+
+// 첫 화면 맨 위의 소리 지도. 아무것도 고르지 않아도 예시 동네에서 외칠 수 있다. 자바스크립트가 지도를 그리기 전에는 다 날아간 그림을 보여 준다.
+export const horn = ({ goal, picture, start }) => `<div id="shout" class="horn" data-start='${jsonFor(start)}'>
+<div class="air" id="air"><div class="poster">${picture}</div><div class="map"><canvas role="img" aria-label="외친 소리가 동그랗게 퍼지며 읍·면·동 불을 켜고 고치는 곳까지 가는 지도"></canvas></div>
+<div class="read"><p id="sec">${timeHtml(goal.sec)}</p><p id="pass">${esc(josa(goal.row.name, '이/가'))} 들었습니다</p></div>
+<p class="hush" id="hush" hidden></p><p class="prompt" id="prompt" hidden><b>“고장 났어요!”</b>휴대폰에 대고 크게 외치세요</p><p class="said" id="shout-said" role="status"></p></div>
+<div class="shout-btns"><button type="button" class="btn" id="go-shout"><b>외치기</b><small>“고장 났어요!”</small></button><button type="button" class="btn" id="go-quiet">조용히 보내기</button><button type="button" class="btn" id="go-fast" hidden>빨리 보내기</button></div>
+</div>`;
+export const hornNote = ({ town, goal, product, href }) => `<p class="small"><span id="horn-say">${esc(town.name)}에서 외치면 ${esc(josa(goal.row.name, '은/는'))} ${timeText(goal.sec)} 뒤에 듣습니다.</span> 마이크는 소리 크기만 재고 바로 끕니다. <a id="yell" href="${shoutHref(href, product.id, town.code)}">크게 보기</a></p>`;
 
 export const askCard = (questions, town, phone) => `<div class="ask"><h2>사기 전에 판매자에게 물어볼 말</h2>
 <ul id="ask-list">${questions.map((q) => `<li><span>${esc(q).replace('{town}', `<span data-town-full>${esc(town)}</span>`)}</span></li>`).join('')}</ul>

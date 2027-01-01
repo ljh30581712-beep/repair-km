@@ -34,12 +34,12 @@ test('글자와 바탕의 밝기 차이가 4.5 : 1보다 크다', () => {
   }
 });
 
-test('README에 적은 휴대폰 배치와 색은 진짜 파일에 있는 줄이다', () => {
+test('README에 적은 휴대폰과 넓은 화면 배치는 진짜 파일에 있는 줄이다', () => {
   const [, block] = read('README.md').match(/```css\n([\s\S]*?)```/);
-  const lines = read('src/phone.css').split('\n');
+  let lines = [];
   for (const line of block.trim().split('\n')) {
-    if (line.startsWith(':root')) for (const [, name, value] of line.matchAll(/--([\w-]+): (#[0-9a-f]+);/g)) assert.equal(color(name), value, name);
-    else assert.ok(lines.includes(line), line);
+    const file = line.match(/^\/\* (src\/[a-z]+\.css)/)?.[1]; // 파일 이름을 적은 줄부터는 그 파일의 줄이다
+    if (file) lines = read(file).split('\n'); else assert.ok(lines.includes(line), line);
   }
 });
 

@@ -1,4 +1,4 @@
-// README에 넣는 움직이는 그림 세 장을 만든다. docs/shout.gif(외쳐 보기), docs/look.gif(벽 너머 보기), docs/ride.gif(엄지로 가 보기). ffmpeg가 있어야 한다.
+// README에 넣는 움직이는 그림 세 장을 만든다. docs/shout.gif(첫 화면에서 외치기), docs/look.gif(벽 너머 보기), docs/ride.gif(엄지로 가 보기). ffmpeg가 있어야 한다.
 // 하나만 만들 때: node scripts/gifs.mjs shout
 import { execFileSync } from 'node:child_process';
 import { mkdtemp, rm } from 'node:fs/promises';
@@ -31,16 +31,17 @@ async function film(name, path, height, play, before) {
   console.log(`${n}장으로 docs/${name}.gif를 만들었습니다.`);
 }
 
-// 강릉에서 "고장 났어요!" 하고 외친다. 마이크와 시계를 흉내 내서 한 장씩 정해진 만큼만 시간이 가게 한다.
-await film('shout', 'shout/', 740, async (page, shot) => {
+// 첫 화면. 저절로 한 번 날아간 뒤, 강릉에서 "고장 났어요!" 하고 외친다. 마이크와 시계를 흉내 내서 한 장씩 정해진 만큼만 시간이 가게 한다.
+await film('shout', '', 720, async (page, shot) => {
   const go = (ms) => page.evaluate((n) => window.tick(n), ms);
   for (let i = 0; i < 40; i += 1) { await go(50); await new Promise((r) => setTimeout(r, 25)); }
-  await shot(FPS);
+  for (let i = 0; i < 5.5 * FPS; i += 1) { await go(500 / FPS); await go(500 / FPS); await shot(); }
+  await shot(FPS * 0.8);
   await page.click('#go-shout');
   for (let i = 0; i < 20; i += 1) { await go(40); await new Promise((r) => setTimeout(r, 10)); }
   for (let i = 0; i < FPS; i += 1) { await go(1000 / FPS); await shot(); }
   await page.evaluate(() => { window.yelling = true; });
-  for (let i = 0; i < 14.4 * FPS; i += 1) { await go(500 / FPS); await go(500 / FPS); await shot(); }
+  for (let i = 0; i < 7 * FPS; i += 1) { await go(500 / FPS); await go(500 / FPS); await shot(); }
   await page.click('#go-fast');
   for (let i = 0; i < 8.3 * FPS; i += 1) { await go(500 / FPS); await go(500 / FPS); await shot(); }
   await shot(FPS * 1.6);

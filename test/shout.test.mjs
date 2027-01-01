@@ -48,7 +48,7 @@ test('줄마다 AI 답 개수와 GenRank.com 제품 페이지, 전화, 길찾기
   const { list, rows: all } = shoutFrom('강원 강릉시', 'robot-vacuum');
   for (const x of list) {
     const html = hearRowHtml(x, { total: 24, brandHref: () => '#', entityHref: (r) => `https://www.genrank.com/ko-kr/e/${r.slug}`, wayHref: () => '#' });
-    assert.ok(html.includes(`GenRank.com 제품 페이지: 답 24개 중 ${x.row.count}개</a>`), x.row.name);
+    assert.ok(html.includes(`GenRank.com ${x.row.name}: 답 24개 중 ${x.row.count}개</a>`), x.row.name);
     assert.match(html, /href="https:\/\/www\.genrank\.com\/ko-kr\/e\//);
     assert.match(html, /map\.kakao\.com/);
   }

@@ -136,8 +136,17 @@ h3 { font-size: 17px; line-height: 1.4; font-weight: 800; }
 .under a { position: relative; z-index: 1; padding: 4px 0; margin: -4px 0; }
 /* 결과에서 바로 할 일: 전화, 길찾기, 가 보기 */
 .acts { display: grid; gap: 8px; margin-top: 9px; }
-.acts a { position: relative; z-index: 1; display: grid; place-items: center; border: 2px solid var(--sign-line); border-radius: 8px; font-size: 15px; font-weight: 800; text-decoration: none; }
-.acts a:hover { border-color: var(--white); }
+.acts a, .acts button { position: relative; z-index: 1; display: grid; place-items: center; padding: 0; border: 2px solid var(--sign-line); border-radius: 8px; background: none; color: inherit; font-size: 15px; font-weight: 800; text-decoration: none; }
+.acts a:hover, .acts button:hover { border-color: var(--white); }
+.acts .has { background: var(--white); border-color: var(--white); color: var(--sign); }
+/* '샀어요'를 누르면 그 줄 안에서 펴지는 칸 */
+.note { position: relative; z-index: 1; grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 12px; background: var(--white); color: var(--ink); border-radius: 8px; font-size: 14px; }
+.note p { grid-column: 1 / -1; line-height: 1.45; }
+.note p b { display: block; font-size: 18px; }
+.note label { grid-column: 1 / -1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; font-weight: 800; }
+.note input { min-width: 0; height: 44px; padding: 0 10px; border: 2px solid var(--ink); border-radius: 8px; background: var(--white); font-size: 16px; font-weight: 600; -webkit-appearance: none; appearance: none; }
+.note button { min-height: 44px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: none; font-weight: 800; }
+.note button:first-of-type { grid-column: 1 / 3; background: var(--ink); color: var(--white); }
 .posts { display: flex; justify-content: space-between; padding: 0 19%; }
 .posts i { width: 10px; height: 16px; background: var(--post); }
 .posts + .trip { margin-top: 0; }
@@ -302,12 +311,36 @@ td.over span, .pairs .over { border-bottom: 3px solid var(--warn); }
 .shout-btns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 8px; }
 .shout-btns .btn { min-height: 58px; padding: 0 8px; }
 #go-shout { background: var(--warn); color: var(--warn-ink); font-size: 22px; }
-.hear .went { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--warn); transform: scaleX(var(--part, 0)); transform-origin: 0 50%; }
+/* 소리가 그곳까지 간 만큼 차오르는 노란 줄 */
+.went { position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: var(--warn); transform: scaleX(var(--part, 0)); transform-origin: 0 50%; }
 .hear.heard [data-hear] { font-weight: 800; }
 
-/* 첫 화면의 소리 지도 */
+/* 첫 화면 맨 위의 소리 지도. 시계와 지나는 곳을 지도 위쪽 두 귀퉁이에 얹어 지도를 크게 쓴다 */
+.horn { display: grid; gap: 10px; }
+.horn .air { position: relative; display: block; }
+.horn .map, .poster { position: absolute; inset: 0; }
+.poster svg { width: 100%; height: 100%; border-radius: 0; }
+.poster svg[width="0"] { width: 0; height: 0; }
+.horn.on .poster { display: none; }
+.horn:not(.on) .map { visibility: hidden; } /* 자료를 못 받으면 미리 그려 둔 그림을 그대로 둔다 */
+.horn .read { position: absolute; inset: 0 0 auto; align-items: start; min-height: 0; padding: 9px 14px; pointer-events: none; }
+.horn .read p { justify-self: start; padding: 2px 6px; margin: 0 -6px; background: var(--ink); border-radius: 4px; }
+.horn .read p:last-child { justify-self: end; }
+.horn .said { position: absolute; inset: auto 0 0; padding: 8px 14px; background: var(--ink); text-align: center; line-height: 1.4; }
+.hush { position: absolute; inset: 0; display: grid; place-items: center; padding: 20px; background: var(--ink); font-size: 20px; line-height: 1.5; font-weight: 800; text-align: center; text-wrap: balance; }
+.horn.none .read { display: none; }
+.horn .btn:disabled { opacity: 0.45; }
+#go-shout small { display: block; margin-top: 2px; font-size: 14px; line-height: 1.2; font-weight: 700; }
+#go-shout:has(b) { display: grid; place-content: center; line-height: 1.15; }
+
+/* 제품과 동네를 한 줄에. 고르면 위의 지도와 아래 표지판이 그 자리에서 바뀐다 */
+.picks { position: relative; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.picks .town { position: static; }
+.picks .pick, .picks .town { align-content: end; }
+.picks .field input, .picks .pick select { padding: 0 10px; font-size: 17px; }
+.picks .field button { padding: 0 11px; }
+
 .sound { display: block; width: 100%; height: auto; border-radius: 8px; background: var(--ink); color: var(--white); --land: var(--road); }
-.sound + p { margin-top: 10px; }
 
 /* 벽 너머 보기 */
 .three-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -367,9 +400,11 @@ td.over span, .pairs .over { border-bottom: 3px solid var(--warn); }
 .trouble { font-size: 15px; }
 .trouble button { min-height: 44px; margin-left: 4px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 8px; background: none; font-weight: 800; }
 
-/* 새 주 알림, 다른 쓰는 법 */
-.fresh { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; margin-bottom: 16px; padding: 4px 14px; background: var(--warn); color: var(--warn-ink); border-radius: 8px; font-size: 15px; }
-.fresh a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 800; }
+/* 맨 위의 이번 주 소식, 다른 쓰는 법 */
+.news { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; min-height: 44px; margin-bottom: 14px; padding: 4px 12px; border: 2px solid var(--ink); border-radius: 8px; font-size: 15px; line-height: 1.4; text-decoration: none; }
+.news b { font-weight: 800; }
+.news span { text-decoration: underline; text-underline-offset: 3px; }
+.news.new { background: var(--warn); color: var(--warn-ink); }
 .uses { display: grid; gap: 8px; }
 .uses a { display: grid; align-content: start; gap: 1px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 8px; text-decoration: none; }
 .uses b { font-size: 16px; font-weight: 800; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }

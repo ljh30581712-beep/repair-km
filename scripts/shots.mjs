@@ -19,7 +19,10 @@ const { base, close } = await serveDist();
 const HONGSEONG = '4480025000'; // 충남 홍성군 홍성읍
 const to = (sel, more = 0) => (page) => page.evaluate((q, m) => scrollTo(0, document.querySelector(q).getBoundingClientRect().top + scrollY + m), sel, more);
 const SHOTS = [
-  ['home', ''],
+  // 첫 화면: 소리가 한 번 저절로 날아가는 것이 끝난 뒤
+  ['home', '', (page) => page.waitForFunction(() => /들었습니다/.test(document.querySelector('#pass').textContent) && document.querySelector('.horn.on'), { timeout: 9000 }).then(() => new Promise((r) => setTimeout(r, 5600)))],
+  // 바로 아래 표지판. 첫 줄의 '샀어요'를 누른 모습
+  ['sign', '', async (page) => { await page.evaluate(() => document.querySelector('[data-buy]').click()); await to('#sign', -12)(page); }],
   ['look', 'look/'],
   // 외친 소리가 서울 강동에 닿기 직전까지 빨리 보낸다.
   ['shout', 'shout/', async (page) => {
@@ -38,6 +41,7 @@ const SHOTS = [
     await page.goto(base, { waitUntil: 'networkidle0' });
     await page.waitForSelector('#mine li');
   }],
+  ['wide-home', '', () => new Promise((r) => setTimeout(r, 5600))],
   ['product', 'laptop/'],
   ['region', 'gangwon/donghae-si/'],
   ['brand', `brand/cuckoo/?d=${HONGSEONG}`],
@@ -46,12 +50,12 @@ const browser = await puppeteer.launch({ executablePath: process.env.CHROME_PATH
 for (const [name, path, before] of SHOTS) {
   const room = await browser.createBrowserContext(); // 찍을 때마다 저장된 것이 없는 새 창
   const page = await room.newPage();
-  await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await page.setViewport(name.startsWith('wide') ? { width: 1280, height: 800, deviceScaleFactor: 1 } : { width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.goto(base + path, { waitUntil: 'networkidle0' });
   await page.evaluate(() => document.fonts.ready);
   await before?.(page);
   await new Promise((r) => setTimeout(r, 400));
-  await page.screenshot({ path: fileURLToPath(new URL(`phone-${name}.png`, DOCS)) });
+  await page.screenshot({ path: fileURLToPath(new URL(`${name.startsWith('wide') ? '' : 'phone-'}${name}.png`, DOCS)) });
   await room.close();
 }
 await browser.close();

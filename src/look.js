@@ -117,7 +117,7 @@ export function aimHtml(post, { product, wayHref, entityHref }) {
   return `<h2>${esc(nameOf(post))}: ${side(post.to)}으로 ${kmText(post.km)}${post.sea ? ', 바다 건너' : ''}</h2>
 <p>${esc(post.place.name)}<br>${esc(post.place.addr)}</p>
 <div class="btns">${tel ? `<a class="btn main" href="tel:${esc(tel)}">전화하기</a>` : ''}<a class="btn" href="${esc(goUrl(post.place, row.rough))}">길찾기</a><a class="btn" href="${esc(wayHref(row))}">엄지로 가 보기</a></div>
-<p class="src">${post.rows.map((r) => `<a href="${esc(entityHref(r))}">GenRank.com ${esc(r.name)} 제품 페이지: 답 ${product.total}개 중 ${r.count}개</a>`).join('<br>')}</p>`;
+<p class="src">${post.rows.map((r) => `<a href="${esc(entityHref(r))}">GenRank.com ${esc(r.name)}: 답 ${product.total}개 중 ${r.count}개</a>`).join('<br>')}</p>`;
 }
 
 // 고를 수 있는 표지판 목록. 자바스크립트가 없어도 어느 쪽 몇 km인지 읽을 수 있다.

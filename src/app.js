@@ -6,10 +6,11 @@ import { pickFar } from './way.js';
 import { areaRowHtml, areaTableRow, distance, emptyHtml, staleText, goUrl, headHtml, kmParts, kmText, nearest, onlyNote, overSea, rowHtml, usable, withAlt } from './sign.js';
 
 const productSelect = $('[data-product]');
+const all = readData('all-products'); // 첫 화면에만 있다
 // 안내가 어떻게 나오는지 미리 보는 주소. ?state=empty 빈 결과, slow 느림, error 자료를 못 받음, old 새 주 자료를 못 받음
 const state = params.get('state');
 let broken = state === 'error';
-if (state === 'old') $('header')?.append(make('p', { className: 'notice', textContent: staleText('오늘 06:20', $('#fresh')?.dataset.week.replace(/^\d+-0?(\d+)-0?(\d+)$/, '$1월 $2일') ?? '지난') }));
+if (state === 'old') $('header')?.append(make('p', { className: 'notice', textContent: staleText('오늘 06:20', $('#news')?.dataset.week.replace(/^\d+-0?(\d+)-0?(\d+)$/, '$1월 $2일') ?? '지난') }));
 
 $$('form.find').forEach((form) => {
   const input = $('input', form);
@@ -29,7 +30,8 @@ $$('form.find').forEach((form) => {
     if (form.dataset.goto === 'self') {
       close(); say();
       input.value = to.name;
-      setTown(to);
+      input.blur(); // 휴대폰 자판을 내려 바뀐 결과가 보이게 한다
+      setTown(to, { url: !all });
       return;
     }
     remember(to);
@@ -142,6 +144,7 @@ async function drawSign(product, from, area, example = false) {
     }).join('') || emptyHtml(product.name, questionHref(product.q));
     $$('.far', ol).forEach((el) => el.classList.add('turn'));
     drawTrip(product, from, kms);
+    document.dispatchEvent(new CustomEvent('sign'));
   } catch {
     if (my !== signTurn) return;
     const again = make('button', { type: 'button', textContent: '다시 재기' });
@@ -153,12 +156,10 @@ async function drawSign(product, from, area, example = false) {
 // 표지판 위의 문 두 개(외쳐 보기, 벽 너머 보기)와 아래의 길. 찾아갈 곳이 있는 제품에만 나온다.
 function drawTrip(product, from, kms) {
   const doors = $('#doors');
-  if (doors) {
-    doors.hidden = !kms.length;
-    if (kms.length) $('#yell small').textContent = yellText(goalOf(kms));
-    $('#yell').href = shoutOf(product.id, from.code);
-    $('#peek').href = lookOf(product.id, from.code);
-  }
+  if (doors) doors.hidden = !kms.length;
+  for (const [q, to] of [['#yell', shoutOf], ['#peek', lookOf]]) { const a = $(q); if (a) { a.hidden = !kms.length; a.href = to(product.id, from.code); } }
+  const time = $('#yell small');
+  if (time && kms.length) time.textContent = yellText(goalOf(kms));
   const trip = $('#trip');
   if (!trip) return;
   const far = pickFar(kms);
@@ -168,19 +169,10 @@ function drawTrip(product, from, kms) {
   $('b', trip).textContent = `${far.row.name}까지 ${kmText(far.hit.km)}`;
 }
 
-/* 첫 화면: 제품을 바꾸면 표지판이 바로 바뀐다 */
-const all = readData('all-products');
+/* 첫 화면: 제품이나 동네를 바꾸면 쪽을 옮기지 않고 표지판이 바로 바뀐다 */
 if (all) {
-  const saved = keep.get('town');
-  const from = saved?.code ? saved : all.home;
-  const area = saved?.code ? saved.area : all.area;
-  if (saved?.code) {
-    now.town = saved;
-    $$('a[data-keep]').forEach((a) => { a.href = `${a.href.split('?')[0]}?d=${saved.code}`; });
-    const input = $('form.find input');
-    if (input) input.placeholder = `${saved.name} (지난번 동네)`;
-  }
   const show = () => {
+    const from = now.town ?? all.home;
     const p = all.products[productSelect.value];
     const q = $('[data-question]');
     if (q) { q.href = questionHref(p.q); q.textContent = `genrank.com/ko-kr/q/${p.q}`; }
@@ -191,11 +183,12 @@ if (all) {
     more.hidden = p.rows.length <= top;
     more.href = pageOf(productSelect.value, from.code);
     more.textContent = `${p.name} 브랜드 ${p.rows.length}개 모두 보기`;
-    drawSign({ id: productSelect.value, ...p, rows: p.rows.slice(0, top) }, from, area, !saved?.code);
+    drawSign({ id: productSelect.value, ...p, rows: p.rows.slice(0, top) }, from, now.town?.area ?? all.area, !now.town);
   };
-  const last = keep.get('product');
+  const last = params.get('p') ?? keep.get('product');
   if (last && all.products[last]) productSelect.value = last;
-  if (saved?.code || last || state) show();
+  document.addEventListener('town', show);
+  if ((last || state) && !keep.get('town')?.code) show(); // 지난번 동네가 있으면 아래에서 그 동네로 그린다
   productSelect.addEventListener('change', () => { keep.set('product', productSelect.value); show(); });
 }
 
@@ -272,11 +265,11 @@ if (area) {
 }
 
 /* 주소에 동네가 있으면 그 동네로, 없으면 지난번 동네로 연다 */
-const self = own || brand || $('[data-self]');
+const self = all || own || brand || $('[data-self]');
 if (self) {
   const code = params.get('d');
   const saved = keep.get('town');
-  if (saved?.code && (!code || saved.code === code)) setTown(saved);
+  if (saved?.code && (!code || saved.code === code)) setTown(saved, { url: !all });
   else if (code) {
     loadTowns().then((list) => { const t = list.find((x) => x.code === code); if (t) setTown(t); })
       .catch(() => {
@@ -291,24 +284,22 @@ if (self) {
   if (now.town && input) input.value = now.town.name;
 }
 
-/* 첫 화면: 지난번에 잰 동네 */
+/* 첫 화면: 잰 동네가 있는 시·군·구에서 모든 브랜드가 얼마나 먼지 */
 const again = $('#again');
-const last = keep.get('town');
-if (again && last?.path) {
+function drawAgain(t) {
+  if (!again || !t?.path) return;
   again.hidden = false;
-  again.append('지난번 동네', make('a', { href: pageOf(last.path, last.code), textContent: `${last.name}에서 가까운 곳과 먼 곳` }));
+  again.replaceChildren(make('a', { href: pageOf(t.path, t.code), textContent: `${t.name}에서 가까운 브랜드와 먼 브랜드 모두 보기` }));
 }
+drawAgain(now.town);
+document.addEventListener('town', (e) => drawAgain(e.detail));
 
-/* 지난번에 본 뒤로 새 주 자료가 나왔으면 맨 위에 알린다 */
-const fresh = $('#fresh');
-if (fresh?.dataset.week) {
+/* 맨 위의 '이번 주 바뀜'. 지난번에 본 뒤로 새로 나온 주면 노랗게 알린다 */
+const news = $('#news');
+if (news) {
   const seen = keep.get('seen');
-  if (seen && seen < fresh.dataset.week && $('#moved')) {
-    const [, m, d] = fresh.dataset.week.split('-').map(Number);
-    fresh.append(`${m}월 ${d}일 주 AI 답이 새로 나왔습니다.`, make('a', { href: '#moved', textContent: '달라진 추천 보기' }));
-    fresh.hidden = false;
-  }
-  keep.set('seen', fresh.dataset.week);
+  if (seen && seen < news.dataset.week) { news.classList.add('new'); $('b', news).textContent = '새로 나옴'; }
+  keep.set('seen', news.dataset.week);
 }
 
 /* 복사와 공유 */
@@ -322,6 +313,11 @@ $$('[data-share]').forEach((b) => b.addEventListener('click', () => share({ titl
 /* 화면마다 따로 쓰는 코드 */
 if ($('#way')) import('./way-page.js');
 if ($('#look')) import('./look-page.js');
-if ($('#shout')) import('./shout-page.js');
+const horn = $('#shout');
+if (horn) { // 코드를 받는 동안 누른 '외치기'도 잊지 않는다
+  const early = () => { horn.dataset.early = '1'; };
+  $('#go-shout').addEventListener('click', early);
+  import('./shout-page.js').then(() => $('#go-shout').removeEventListener('click', early));
+}
 if ($('#paste')) import('./paste-page.js');
-if ($('#mine') || $('#mine-list') || $('#save-mine')) import('./mine-page.js');
+if ($('#mine') || $('#mine-list') || $('#save-mine') || $('#sign')) import('./mine-page.js');

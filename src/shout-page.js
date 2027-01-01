@@ -1,6 +1,6 @@
-// 외쳐 보기 화면. "고장 났어요!" 하고 외치면 소리가 1초에 340m씩 퍼지고, 소리가 닿은 동네마다 불이 켜진다.
+// 첫 화면 맨 위의 지도와 외쳐 보기 화면(/shout/). "고장 났어요!" 하고 외치면 소리가 1초에 340m씩 퍼지고, 소리가 닿은 동네마다 불이 켜진다.
 // 마이크는 소리 크기만 재고 외치는 소리가 들리면 바로 끈다. 녹음하지 않고 어디로도 보내지 않는다.
-import { $, entityHref, load, loadPlaces, loadTowns, make, now, pageOf, params, readData, retry, setTown, share, wayOf } from './base.js';
+import { $, $$, entityHref, load, loadPlaces, loadTowns, make, now, pageOf, params, readData, retry, setTown, share, wayOf } from './base.js';
 import { CITIES, group } from './look.js';
 import { deafText, goalHtml, goalOf, hearRowHtml, inOrder, leadHtml, SPEED, timeHtml, timeText } from './shout.js';
 import { drawMap } from './shout-map.js';
@@ -8,12 +8,13 @@ import { distance, josa, nearest, overSea, usable } from './sign.js';
 import { passing } from './way.js';
 
 const box = $('#shout');
+const home = box.classList.contains('horn'); // 첫 화면이면 먼저 듣는 순서 대신 아래 표지판의 줄이 차오른다
 const canvas = $('#air canvas');
 const pen = canvas.getContext('2d');
 const said = $('#shout-said');
-const kind = $('#shout-kind');
+const kind = $('#shout-kind') ?? $('#product');
 const start = JSON.parse(box.dataset.start);
-const land = readData('land');
+const land = readData('shore');
 const NEAR = 1.1; // 동그라미가 이만큼(km) 커질 때까지는 지도가 움직이지 않는다
 
 let from = start.town;
@@ -26,6 +27,7 @@ let areas = []; // 시·군·구 이름을 적을 자리
 let cities = [];
 let marks = []; // 그곳까지 가면서 지나는 시·군·구
 let state = 'idle'; // idle, listening, flying, done
+let demo = false; // 첫 화면을 열거나 제품·동네를 바꾸면, 누르지 않아도 소리 없이 한 번 날려 보여 준다
 let clock = 0; // 외친 뒤 지난 시간(초)
 let rate = 1; // 빨리 보내기를 누르면 커진다
 let began = 0; // 외친 순간. 지도가 가까워지는 움직임에 쓴다
@@ -53,7 +55,7 @@ function scale() { // 1km가 몇 px인지
   const e = t < 0.5 ? 4 * t ** 3 : 1 - (-2 * t + 2) ** 3 / 2;
   return Math.exp(Math.log(wide()) * (1 - e) + Math.log(close()) * e);
 }
-const paint = () => drawMap(pen, { W, H, s: scale(), clock, state, force, loud, shore, dots, areas, cities, posts });
+const paint = () => drawMap(pen, { W, H, s: scale(), clock, state, force, loud, shore, dots, areas, cities, posts, used: home ? [[0, 0, 140, 56], [W - 170, 0, 170, 56], [0, H - 38, said.textContent ? W : 0, 38]] : [] });
 function size() {
   const dpr = Math.min(3, window.devicePixelRatio || 1);
   W = canvas.clientWidth; H = canvas.clientHeight;
@@ -112,17 +114,18 @@ async function listen() {
 let awake = null;
 const stayAwake = async () => { awake ??= await navigator.wakeLock?.request('screen').catch(() => null); if (state !== 'flying') rest(); };
 const rest = () => { awake?.release(); awake = null; };
-const rowOf = (x) => $(`#hear-list [data-id="${CSS.escape(x.row.id)}"]`);
-const endAt = () => { const { sec } = list.at(-1); return sec < 30 ? sec * 2 : sec; }; // 다 가까우면 대답까지 듣는다
+const rowOf = (x) => $(`:is(#hear-list, #sign) [data-id="${CSS.escape(x.row.id)}"]`);
+const endAt = () => { if (demo) return goal.sec; const { sec } = list.at(-1); return sec < 30 ? sec * 2 : sec; }; // 다 가까우면 대답까지 듣는다
 function buttons() {
-  const fly = state === 'flying';
-  $('#go-shout').textContent = state === 'listening' ? '그만두기' : fly || state === 'done' ? '다시 외치기' : '외치기';
+  const fly = state === 'flying' && !demo;
+  ($('#go-shout b') ?? $('#go-shout')).textContent = state === 'listening' ? '그만두기' : !demo && (fly || state === 'done') ? '다시 외치기' : '외치기';
   $('#go-quiet').hidden = fly;
   $('#go-fast').hidden = !fly || (rate === 1 && endAt() - clock < 20);
   $('#go-fast').textContent = rate === 1 ? '빨리 보내기' : '진짜 빠르기로';
   $('#prompt').hidden = state !== 'listening';
 }
 let told = -1;
+let early = Boolean(box.dataset.early);
 function tell(force0 = false) { // 글자는 1초에 몇 번만 바꾼다
   const tick = Math.floor(clock * 5);
   if (!force0 && tick === told && rate === 1) return;
@@ -131,10 +134,11 @@ function tell(force0 = false) { // 글자는 1초에 몇 번만 바꾼다
   $('#sec').innerHTML = clock < 10 ? `<span class="num">${clock.toFixed(1)}</span><span class="unit">초</span>` : timeHtml(clock);
   let lit = 0;
   while (lit < dots.length && dots[lit].d <= r) lit += 1;
-  $('#gone').textContent = `${r < 10 ? r.toFixed(1) : Math.round(r)}km 갔습니다. 읍·면·동 ${lit.toLocaleString('ko-KR')}곳을 지났습니다.`;
+  if ($('#gone')) $('#gone').textContent = `${r < 10 ? r.toFixed(1) : Math.round(r)}km 갔습니다. 읍·면·동 ${lit.toLocaleString('ko-KR')}곳을 지났습니다.`;
   const mark = marks.findLast((m) => m.at <= r);
   const next = r >= goal.hit.km ? list.find((x) => x.sec > clock) : goal;
   const to = next && josa(next.hit.place.label, '으로/로');
+  if (demo) { $('#pass').textContent = clock >= goal.sec ? `${josa(goal.row.name, '이/가')} 들었습니다` : mark && r >= 3 && mark.area !== '바다' ? `${josa(mark.area, '을/를')} 지나는 중` : `${from.name}에서 출발`; return; }
   $('#pass').textContent = !next ? '다 들었습니다' : next !== goal || !mark || r < 3 ? `${to} 가는 중` : `${josa(mark.area === '바다' ? '바다 위' : mark.area, '을/를')} 지나 ${to} 가는 중`;
   for (const x of list) {
     const li = rowOf(x);
@@ -142,9 +146,9 @@ function tell(force0 = false) { // 글자는 1초에 몇 번만 바꾼다
     li.style.setProperty('--part', Math.min(1, clock / x.sec).toFixed(4));
     const word = clock >= 2 * x.sec ? '“네!” 대답이 돌아왔습니다' : clock >= x.sec ? '방금 들었습니다' : `${timeText(x.sec - clock)} 남음`;
     const el = $('[data-hear]', li);
-    if (el.textContent !== word) el.textContent = word;
+    if (el && el.textContent !== word) el.textContent = word;
   }
-  document.title = state === 'flying' && next ? `${timeText(next.sec - clock)} 남음, ${next.row.name}` : title();
+  if (!home) document.title = state === 'flying' && next ? `${timeText(next.sec - clock)} 남음, ${next.row.name}` : title();
 }
 const title = () => `“고장 났어요!” 외치면 몇 초 뒤에 들릴까? ${from.name}에서 ${kind.selectedOptions[0].textContent}`;
 
@@ -155,7 +159,7 @@ function loop(t) {
   const end = endAt();
   if (clock >= end) clock = end;
   let n = 0;
-  for (const x of list) {
+  for (const x of demo ? [] : list) {
     if (!x.heard && clock >= x.sec) {
       x.heard = true;
       rowOf(x)?.classList.add('heard');
@@ -171,12 +175,14 @@ function loop(t) {
   if (clock < end) { requestAnimationFrame(loop); return; }
   state = 'done';
   rate = 1;
+  if (demo) return;
   rest();
   said.textContent = `${josa(goal.row.name, '은/는')} ${timeText(goal.sec)} 뒤에 들었습니다. 전화는 바로 들립니다.`;
-  document.title = title();
+  if (!home) document.title = title();
   buttons();
 }
 function fly(power) {
+  demo = false;
   force = power;
   state = 'flying';
   clock = 0;
@@ -191,22 +197,40 @@ function fly(power) {
   stayAwake();
   requestAnimationFrame(loop);
 }
+// 첫 화면의 맛보기: 몇 분짜리 길도 5초에 끝낸다. 움직임을 줄여 달라고 한 기기에서는 다 간 모습만 보여 준다.
+function glance() {
+  demo = true;
+  mute = true;
+  force = 0.3;
+  told = -1;
+  began = performance.now();
+  last = began;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { clock = goal.sec; began -= 2000; state = 'done'; paint(); tell(true); } else {
+    clock = 0;
+    rate = Math.max(1, goal.sec / 5);
+    state = 'flying';
+    requestAnimationFrame(loop);
+  }
+  buttons();
+}
 function stop() {
+  demo = false;
   state = 'idle';
   rest();
   clock = 0;
   rate = 1;
   said.textContent = '';
   $('#sec').innerHTML = '<span class="num">0</span><span class="unit">초</span>';
-  $('#gone').textContent = '소리는 1초에 340m를 갑니다.';
+  if ($('#gone')) $('#gone').textContent = '소리는 1초에 340m를 갑니다.';
   $('#pass').textContent = `${from.name}에서 출발`;
-  for (const x of list) { const li = rowOf(x); if (!li) continue; li.classList.remove('heard'); li.style.setProperty('--part', 0); $('[data-hear]', li).textContent = x.hit.place.name; }
+  for (const x of list) { const li = rowOf(x); if (!li) continue; li.classList.remove('heard'); li.style.setProperty('--part', 0); const el = $('[data-hear]', li); if (el) el.textContent = x.hit.place.name; }
   buttons();
   paint();
 }
 
 $('#go-shout').addEventListener('click', async () => {
-  if (!list.length) return;
+  if (!list.length) { early = true; if ($('.trouble', box)) draw(); return; } // 자료를 받는 중에 누르면 받자마자 시작한다
+  early = false;
   ready = true;
   if (state === 'listening') { stop(); return; }
   if (state !== 'idle') stop();
@@ -242,13 +266,13 @@ async function draw() {
   const my = ++turn;
   $('.trouble', box)?.remove();
   try {
-    const [all, towns] = await Promise.all([load('all'), loadTowns()]);
+    const [all, towns] = await Promise.all([readData('all-products')?.products ?? load('all'), loadTowns()]);
     if (my !== turn) return;
     const asked = now.town ? null : towns.find((t) => t.code === params.get('d'));
-    if (asked) { setTown(asked); return; }
+    if (asked) { setTown(asked, { url: !home }); return; }
     const town = now.town ?? start.town;
     const id = all[kind.value] ? kind.value : start.p;
-    from = now.at ? { ...town, ...now.at } : town;
+    from = now.at && !home ? { ...town, ...now.at } : town; // 첫 화면은 아래 표지판과 같은 곳(동네 한가운데)에서 잰다
     const hits = await Promise.all(all[id].rows.map(async (row) => {
       if (row.state !== 'km') return null;
       const [h] = nearest(from, usable(await loadPlaces(row.file), row));
@@ -261,15 +285,19 @@ async function draw() {
     goal = goalOf(list);
     box.classList.remove('wait');
     box.classList.toggle('none', !list.length);
-    if (!list.length) {
+    if (home) {
+      $('#hush').hidden = list.length > 0;
+      $$('.shout-btns .btn', box).forEach((b) => { b.disabled = !list.length; });
+      $('#horn-say').textContent = list.length ? `${from.name}에서 외치면 ${josa(goal.row.name, '은/는')} ${timeText(goal.sec)} 뒤에 듣습니다.` : '';
+      if (!list.length) { early = false; posts = []; stop(); $('#hush').textContent = `${josa(all[id].name, '은/는')} 들고 갈 곳이 없어 외쳐도 들을 곳이 없습니다. 아래 번호로 전화하세요.`; return; }
+    } else if (!list.length) {
       $('#shout-lead').textContent = `${josa(all[id].name, '은/는')} 들고 갈 곳이 없어 외쳐도 들을 곳이 없습니다.`;
       $('#goal').replaceChildren(make('h2', { textContent: '외치지 말고 전화하세요' }), make('p', { textContent: `${all[id].name} 브랜드는 기사님이 집으로 오거나 전화로 맡깁니다. 신청할 번호를 적어 두었습니다.` }),
         make('p', {}, make('a', { className: 'btn main', href: pageOf(id, town.code), textContent: '신청할 번호 보기' })));
       return;
     }
     const spot = now.at ? `지금 있는 곳(${town.name})` : `${town.area} ${town.name}`;
-    $('#shout-lead').innerHTML = leadHtml(list, spot);
-    $('#deaf').textContent = deafText(all[id].rows);
+    if (!home) { $('#shout-lead').innerHTML = leadHtml(list, spot); $('#deaf').textContent = deafText(all[id].rows); }
     posts = group(from, list).map((post) => ({ ...flat(post.place), post }));
     dots = towns.map((t) => ({ ...flat(t), name: t.name })).sort((a, b) => a.d - b.d);
     const parts = Map.groupBy ? Map.groupBy(towns, (t) => t.area) : new Map();
@@ -277,20 +305,23 @@ async function draw() {
     shore = land.map((ring) => ring.map(([lo, la]) => flat({ la, lo })));
     cities = CITIES.map((c) => ({ ...flat(c), name: c.name })).filter((c) => c.d > 15);
     marks = passing(from, goal.hit.place, goal.hit.km, towns);
-    $('#hear-list').innerHTML = list.map((x) => hearRowHtml(x, { total: all[id].total, brandHref: (r) => pageOf(`brand/${r.id}`, town.code), entityHref, wayHref: (r) => wayOf(id, r.id, town.code) })).join('');
-    $('#goal').innerHTML = goalHtml(goal, town.name);
+    if (!home) $('#hear-list').innerHTML = list.map((x) => hearRowHtml(x, { total: all[id].total, brandHref: (r) => pageOf(`brand/${r.id}`, town.code), entityHref, wayHref: (r) => wayOf(id, r.id, town.code) })).join('');
+    if (!home) $('#goal').innerHTML = goalHtml(goal, town.name);
     size();
     stop();
+    if (home) { box.classList.add('on'); if (early) $('#go-shout').click(); else glance(); return; }
     document.title = title();
     if (ready) $('#air').scrollIntoView({ block: 'nearest' });
     ready = true;
   } catch {
     if (my !== turn) return;
     box.classList.remove('wait');
-    $('#goal').before(retry('소리가 닿는 시간을 잴 자료를 받지 못했습니다. 아래는 강릉에서 잰 예시입니다.', draw));
+    const sorry = retry('소리가 닿는 시간을 잴 자료를 받지 못했습니다. 지금 보이는 것은 강릉에서 잰 예시입니다.', draw);
+    if (home) box.append(sorry); else $('#goal').before(sorry);
   }
 }
 kind.addEventListener('change', () => {
+  if (home) { draw(); return; }
   const q = new URLSearchParams(location.search);
   q.set('p', kind.value);
   history.replaceState(null, '', `?${q}`);
@@ -299,6 +330,6 @@ kind.addEventListener('change', () => {
 document.addEventListener('town', draw);
 addEventListener('resize', size);
 document.fonts?.ready.then(() => paint());
-if (params.get('p') && [...kind.options].some((o) => o.value === params.get('p'))) kind.value = params.get('p');
+if (!home && params.get('p') && [...kind.options].some((o) => o.value === params.get('p'))) kind.value = params.get('p');
 size();
 draw();
