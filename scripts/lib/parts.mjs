@@ -98,7 +98,7 @@ ${productPick(ctx, chosen)}
 export const horn = ({ goal, picture, start }) => `<div id="shout" class="horn" data-start='${jsonFor(start)}'>
 <div class="air" id="air"><div class="poster">${picture}</div><div class="map"><canvas role="img" aria-label="외친 소리가 동그랗게 퍼지며 읍·면·동 불을 켜고 고치는 곳까지 가는 지도"></canvas></div>
 <div class="read"><p id="sec">${timeHtml(goal.sec)}</p><p id="pass">${esc(josa(goal.row.name, '이/가'))} 들었습니다</p></div>
-<p class="hush" id="hush" hidden></p><p class="prompt" id="prompt" hidden><b>“고장 났어요!”</b>휴대폰에 대고 크게 외치세요</p><p class="said" id="shout-said" role="status"></p></div>
+<div class="hush" id="hush" hidden></div><p class="prompt" id="prompt" hidden><b>“고장 났어요!”</b>휴대폰에 대고 크게 외치세요</p><p class="said" id="shout-said" role="status"></p></div>
 <div class="shout-btns"><button type="button" class="btn" id="go-shout"><b>외치기</b><small>“고장 났어요!”</small></button><button type="button" class="btn" id="go-quiet">조용히 보내기</button><button type="button" class="btn" id="go-fast" hidden>빨리 보내기</button></div>
 </div>`;
 export const hornNote = ({ town, goal, product, href }) => `<p class="small"><span id="horn-say">${esc(town.name)}에서 외치면 ${esc(josa(goal.row.name, '은/는'))} ${timeText(goal.sec)} 뒤에 듣습니다.</span> 마이크는 소리 크기만 재고 바로 끕니다. <a id="yell" href="${shoutHref(href, product.id, town.code)}">크게 보기</a></p>`;

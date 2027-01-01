@@ -260,6 +260,12 @@ box.addEventListener('click', (e) => {
 });
 
 /* 제품과 동네를 바꾸면 처음부터 다시 재고, 바뀐 지도가 보이게 올라간다 */
+function hush({ name, rows }) { // 찾아갈 곳이 없는 제품: 지도 자리에 바로 걸 수 있는 번호를 놓는다
+  const come = rows.some((r) => r.state === 'come');
+  const first = rows.find((r) => r.state !== 'none' && r.phone);
+  $('#hush').replaceChildren(make('b', { textContent: `${josa(name, '은/는')} ${come ? '기사님이 집으로 옵니다' : '전화로 맡깁니다'}` }),
+    first ? make('a', { className: 'btn', href: `tel:${first.phone}`, textContent: `${first.name} ${first.phone}` }) : make('span', { textContent: '번호는 아래 표지판에 있습니다.' }));
+}
 let turn = 0;
 let ready = false;
 async function draw() {
@@ -289,7 +295,7 @@ async function draw() {
       $('#hush').hidden = list.length > 0;
       $$('.shout-btns .btn', box).forEach((b) => { b.disabled = !list.length; });
       $('#horn-say').textContent = list.length ? `${from.name}에서 외치면 ${josa(goal.row.name, '은/는')} ${timeText(goal.sec)} 뒤에 듣습니다.` : '';
-      if (!list.length) { early = false; posts = []; stop(); $('#hush').textContent = `${josa(all[id].name, '은/는')} 들고 갈 곳이 없어 외쳐도 들을 곳이 없습니다. 아래 번호로 전화하세요.`; return; }
+      if (!list.length) { early = false; posts = []; stop(); hush(all[id]); return; }
     } else if (!list.length) {
       $('#shout-lead').textContent = `${josa(all[id].name, '은/는')} 들고 갈 곳이 없어 외쳐도 들을 곳이 없습니다.`;
       $('#goal').replaceChildren(make('h2', { textContent: '외치지 말고 전화하세요' }), make('p', { textContent: `${all[id].name} 브랜드는 기사님이 집으로 오거나 전화로 맡깁니다. 신청할 번호를 적어 두었습니다.` }),
