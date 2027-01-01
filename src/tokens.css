@@ -1,0 +1,17 @@
+/* 색은 고속도로 표지판에서 가져왔다. 초록 판, 파란 국도 번호판, 노란 주의 표시, 아스팔트. */
+:root {
+  --ground: #dfe5e3;
+  --ink: #16201d;
+  --soft: #3d4a46;
+  --line: #b3bfbb;
+  --sign: #0b6a4a;
+  --sign-line: #5fa48c;
+  --shield: #1c4f9c;
+  --warn: #f2b705;
+  --warn-ink: #1b1600;
+  --post: #84928d;
+  --road: #2b302f;
+  --white: #fff;
+  --cm: 38px; /* 모니터에서 1cm */
+}
+@media (pointer: coarse) { :root { --cm: 60px; } } /* 휴대폰은 화면이 촘촘해서 1cm가 60px쯤 된다 */

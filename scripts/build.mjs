@@ -7,11 +7,12 @@ import { annotate, findBrands } from '../src/mentions.js';
 import { areaRowHtml, areaTableRow, distance, goUrl, nearest, onlyNote, overSea, rowHtml, staleText, usable } from '../src/sign.js';
 import { before, endOf, thingHtml } from '../src/things.js';
 import { aimHtml, group, highOf, rulerHtml, sceneHtml, side, stand, waysHtml } from '../src/look.js';
+import { deafText, goalHtml, goalOf, hearRowHtml, inOrder, leadHtml, timeText } from '../src/shout.js';
 import { arriveHtml, barsHtml, cmText, passing, pickFar, roadHtml, stops } from '../src/way.js';
 import { kmText, median } from './lib/geo.mjs';
 import { entityUrl, esc, josa, jsonFor, kst, longDate, questionUrl, shortDate } from './lib/html.mjs';
 import { changes, fix, goodExample, hasPage, loadAll, reach, rows as rowsOf, townTable } from './lib/model.mjs';
-import { answerList, askCard, board, data, dotMap, finder, from, fullName, landShape, mapKey, others, peek, plate, productOptions, productPick, productSign, rowData, source, trip, wayHref, weekLabel } from './lib/parts.mjs';
+import { answerList, askCard, board, data, doors, dotMap, finder, from, fullName, landShape, mapKey, others, plate, productOptions, productPick, productSign, rowData, shoutHref, soundMap, source, trip, wayHref, weekLabel } from './lib/parts.mjs';
 import { repairCount } from './lib/week.mjs';
 import { drawCards, drawIcon } from './og.mjs';
 
@@ -71,6 +72,9 @@ const nb = '<span class="nb">$&</span>';
 const keepTogether = (html) => html.replace(/>([^<]*[시읍]·[군면]·[구동][^<]*)</g, (_, text) => `>${text.replace(/시·군·구|읍·면·동/g, nb)}<`)
   .replace(/<h[12][^>]*>[\s\S]*?<\/h[12]>/g, (h) => h.replace(/고장 나면|고장 난|고칠 곳/g, nb));
 
+// 색과 휴대폰 배치는 화면마다 첫 HTML 안에 그대로 넣는다. 휴대폰에서는 파일을 하나 덜 받는다.
+const [TOKENS, PHONE_CSS] = (await Promise.all(['tokens', 'phone'].map((f) => readFile(new URL(`src/${f}.css`, ROOT), 'utf8')))).map((s) => s.trim());
+
 /* 틀 */
 function page({ path, title, desc, body, crumbs = [], card = 'home', extra = '', question = '' }) {
   const depth = path ? path.split('/').length : 0;
@@ -103,9 +107,14 @@ function page({ path, title, desc, body, crumbs = [], card = 'home', extra = '',
 <link rel="apple-touch-icon" href="${root}icon-180.png">
 <link rel="manifest" href="${root}manifest.webmanifest">
 <link rel="preload" href="${root}fonts/sign-kr-800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+${TOKENS}
+</style>
 <link rel="stylesheet" href="${root}style.css">
-<link rel="stylesheet" href="${root}phone.css" media="(max-width: 899.98px)">
 <link rel="stylesheet" href="${root}wide.css" media="(min-width: 900px)">
+<style media="(max-width: 899.98px)">
+${PHONE_CSS}
+</style>
 ${crumbs.length ? `<script type="application/ld+json">${jsonFor({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: trail.map(([p, n], i) => ({ '@type': 'ListItem', position: i + 1, name: n, item: `${SITE}/${p && !p.startsWith('#') ? `${p}/` : ''}` })) })}</script>` : ''}
 </head>
 <body>
@@ -117,7 +126,7 @@ ${old}${crumbs.length > 1 ? `<nav aria-label="위치"><ol class="crumb">${crumbs
 ${keepTogether(body({ href, root }))}
 </main>
 <footer class="wrap"><div class="foot">
-<nav class="links" aria-label="다른 화면"><a href="${href('')}">처음으로</a><a href="${href('look')}">벽 너머 보기</a><a href="${href('way')}">엄지로 가 보기</a><a href="${href('paste')}">AI 답에 km 달기</a><a href="${href('mine')}">내 제품</a><a href="${href('ai-answers')}">AI 답 근거</a><a href="${href('far')}">브랜드별 거리</a><a href="${href('about')}">거리 재는 방법</a><a href="${REPO}">만든 코드</a></nav>
+<nav class="links" aria-label="다른 화면"><a href="${href('')}">처음으로</a><a href="${href('shout')}">외쳐 보기</a><a href="${href('look')}">벽 너머 보기</a><a href="${href('way')}">엄지로 가 보기</a><a href="${href('paste')}">AI 답에 km 달기</a><a href="${href('mine')}">내 제품</a><a href="${href('ai-answers')}">AI 답 근거</a><a href="${href('far')}">브랜드별 거리</a><a href="${href('about')}">거리 재는 방법</a><a href="${REPO}">만든 코드</a></nav>
 <p>출처: <a href="https://www.genrank.com/ko-kr">GenRank.com</a>${ctx.week ? `, ${longDate(ctx.week)} 주` : ''}${status.receivedAt ? `(${kst(status.receivedAt)}에 받음)` : ''}. 고치는 곳은 ${longDate(ctx.checked)}에 브랜드 안내를 보고 정리했습니다. 가기 전에 꼭 전화해 보세요.</p>
 <p>틀린 곳을 찾으면 <a href="${REPO}/issues">여기에 알려 주세요</a>. 이 사이트는 제조사, 판매처, GenRank.com과 관계없이 만들었습니다.</p>
 </div></footer>
@@ -151,7 +160,8 @@ const gaps = products.map((p) => {
   return list.length > 1 && { p, far: list[0], near: list.at(-1), gap: list[0].over - list.at(-1).over };
 }).filter((g) => g && g.gap >= 30).sort((a, b) => b.gap - a.gap);
 const gap = gaps.find((g) => g.p.id === 'robot-vacuum') ?? gaps[0]; // 지도로 보여 줄 하나
-const land = landShape(JSON.parse(await readFile(new URL('data/outline.json', ROOT), 'utf8')));
+const outline = JSON.parse(await readFile(new URL('data/outline.json', ROOT), 'utf8'));
+const land = landShape(outline);
 const placesOf = (row) => usable(brands.find((b) => b.file === row.file).places, row);
 const gapMaps = gap ? `${land}<div class="maps">${[gap.far, gap.near].map(({ row, over }) => `<figure><figcaption><b>${over}곳</b>${esc(row.name)} 50km 밖</figcaption>${dotMap({ name: row.name, spots: spots(row), places: placesOf(row) })}</figure>`).join('')}</div>${mapKey}` : '';
 const gapTitle = gap ? `${josa(gap.p.name, '을/를')} 들고 가서 고치려면, ${josa(gap.far.row.name, '은/는')} 시·군·구 ${regions.length}곳 가운데 ${gap.far.over}곳에서 50km 넘게 가야 합니다` : '';
@@ -164,6 +174,10 @@ const wide = (p) => { const k = p.rows.slice(0, 5).map((r) => reach(home.repTown
 const robot = products.find((p) => p.id === 'robot-vacuum');
 const first = wide(robot) ? robot : goodExample(products, home.repTown, home.area, brands);
 const TOP = 4; // 첫 화면 표지판에는 네 줄만 올린다
+// 예시 동네에서 외치면 먼저 듣는 순서와, 그 가운데 이야기할 한 곳
+const yells = inOrder(first.rows, first.rows.map((row) => (row.state === 'km' ? reach(home.repTown, home.area, row, brands) : null)));
+const yell = goalOf(yells);
+const sayHear = (list) => [...new Set([list[0], list.find((x) => !x.row.via && x !== yell), yell])].filter(Boolean).map((x) => `${josa(x.row.name, '은/는')} ${timeText(x.sec)}`).join(', ');
 const moved = products.flatMap((p) => changes(p, brands).filter((c) => p.rows.some((r) => r.id === c.brand.id))).sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff) || b.now - a.now).slice(0, 6);
 const weekStat = repairCount(products.flatMap((p) => p.weeks.slice(-4)));
 const AI = `AI ${new Set(products.flatMap((p) => (p.week?.answers ?? []).map((a) => a.model))).size}곳`;
@@ -179,9 +193,9 @@ page({
 <div class="stage three">
 <div class="left">
 <div><h1>AI가 추천한 제품, 고장 나면 어디로 가야 할까?</h1>
-<p class="lead">제품과 동네를 고르면 고치는 곳까지 <span class="nb">몇 km인지,</span> 집으로 오는지 알려 드립니다.</p></div>
+<p class="lead">우리 동네에서 고치는 곳까지 <span class="nb">몇 km인지,</span> 외치면 몇 초 뒤에 듣는지 알려 드립니다.</p></div>
 ${finder({ goto: 'product', before: productPick(ctx, first.id) })}
-${peek({ product: first, rows: first.rows, town: home.repTown, href })}
+${doors({ ctx, product: first, rows: first.rows, town: home.repTown, area: home.area, href })}
 <p id="again" class="again" hidden></p>
 </div>
 <div id="result" class="right" data-top="${TOP}">${productSign({ ctx, product: first, rows: first.rows.slice(0, TOP), town: home.repTown, area: home.area, href, example: true })}
@@ -192,10 +206,11 @@ ${trip({ ctx, product: first, rows: first.rows.slice(0, TOP), town: home.repTown
 <a href="${href('mine')}"><b>이미 샀나요?</b><span>적어 두면 보증 끝나는 날과 고치는 곳이 여기 맨 위에 나옵니다.</span></a>
 </div>
 </div>
+<section class="block" id="yelling"><div class="head"><h2>“고장 났어요!” 외치면 몇 초 뒤에 들릴까?</h2><p>휴대폰에 대고 외치면 소리가 진짜 빠르기로 1초에 340m씩 퍼지고, 지나간 동네마다 불이 켜집니다. ${esc(home.repTown.name)}에서 외치면 ${sayHear(yells)} 뒤에 듣습니다.</p><p><a class="btn main" href="${shoutHref(href, first.id, home.repTown.code)}">외쳐 보기</a></p></div><div class="body">${land}${soundMap({ town: home.repTown, goal: yell, near: here, spots: regions.map((r) => r.repTown), said: `${here}에서 외친 소리가 ${timeText(yell.sec)} 뒤에 ${yell.hit.place.label}에 닿은 지도` })}<p class="small">${here}에서 외친 소리가 ${timeText(yell.sec)} 뒤에 ${esc(yell.hit.place.label)} ${esc(yell.row.name)} 고치는 곳에 막 닿은 모습입니다. 노란 점은 소리가 지나간 시·군·구입니다.</p></div></section>
 ${moved.length ? `<section class="block" id="moved"><div class="head"><h2>이번 주에 달라진 추천</h2><p>매주 새 답이 나오면 바뀝니다. ${shortDate(ctx.before)} 주보다 AI 답에 많이 나오거나 적게 나온 브랜드입니다.</p>${from(ctx.week, { span: ' 주', more: '. 줄마다 그 숫자가 나온 질문으로 이어집니다.' })}</div><ul class="places body">${moved.map((c) => `<li><a href="${href(c.product.id)}"><b>${esc(c.product.name)}, ${esc(c.brand.name)}</b></a><span class="d">${c.was}개 → ${c.now}개</span><span class="a"><a href="${questionUrl(c.product.week.question.slug)}">GenRank.com: 지난주 답 ${c.totalWas}개 중 ${c.was}개, 이번 주 ${c.total}개 중 ${c.now}개</a></span></li>`).join('')}</ul></section>` : ''}
-<section class="block"><div class="head"><h2>제품 ${products.length}가지</h2><p class="small">${AI}이 매주 답하는 추천을 GenRank.com에서 받아 옵니다.</p></div><div class="body shelves">${productLinks(href)}</div></section>
+<section class="block"><div class="head"><h2>제품 ${products.length}가지</h2><p class="small">${AI}이 매주 답하는 추천을 GenRank.com에서 받아 옵니다. 제품, 브랜드, 동네마다 주소가 따로 있어 단톡방에 그대로 보낼 수 있습니다. 예: ${[first.id, `brand/${yell.row.id}`, home.path].map((p) => `<a data-keep href="${href(p)}">/${p}/</a>`).join(', ')}</p></div><div class="body shelves">${productLinks(href)}</div></section>
 <section class="block"><div class="head"><h2>AI는 고장 난 뒤를 거의 말하지 않습니다</h2><p>제품 ${products.length}가지를 물은 최근 4주 답에서 A/S라는 말이 나온 답은 ${weekStat.said}개, 맡길 곳을 말한 답은 ${weekStat.where}개였습니다.</p><p class="src">출처: ${toldLinks || '<a href="https://www.genrank.com/ko-kr">GenRank.com</a>'}, ${longDate(ctx.week)} 주까지 4주. 질문 ${products.length}개는 <a href="${href('ai-answers')}#every">AI 답 근거</a>에 다 있습니다.</p></div><div class="body"><div class="plate wide"><b>${weekStat.where}<small>/${weekStat.total.toLocaleString('ko-KR')}</small></b><p>고장 나면 어디에 맡기는지 말한 답의 수입니다. <a href="${href('ai-answers')}">답마다 확인하기</a></p></div></div></section>
-${gap ? `<section class="block" id="maps"><div class="head"><h2>${esc(gapTitle)}</h2><p>${esc(gapText)}</p>${gapFrom}<p><a href="${href('far')}#pairs">다른 제품도 보기</a></p></div><div class="body">${gapMaps}</div></section>` : ''}
+${gap ? `<section class="block" id="maps"><div class="head"><h2>${esc(gapTitle)}</h2><p>${esc(gapText)}</p>${gapFrom}<p><a href="${href('far')}#pairs">다른 제품도 보기</a></p></div><div class="body">${gapMaps.replace(land, '')}</div></section>` : ''}
 <section class="block"><div class="head"><h2>브랜드로 찾기</h2><p class="small">고치는 곳이나 맡기는 방법을 확인한 브랜드입니다.</p></div><div class="body shelves">${brandShelves(href)}</div></section>
 <section class="block" id="areas"><div class="head"><h2>시·군·구로 찾기</h2><p class="small">우리 지역에서 어느 브랜드가 가깝고 먼지 한 번에 봅니다.</p></div><div class="areas body">${areaIndex(href)}</div></section>`,
   extra: data('all-products', { home: home.repTown, area: home.area, products: allRows() }),
@@ -234,7 +249,7 @@ for (const p of products) {
 <div><h1>${esc(josa(p.name, '이/가'))} 고장 나면</h1>
 <p class="lead">${!p.rows.length ? '최근 4주 AI 답에 브랜드 이름이 나오지 않은 제품입니다.' : km ? 'AI 답에 많이 나온 브랜드부터 고치는 곳까지 거리를 잽니다.' : `${p.rows.some((r) => r.state === 'come') ? '기사님이 집으로 오거나 전화로 접수하는 제품입니다.' : '찾아갈 곳을 확인한 브랜드가 없는 제품입니다.'} 거리 대신 신청할 번호를 적었습니다.`}</p></div>
 ${km ? `${finder({ goto: 'self', before: productPick(ctx, p.id) })}
-${peek({ product: p, rows: p.rows, town, href })}` : `<div class="find">${productPick(ctx, p.id)}</div>`}
+${doors({ ctx, product: p, rows: p.rows, town, area: home.area, href })}` : `<div class="find">${productPick(ctx, p.id)}</div>`}
 <div><div class="btns"><button type="button" class="btn" data-share>이 결과 보내기</button></div><p class="said" role="status"></p></div>
 </div>
 <div class="right">${productSign({ ctx, product: p, rows: p.rows, town, area: home.area, href, example: true })}
@@ -441,6 +456,46 @@ ${finder({ goto: 'self', label: '우리 동네에서 출발하기', button: '바
   cards.push({ id: 'way', title: '1km를 1cm로 그린 길, 엄지로 가 보기', sub: `${here} ${town.name}에서 ${josa(first.name, '을/를')} 고치러 가면`, rows: [near, go].map((x) => ({ name: x.row.name, sub: x.row.model, km: x.hit.km, place: x.hit.place.label })) });
 }
 
+/* 외쳐 보기: 외친 소리가 고치는 곳에 닿기까지 몇 초 걸리는지 진짜 소리 빠르기로 보여 준다 */
+{
+  const town = home.repTown;
+  const [list, goal] = [yells, yell];
+  const [near] = list;
+  page({
+    path: 'shout',
+    title: `“고장 났어요!” 외치면 몇 초 뒤에 들릴까? ${here}에서 ${josa(goal.row.name, '은/는')} ${timeText(goal.sec)}`,
+    desc: `휴대폰에 대고 외치면 소리가 1초에 340m씩 퍼지고, 지나간 동네마다 불이 켜집니다. ${here}에서 ${josa(first.name, '이/가')} 고장 나면 ${josa(near.row.name, '은/는')} ${timeText(near.sec)}, ${josa(goal.row.name, '은/는')} ${timeText(goal.sec)} 뒤에 듣습니다. 우리 동네와 다른 제품으로도 외칠 수 있습니다.`,
+    card: 'shout',
+    crumbs: [['shout', '외쳐 보기']],
+    question: first.week?.question.slug,
+    extra: data('land', outline),
+    body: ({ href }) => `<div class="look shout" id="shout" data-self data-start='${jsonFor({ p: first.id, town: { code: town.code, name: town.name, la: town.la, lo: town.lo, path: home.path, area: home.area } })}'>
+${waitFirst('shout')}
+<div class="look-head"><h1>“고장 났어요!” 외치면 몇 초 뒤에 들릴까?</h1>
+<p class="lead" id="shout-lead">${leadHtml(list, `${home.area} ${town.name}`)}</p></div>
+<div class="look-view">
+<div class="air" id="air"><div class="read"><p id="sec"><span class="num">0</span><span class="unit">초</span></p><p id="pass">${esc(town.name)}에서 출발</p></div>
+<div class="map"><canvas role="img" aria-label="외친 소리가 동그랗게 퍼지며 읍·면·동 불을 켜고 고치는 곳까지 가는 지도"></canvas><p class="prompt" id="prompt" hidden><b>“고장 났어요!”</b>휴대폰에 대고 크게 외치세요</p></div>
+<p id="gone">소리는 1초에 340m를 갑니다.</p></div>
+<div class="shout-btns"><button type="button" class="btn" id="go-shout">외치기</button><button type="button" class="btn" id="go-quiet">조용히 보내기</button><button type="button" class="btn" id="go-fast" hidden>빨리 보내기</button></div>
+<div class="shout-note"><p class="said" id="shout-said" role="status"></p><p class="small">마이크는 외치는 순간의 소리 크기만 재고 바로 끕니다. 녹음하거나 보내지 않습니다.</p></div>
+</div>
+<div class="look-pick">
+<div class="pick"><label for="shout-kind">제품</label><select id="shout-kind">${productOptions(ctx, first.id)}</select></div>
+${finder({ goto: 'self', button: '바꾸기' })}
+</div>
+<section class="arrive" id="goal">${goalHtml(goal, town.name)}</section>
+<div class="hear-list stack">
+<div class="sign"><div class="sign-in"><div class="sign-top"><strong>먼저 듣는 순서</strong><span>파란 번호는 AI 추천 순서</span></div>
+<ol id="hear-list">${list.map((x) => hearRowHtml(x, { total: first.total, brandHref: (r) => `${href(`brand/${r.id}`)}?d=${town.code}`, entityHref: (r) => entityUrl(r.slug), wayHref: (r) => wayHref(href, first.id, r.id, town.code) })).join('\n')}</ol></div></div>
+<p class="small" id="deaf">${esc(deafText(first.rows))}</p>
+<p class="small">시간은 직선거리를 소리 빠르기(기온 15도에서 1초에 340m)로 나눈 것입니다. 진짜 목소리는 이렇게 멀리까지 들리지 않고, “네!” 대답은 이 사이트가 냅니다.</p>
+<p class="src">추천 순서 출처: <a href="${questionUrl(first.week.question.slug)}">GenRank.com</a>, ${longDate(ctx.week)} 주까지 4주.</p>
+</div></div>`,
+  });
+  cards.push({ id: 'shout', title: '“고장 났어요!” 외치면 몇 초 뒤에 들릴까?', sub: `${here}에서 외치면 ${near.row.name} ${timeText(near.sec)}, ${goal.row.name} ${timeText(goal.sec)}`, plain: true });
+}
+
 /* 벽 너머 보기: 고치는 곳이 어느 쪽인지 표지판을 세운다 */
 {
   const town = home.repTown;
@@ -609,7 +664,7 @@ const missing = notFound();
 await put('404.html', missing);
 await Promise.all(pages.map((p) => put(`${p.path ? `${p.path}/` : ''}index.html`, p.html)));
 
-const SRC = ['style.css', 'phone.css', 'wide.css', 'app.js', 'base.js', 'search.js', 'sign.js', 'way.js', 'way-page.js', 'look.js', 'look-page.js', 'mentions.js', 'paste-page.js', 'things.js', 'mine-page.js'];
+const SRC = ['style.css', 'wide.css', 'app.js', 'base.js', 'search.js', 'sign.js', 'way.js', 'way-page.js', 'look.js', 'look-page.js', 'shout.js', 'shout-map.js', 'shout-page.js', 'mentions.js', 'paste-page.js', 'things.js', 'mine-page.js'];
 for (const f of SRC) await cp(new URL(`src/${f}`, ROOT), new URL(f, OUT));
 await put('data/towns.json', JSON.stringify(townTable(regions)));
 await put('data/all.json', JSON.stringify(allRows()));

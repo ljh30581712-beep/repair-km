@@ -1,5 +1,6 @@
 // 여러 화면에서 같이 쓰는 조각
-import { emptyHtml, headHtml, rowHtml } from '../../src/sign.js';
+import { goalOf, MEGAPHONE, timeText, yellText } from '../../src/shout.js';
+import { distance, emptyHtml, headHtml, rowHtml } from '../../src/sign.js';
 import { pickFar, TRIP_CAR } from '../../src/way.js';
 import { kmText } from './geo.mjs';
 import { entityUrl, esc, GENRANK, jsonFor, longDate, questionUrl, shortDate } from './html.mjs';
@@ -33,10 +34,17 @@ export function trip({ ctx, product, rows, town, area, href }) {
   return `<a id="trip" class="trip" href="${wayHref(href, product.id, far.row.id, town.code)}">${TRIP_CAR}<span><b>${esc(far.row.name)}까지 ${kmText(far.hit.km)}</b><small>1km를 1cm로 그린 길, 엄지로 가 보기</small></span></a>`;
 }
 
-// 첫 화면과 제품 화면에서 '벽 너머 보기'로 들어가는 곳. 휴대폰 안에 표지판이 선 그림을 붙인다.
-const PHONE = '<svg viewBox="0 0 40 60" width="36" height="54" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="57" rx="6" fill="#dfe5e3" stroke="#fff" stroke-width="3"/><path d="M3 38h34v17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#cfd6d3"/><path d="M19 38h2l12 20H7z" fill="#2b302f"/><path d="M9 27v13M31 27v13" stroke="#84928d" stroke-width="2.4"/><rect x="6" y="13" width="28" height="15" rx="2.5" fill="#0b6a4a"/><rect x="7.8" y="14.8" width="24.4" height="11.4" rx="1.4" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M11 20.5h9M23 20.5h6" stroke="#fff" stroke-width="2.6"/></svg>';
+// 첫 화면과 제품 화면에서 '외쳐 보기'와 '벽 너머 보기'로 들어가는 문 두 개. 찾아갈 곳이 있는 제품에만 나온다.
+const PHONE = '<svg viewBox="0 0 40 60" width="30" height="45" aria-hidden="true"><rect x="1.5" y="1.5" width="37" height="57" rx="6" fill="#dfe5e3" stroke="#fff" stroke-width="3"/><path d="M3 38h34v17a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3z" fill="#cfd6d3"/><path d="M19 38h2l12 20H7z" fill="#2b302f"/><path d="M9 27v13M31 27v13" stroke="#84928d" stroke-width="2.4"/><rect x="6" y="13" width="28" height="15" rx="2.5" fill="#0b6a4a"/><rect x="7.8" y="14.8" width="24.4" height="11.4" rx="1.4" fill="none" stroke="#fff" stroke-width="1.2"/><path d="M11 20.5h9M23 20.5h6" stroke="#fff" stroke-width="2.6"/></svg>';
 export const lookHref = (href, p, d) => `${href('look')}?p=${p}&d=${d}`;
-export const peek = ({ product, rows, town, href }) => `<a id="peek" class="peek" href="${lookHref(href, product.id, town.code)}"${rows.some((r) => r.state === 'km') ? '' : ' hidden'}>${PHONE}<span><b>벽 너머 보기</b><small>휴대폰을 돌리면 그쪽에 표지판이 뜹니다</small></span></a>`;
+export const shoutHref = (href, p, d) => `${href('shout')}?p=${p}&d=${d}`;
+export function doors({ ctx, product, rows, town, area, href }) {
+  const far = goalOf(rows.filter((r) => r.state === 'km').map((row) => ({ row, hit: reach(town, area, row, ctx.brands) })));
+  return `<div id="doors" class="doors"${far ? '' : ' hidden'}>
+<a id="yell" class="door yell" href="${shoutHref(href, product.id, town.code)}">${MEGAPHONE}<span><b>외쳐 보기</b><small>${far ? esc(yellText(far)) : ''}</small></span></a>
+<a id="peek" class="door" href="${lookHref(href, product.id, town.code)}">${PHONE}<span><b>벽 너머 보기</b><small>휴대폰을 돌리면 그쪽에 표지판</small></span></a>
+</div>`;
+}
 
 // 브라우저가 다른 동네로 바꿔 그릴 때 쓰는 자료
 export const rowData = (product, rows) => ({ name: product.name, total: product.total, rows: rows.map((r) => Object.fromEntries(Object.entries(r).filter(([, v]) => v !== undefined && v !== false && v !== ''))) });
@@ -55,7 +63,7 @@ export const from = (week, { slug, span = ' 주까지 4주', more = '' } = {}) =
 
 export function source(product) {
   if (!product.week) return from(null);
-  return `<p class="src">출처: <a href="${questionUrl(product.week.question.slug)}" data-question>GenRank.com</a>, ${longDate(product.week.week)} 주까지 4주. AI에게 물은 말은 "<span data-question-text>${esc(product.week.question.text)}</span>"입니다. 순서는 브랜드 이름이 나온 답의 수이고 GenRank.com 순위와 다를 수 있습니다.</p>`;
+  return `<p class="src">"<span data-question-text>${esc(product.week.question.text)}</span>"라고 물은 AI 답 <span data-question-total>${product.total}</span>개: <a href="${questionUrl(product.week.question.slug)}" data-question>genrank.com/ko-kr/q/${esc(product.week.question.slug)}</a><br>브랜드와 순서, 제품 이름, 개수는 ${longDate(product.week.week)} 주까지 4주치 GenRank.com API 응답에서 셌고 GenRank.com 순위와 다를 수 있습니다. 고치는 곳은 브랜드 안내에서 옮겼습니다.</p>`;
 }
 
 export const others = (product) => {
@@ -91,13 +99,32 @@ ${a.quote ? `<q>${esc(a.quote)}</q>` : ''}
 // 시·군·구마다 점 하나. 50km가 넘으면 노란 큰 점.
 const X = (lo) => (lo - 125.4) * 0.81 * 62;
 const Y = (la) => (38.7 - la) * 62;
-export const landShape = (rings) => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="land" viewBox="0 0 284 352"><path fill="#c6d0cc" d="${rings.map((r) => `M${r.map(([lo, la]) => `${X(lo).toFixed(1)} ${Y(la).toFixed(1)}`).join('L')}z`).join('')}"/></symbol></svg>`;
+export const landShape = (rings) => `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="land" viewBox="0 0 284 352"><path fill="var(--land, #c6d0cc)" d="${rings.map((r) => `M${r.map(([lo, la]) => `${X(lo).toFixed(1)} ${Y(la).toFixed(1)}`).join('L')}z`).join('')}"/></symbol></svg>`;
 
 export function dotMap({ name, spots, places, limit = 50 }) {
   const over = spots.filter((d) => d.km > limit);
   const c = (d, rad) => `<circle cx="${X(d.r.repTown.lo).toFixed(1)}" cy="${Y(d.r.repTown.la).toFixed(1)}" r="${rad}"/>`;
   const h = places.map((p) => `M${(X(p.lo) - 3).toFixed(1)} ${(Y(p.la) - 3).toFixed(1)}h6v6h-6z`).join('');
   return `<svg viewBox="0 0 284 352" role="img" aria-label="${esc(name)}: 고치는 곳까지 ${limit}km가 넘는 시군구 ${over.length}곳을 노란 점으로 표시한 지도"><use href="#land" width="284" height="352"/><g fill="#0b6a4a">${spots.filter((d) => d.km <= limit).map((d) => c(d, 2.6)).join('')}</g><g fill="#f2b705" stroke="#16201d" stroke-width="1.2">${over.map((d) => c(d, 4.6)).join('')}</g><path d="${h}" fill="#fff" stroke="#16201d" stroke-width="1.4"/></svg>`;
+}
+
+// 외친 소리가 어디까지 갔는지 그린 지도. 점은 시·군·구 하나이고, 소리가 지나간 곳은 노랗다.
+export function soundMap({ town, goal, near, spots, said }) {
+  const at = (p) => [X(p.lo), Y(p.la)];
+  const f = (n) => n.toFixed(1);
+  const [x, y] = at(town);
+  const [gx, gy] = at(goal.hit.place);
+  const r = (goal.hit.km / 111.2) * 62;
+  const heard = (t) => distance(town, t) <= goal.hit.km;
+  const dot = (list) => list.map((t) => `M${at(t).map(f).join(' ')}h0`).join('');
+  const k = r / 87; // 글자와 선은 동그라미 크기에 맞춘다
+  const sign = `${goal.row.name} ${timeText(goal.sec)}`;
+  const w = ([...sign].reduce((a, c) => a + (c > '가' ? 12.6 : c === ' ' ? 3.6 : 8.8), 0) + 16) * k;
+  const left = Math.max(x - 1.7 * r + 3 * k, Math.min(x + 1.5 * r - w - 3 * k, gx - w / 2));
+  return `<svg class="sound" viewBox="${f(x - 1.7 * r)} ${f(y - 1.16 * r)} ${f(3.2 * r)} ${f(2.4 * r)}" role="img" aria-label="${esc(said)}"><use href="#land" width="284" height="352"/><g fill="none" stroke-linecap="round"><path d="${dot(spots.filter((t) => !heard(t)))}" stroke="#6a7672" stroke-width="${f(3.2 * k)}"/><path d="${dot(spots.filter(heard))}" stroke="#f2b705" stroke-width="${f(4.4 * k)}"/></g><g fill="none" stroke="#f2b705"><circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" stroke-width="${f(3.4 * k)}"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(r - 7 * k)}" stroke-width="${f(1.3 * k)}" opacity="0.55"/><circle cx="${f(x)}" cy="${f(y)}" r="${f(r - 13 * k)}" stroke-width="${f(k)}" opacity="0.3"/></g>
+<path d="M${f(gx)} ${f(gy)}V${f(gy - 20 * k)}" stroke="#b3bfbb" stroke-width="${f(1.6 * k)}"/><path d="M${f(gx - 3 * k)} ${f(gy - 3 * k)}h${f(6 * k)}v${f(6 * k)}h-${f(6 * k)}z" fill="#fff" stroke="#16201d" stroke-width="${f(1.2 * k)}"/>
+<rect x="${f(left)}" y="${f(gy - 41 * k)}" width="${f(w)}" height="${f(22 * k)}" rx="${f(4 * k)}" fill="#0b6a4a"/><rect x="${f(left + 2 * k)}" y="${f(gy - 39 * k)}" width="${f(w - 4 * k)}" height="${f(18 * k)}" rx="${f(2.6 * k)}" fill="none" stroke="#f2b705" stroke-width="${f(1.4 * k)}"/>
+<circle cx="${f(x)}" cy="${f(y)}" r="${f(8 * k)}" fill="#1c4f9c" stroke="#fff" stroke-width="${f(1.6 * k)}"/><g font-weight="800" fill="#fff" font-size="${f(13.4 * k)}"><text x="${f(left + w / 2)}" y="${f(gy - 25.6 * k)}" text-anchor="middle">${esc(sign)}</text><text x="${f(x + 12 * k)}" y="${f(y + 4.4 * k)}">${esc(near)}</text></g></svg>`;
 }
 export const mapKey = '<p class="key"><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="4.6" fill="#f2b705" stroke="#16201d" stroke-width="1.2"/></svg>고치는 곳까지 50km 넘는 시·군·구</span><span><svg width="12" height="12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="#0b6a4a"/></svg>50km 안</span><span><svg width="12" height="12" aria-hidden="true"><path d="M2.5 2.5h7v7h-7z" fill="#fff" stroke="#16201d" stroke-width="1.4"/></svg>고치는 곳</span></p>';
 

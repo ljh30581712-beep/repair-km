@@ -27,8 +27,9 @@ export const entityHref = (r) => `https://www.genrank.com/ko-kr/e/${encodeURICom
 export const questionHref = (slug) => `https://www.genrank.com/ko-kr/q/${encodeURIComponent(slug)}`;
 // 고치러 가는 길 화면. p: 제품, b: 브랜드, d: 동네
 export const wayOf = (p, b, d) => `${ROOT}way/${INDEX}?p=${p}&b=${b}&d=${d}`;
-// 벽 너머 보기 화면
+// 벽 너머 보기와 외쳐 보기 화면
 export const lookOf = (p, d) => `${ROOT}look/${INDEX}?p=${p}&d=${d}`;
+export const shoutOf = (p, d) => `${ROOT}shout/${INDEX}?p=${p}&d=${d}`;
 
 /* 자료 받기: 한 번 받은 파일은 다시 받지 않는다 */
 const files = new Map();

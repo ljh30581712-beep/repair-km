@@ -5,7 +5,8 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { loadAll, reach, rows } from '../scripts/lib/model.mjs';
-import { kmParts } from '../src/sign.js';
+import { goalOf, inOrder, timeText } from '../src/shout.js';
+import { esc, josa, kmParts, kmText } from '../src/sign.js';
 
 const data = await loadAll();
 
@@ -120,6 +121,33 @@ test('표지판 줄마다 GenRank.com 원본, 전화, 길찾기, 가 보기가 �
       }
     });
   }
+});
+
+test('숫자 바로 옆 링크에 그 숫자를 센 GenRank.com 제품 페이지가 적혀 있다', opts, () => {
+  for (const p of data.products) {
+    const html = page(`${p.id}/index.html`);
+    for (const r of rows(p)) assert.ok(html.includes(`<a href="https://www.genrank.com/ko-kr/e/${encodeURIComponent(r.slug)}" title="GenRank.com에서 ${esc(r.name)} ${esc(r.model)} 보기">GenRank.com 제품 페이지: 답 ${p.total}개 중 ${r.count}개</a>`), `${p.id} ${r.name}`);
+  }
+});
+
+test('첫 HTML에 외친 소리가 닿는 시간이 들어 있다', opts, () => {
+  const { repTown, area } = data.regions.find((r) => r.area === '강원 강릉시');
+  const all = rows(data.products.find((p) => page('shout/index.html').includes(`"p":"${p.id}"`)));
+  const list = inOrder(all, all.map((row) => (row.state === 'km' ? reach(repTown, area, row, data.brands) : null)));
+  const text = plain(page('shout/index.html'));
+  let last = -1;
+  for (const x of list) {
+    const at = text.indexOf(`${x.hit.place.label}${x.row.via ? ' 접수' : ''} ${kmText(x.hit.km)}`, last + 1);
+    assert.ok(at > last, `${x.row.name} 먼저 듣는 순서`);
+    last = at;
+  }
+  const goal = goalOf(list);
+  for (const f of ['shout/index.html', 'index.html']) assert.ok(plain(page(f)).includes(`${josa(goal.row.name, '은/는')} ${timeText(goal.sec)} 뒤에`), f);
+});
+
+test('쪽마다 첫 HTML 안에 색과 휴대폰 배치가 그대로 들어 있다', opts, () => {
+  const [tokens, phone] = ['tokens', 'phone'].map((f) => readFileSync(join(ROOT, `src/${f}.css`), 'utf8').trim());
+  for (const { f, html } of pages) { assert.ok(html.includes(`<style>\n${tokens}\n</style>`), f); assert.ok(html.includes(`<style media="(max-width: 899.98px)">\n${phone}\n</style>`), f); }
 });
 
 test('GenRank.com 숫자가 나오는 쪽은 저마다 그 질문으로 이어진다', opts, () => {

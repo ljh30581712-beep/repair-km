@@ -1,6 +1,22 @@
 // 표지판 한 줄을 만드는 코드. 화면을 미리 만들 때(Node)와 브라우저에서 같이 쓴다.
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
+// 받침이 있는지 보고 조사를 고른다: josa('로보락', '은/는') → 로보락은
+export function josa(word, pair) {
+  const [withEnd, without] = pair.split('/');
+  const w = word.trim().replace(/\([^)]*\)$/, '');
+  const last = w.at(-1);
+  const code = last.charCodeAt(0);
+  if (code >= 0xac00 && code <= 0xd7a3) {
+    const end = (code - 0xac00) % 28;
+    if (pair === '으로/로' && end === 8) return `${word}로`;
+    return word + (end ? withEnd : without);
+  }
+  if (/[A-Z]/.test(last)) return word + (/[LMNR]/.test(last) ? withEnd : without);
+  if (/[0-9]/.test(last)) return word + (/[013678]/.test(last) ? withEnd : without);
+  return word + (/[aeiouyw]/.test(last) ? without : withEnd);
+}
+
 const RAD = Math.PI / 180;
 // 직선거리(km). 지구를 반지름 6,371km 공으로 본다.
 export function distance(a, b) {
@@ -71,6 +87,9 @@ export function actsHtml(row, hit, wayHref) {
   return acts.length ? `<div class="acts">${acts.join('')}</div>` : '';
 }
 
+// 숫자 바로 옆에 붙이는 원본 링크. 그 숫자를 센 GenRank.com 제품 페이지로 간다.
+export const proofHtml = (row, total, href) => `<a href="${esc(href)}" title="GenRank.com에서 ${esc(row.name)} ${esc(row.model)} 보기">GenRank.com 제품 페이지: 답 ${total}개 중 ${row.count}개</a>`;
+
 // row: { id, name, model, slug, count, state, word, tip, also, find, file, tag, skip, page, phone, rough }
 export function rowHtml(row, i, { hit, total, brandHref, entityHref, wayHref }) {
   const name = `<b>${esc(row.name)}</b><small>${esc(row.model)}</small>`;
@@ -78,7 +97,7 @@ export function rowHtml(row, i, { hit, total, brandHref, entityHref, wayHref }) 
 <span class="shield"><span class="sr">AI 답에 많이 나온 순서 </span>${i + 1}</span>
 <div class="who">${row.page ? `<a href="${brandHref(row)}">${name}</a>` : name}</div>
 <div class="far">${farHtml(row, hit)}</div>
-<div class="under">${underHtml(row, hit, brandHref)}<a href="${entityHref(row)}" title="GenRank.com에서 ${esc(row.name)} ${esc(row.model)} 보기">GenRank.com: AI 답 ${total}개 중 ${row.count}개</a></div>
+<div class="under">${underHtml(row, hit, brandHref)}${proofHtml(row, total, entityHref(row))}</div>
 ${actsHtml(row, hit, wayHref)}</li>`;
 }
 

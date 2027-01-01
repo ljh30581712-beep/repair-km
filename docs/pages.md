@@ -1,8 +1,8 @@
 # 쪽마다 붙인 제목, 설명, 공유 그림
 
-2026년 12월 27일 주 자료로 만든 371쪽입니다. 새 주 자료가 나오면 이 문서도 다시 만듭니다(`scripts/shots.mjs`). 제목과 설명이 한 쪽이라도 겹치거나 공유 그림이 없으면 시험(`test/site.test.mjs`)이 실패해서 배포되지 않습니다.
+2026년 12월 27일 주 자료로 만든 372쪽입니다. 새 주 자료가 나오면 이 문서도 다시 만듭니다(`scripts/shots.mjs`). 제목과 설명이 한 쪽이라도 겹치거나 공유 그림이 없으면 시험(`test/site.test.mjs`)이 실패해서 배포되지 않습니다.
 
-## 안내와 기능 화면 8쪽
+## 안내와 기능 화면 9쪽
 
 | 주소 | 제목 | 설명 | 공유 그림 |
 | --- | --- | --- | --- |
@@ -10,6 +10,7 @@
 | [/ai-answers/](https://ljh30581712-beep.github.io/repair-km/ai-answers/) | AI 답 1,080개를 봤더니, 고칠 곳을 말한 답은 3개 | 제품 45가지를 AI 6곳에 물은 최근 4주 답에서 고장 난 뒤의 이야기를 찾았습니다. A/S라는 말이 나온 답은 251개, 맡길 곳까지 말한 답은 3개입니다. | [ai-answers.png](https://ljh30581712-beep.github.io/repair-km/og/ai-answers.png) |
 | [/far/](https://ljh30581712-beep.github.io/repair-km/far/) | 고치러 제일 멀리 가야 하는 브랜드는? 보스 180곳, 에브리봇 180곳, 파인뷰 108곳 | 브랜드 26개의 고치는 곳까지 전국 시·군·구 256곳에서 쟀습니다. 50km 넘게 가야 하는 시·군·구 수와 제일 먼 동네를 비교합니다. | [far.png](https://ljh30581712-beep.github.io/repair-km/og/far.png) |
 | [/way/](https://ljh30581712-beep.github.io/repair-km/way/) | 엄지로 가 보는 157km: 강릉에서 로보락 고치러 가는 길 | 1km를 1cm로 그린 길을 화면에서 밀면서 고치는 곳까지 가 봅니다. 강릉에서 로봇청소기를 고치려면 삼성은 2cm, 로보락은 157cm를 밀어야 합니다. 우리 동네로도 바꿀 수 있습니다. | [way.png](https://ljh30581712-beep.github.io/repair-km/og/way.png) |
+| [/shout/](https://ljh30581712-beep.github.io/repair-km/shout/) | “고장 났어요!” 외치면 몇 초 뒤에 들릴까? 강릉에서 로보락은 7분 41초 | 휴대폰에 대고 외치면 소리가 1초에 340m씩 퍼지고, 지나간 동네마다 불이 켜집니다. 강릉에서 로봇청소기가 고장 나면 드리미는 5초, 로보락은 7분 41초 뒤에 듣습니다. 우리 동네와 다른 제품으로도 외칠 수 있습니다. | [shout.png](https://ljh30581712-beep.github.io/repair-km/og/shout.png) |
 | [/look/](https://ljh30581712-beep.github.io/repair-km/look/) | 벽 너머 보기: 강릉에서 로보락 고치는 곳은 어느 쪽? | 휴대폰을 들고 돌면 고치는 곳 쪽에 초록 표지판이 뜹니다. 강릉에서 로봇청소기를 고치려면 로보락은 서쪽으로 157km, 삼성은 북동쪽으로 2km입니다. 카메라로 방을 비추며 볼 수도 있습니다. | [look.png](https://ljh30581712-beep.github.io/repair-km/og/look.png) |
 | [/paste/](https://ljh30581712-beep.github.io/repair-km/paste/) | AI 답에 km 달기: 추천받은 제품, 고치는 곳까지 몇 km? | ChatGPT나 Gemini에게 받은 추천 답을 그대로 붙여 넣으면 제품 이름마다 제일 가까운 고치는 곳까지 몇 km인지 표지판을 달아 줍니다. 브랜드 136개를 알아봅니다. | [paste.png](https://ljh30581712-beep.github.io/repair-km/og/paste.png) |
 | [/mine/](https://ljh30581712-beep.github.io/repair-km/mine/) | 내 제품: 보증 끝나는 날과 고치는 곳을 미리 적어 두기 | 산 제품을 적어 두면 무상 보증이 며칠 남았는지, 고장 나면 어디로 몇 km를 가야 하는지 첫 화면 맨 위에 나옵니다. 보증이 끝나기 30일 전에 달력으로 알려 줍니다. | [mine.png](https://ljh30581712-beep.github.io/repair-km/og/mine.png) |

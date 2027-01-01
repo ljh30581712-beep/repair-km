@@ -38,3 +38,12 @@ h2 { font-size: 27px; }
 .look-view { grid-column: 2; grid-row: 1 / span 2; }
 .look-pick { grid-column: 1; }
 .scene { height: max(460px, var(--high, 0px)); border-inline: 2px solid var(--ink); border-radius: 8px; }
+.door { padding: 10px 14px; gap: 14px; min-height: 84px; }
+.door b { font-size: 20px; }
+.door small { font-size: 14px; }
+.shout { grid-template-rows: auto auto 1fr auto; }
+.shout .look-view { grid-row: 1 / span 3; }
+.shout .arrive { grid-column: 1; }
+.shout .hear-list { grid-column: 2; }
+.air { height: 540px; border-radius: 8px; }
+#sec .num { font-size: 60px; }

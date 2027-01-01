@@ -14,17 +14,4 @@ export const kst = (iso) => {
 };
 
 // 받침에 따라 조사를 고른다. 영문은 소리 내어 읽은 끝소리로 본다(JBL은 '엘', LG는 '지').
-export function josa(word, pair) {
-  const [withEnd, without] = pair.split('/');
-  const w = word.trim().replace(/\([^)]*\)$/, '');
-  const last = w.at(-1);
-  const code = last.charCodeAt(0);
-  if (code >= 0xac00 && code <= 0xd7a3) {
-    const end = (code - 0xac00) % 28;
-    if (pair === '으로/로' && end === 8) return `${word}로`;
-    return word + (end ? withEnd : without);
-  }
-  if (/[A-Z]/.test(last)) return word + (/[LMNR]/.test(last) ? withEnd : without);
-  if (/[0-9]/.test(last)) return word + (/[013678]/.test(last) ? withEnd : without);
-  return word + (/[aeiouyw]/.test(last) ? without : withEnd);
-}
+export { josa } from '../../src/sign.js';

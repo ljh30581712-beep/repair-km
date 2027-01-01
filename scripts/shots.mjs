@@ -21,6 +21,15 @@ const to = (sel, more = 0) => (page) => page.evaluate((q, m) => scrollTo(0, docu
 const SHOTS = [
   ['home', ''],
   ['look', 'look/'],
+  // 외친 소리가 서울 강동에 닿기 직전까지 빨리 보낸다.
+  ['shout', 'shout/', async (page) => {
+    await page.click('#go-quiet');
+    await new Promise((r) => setTimeout(r, 1200));
+    await page.click('#go-fast');
+    await page.waitForFunction(() => /^[6-9]분/.test(document.querySelector('#sec').textContent));
+    await page.click('#go-fast');
+    await new Promise((r) => setTimeout(r, 1200));
+  }],
   ['paste', 'paste/', to('#noted-title', -16)],
   // 제품을 하나 적어 두고 첫 화면을 다시 연다.
   ['mine', `robot-vacuum/?d=${HONGSEONG}`, async (page) => {
@@ -58,8 +67,8 @@ const get = async (path) => {
 const list = await Promise.all(paths.map(get));
 const region = (p) => p.split('/').length === 3 && !p.startsWith('brand/');
 const kinds = [
-  ['안내와 기능 화면', list.filter((x) => ['', 'look/', 'way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
-  ['제품 화면', list.filter((x) => /^[a-z-]+\/$/.test(x.path) && !['look/', 'way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
+  ['안내와 기능 화면', list.filter((x) => ['', 'shout/', 'look/', 'way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
+  ['제품 화면', list.filter((x) => /^[a-z-]+\/$/.test(x.path) && !['shout/', 'look/', 'way/', 'paste/', 'mine/', 'ai-answers/', 'far/', 'about/'].includes(x.path)), 99],
   ['브랜드 화면', list.filter((x) => x.path.startsWith('brand/')), 20],
   ['지역 화면', list.filter((x) => region(x.path)), 20],
 ];

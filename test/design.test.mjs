@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
-const css = ['style', 'phone', 'wide'].map((f) => read(`src/${f}.css`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+const css = ['tokens', 'style', 'phone', 'wide'].map((f) => read(`src/${f}.css`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, sel, body]) => ({ sel: sel.trim(), body }));
 const color = (name) => css.match(new RegExp(`--${name}: (#[0-9a-f]{3,6});`))[1];
 const code = ['scripts/build.mjs', 'scripts/og.mjs', ...['src', 'scripts/lib'].flatMap((d) => readdirSync(new URL(`../${d}`, import.meta.url)).filter((f) => /\.m?js$/.test(f)).map((f) => `${d}/${f}`))].map((f) => [f, read(f)]);
@@ -31,6 +31,15 @@ test('글자와 바탕의 밝기 차이가 4.5 : 1보다 크다', () => {
   for (const [text, back] of [['ink', 'ground'], ['soft', 'ground'], ['white', 'sign'], ['white', 'shield'], ['white', 'road'], ['white', 'ink'], ['warn-ink', 'warn'], ['ink', 'white']]) {
     const [a, b] = [light(color(text)), light(color(back))].sort((x, y) => y - x);
     assert.ok((a + 0.05) / (b + 0.05) > 4.5, `${text} / ${back} ${((a + 0.05) / (b + 0.05)).toFixed(2)}`);
+  }
+});
+
+test('README에 적은 휴대폰 배치와 색은 진짜 파일에 있는 줄이다', () => {
+  const [, block] = read('README.md').match(/```css\n([\s\S]*?)```/);
+  const lines = read('src/phone.css').split('\n');
+  for (const line of block.trim().split('\n')) {
+    if (line.startsWith(':root')) for (const [, name, value] of line.matchAll(/--([\w-]+): (#[0-9a-f]+);/g)) assert.equal(color(name), value, name);
+    else assert.ok(lines.includes(line), line);
   }
 });
 

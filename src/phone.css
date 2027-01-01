@@ -38,15 +38,22 @@ h2 { font-size: 21px; }
 .look { display: grid; gap: 16px; padding-bottom: 44px; }
 .scene { margin-inline: -16px; }
 
+/* 외쳐 보기: 제목, 지도, 외치는 단추가 첫 화면에 다 들어온다. 단추는 엄지가 닿는 아래쪽에 58px로 크게 둔다. */
+.air { height: max(300px, min(50vh, 470px)); height: max(300px, min(50svh, 470px)); margin-inline: -16px; }
+.hear .far .num { font-size: 33px; }
+
 /* 폭이 좁은 휴대폰 */
 @media (max-width: 380px) {
   .big .place { font-size: 26px; }
   table { font-size: 13px; }
   thead th { font-size: 13px; }
   th, td { padding-inline: 4px; }
+  .door svg { width: 30px; height: auto; }
 }
 @media (max-width: 359px) {
   .far .num { font-size: 31px; }
   .who b { font-size: 19px; }
   .big .num { font-size: 72px; }
+  .door { grid-template-columns: minmax(0, 1fr); }
+  .door svg { display: none; }
 }

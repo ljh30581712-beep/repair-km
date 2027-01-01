@@ -1,6 +1,7 @@
 // 제품 고르기, 동네 찾기, 거리 다시 재기, 복사. 라이브러리 없이 쓴다.
-import { $, $$, copy, entityHref, here, INDEX, keep, load, loadPlaces, loadTowns, lookOf, make, now, pageOf, params, questionHref, readData, remember, ROOT, setTown, share, wayOf } from './base.js';
+import { $, $$, copy, entityHref, here, INDEX, keep, load, loadPlaces, loadTowns, lookOf, make, now, pageOf, params, questionHref, readData, remember, ROOT, setTown, share, shoutOf, wayOf } from './base.js';
 import { search } from './search.js';
+import { goalOf, yellText } from './shout.js';
 import { pickFar } from './way.js';
 import { areaRowHtml, areaTableRow, distance, emptyHtml, staleText, goUrl, headHtml, kmParts, kmText, nearest, onlyNote, overSea, rowHtml, usable, withAlt } from './sign.js';
 
@@ -149,10 +150,15 @@ async function drawSign(product, from, area, example = false) {
   } finally { wait.forEach(clearTimeout); }
 }
 
-// 표지판 위의 '벽 너머 보기'와 아래의 길. 찾아갈 곳이 있는 제품에만 나온다.
+// 표지판 위의 문 두 개(외쳐 보기, 벽 너머 보기)와 아래의 길. 찾아갈 곳이 있는 제품에만 나온다.
 function drawTrip(product, from, kms) {
-  const peek = $('#peek');
-  if (peek) { peek.href = lookOf(product.id, from.code); peek.hidden = !kms.length; }
+  const doors = $('#doors');
+  if (doors) {
+    doors.hidden = !kms.length;
+    if (kms.length) $('#yell small').textContent = yellText(goalOf(kms));
+    $('#yell').href = shoutOf(product.id, from.code);
+    $('#peek').href = lookOf(product.id, from.code);
+  }
   const trip = $('#trip');
   if (!trip) return;
   const far = pickFar(kms);
@@ -177,9 +183,9 @@ if (all) {
   const show = () => {
     const p = all.products[productSelect.value];
     const q = $('[data-question]');
-    if (q) q.href = questionHref(p.q);
+    if (q) { q.href = questionHref(p.q); q.textContent = `genrank.com/ko-kr/q/${p.q}`; }
     const ask = $('[data-question-text]');
-    if (ask) ask.textContent = p.ask;
+    if (ask) { ask.textContent = p.ask; $('[data-question-total]').textContent = p.total; }
     const top = Number($('#result').dataset.top);
     const more = $('#all-rows');
     more.hidden = p.rows.length <= top;
@@ -275,7 +281,7 @@ if (self) {
     loadTowns().then((list) => { const t = list.find((x) => x.code === code); if (t) setTown(t); })
       .catch(() => {
         const s = $('form.find .state');
-        if (!s || $('#way') || $('#look')) return; // 길과 벽 너머 화면은 그림 옆에 따로 알린다
+        if (!s || $('#way') || $('#look') || $('#shout')) return; // 그림이 있는 화면은 그림 옆에 따로 알린다
         s.textContent = '동네 정보를 못 불러왔습니다. 동네 이름을 다시 넣어 주세요.';
         s.hidden = false;
       });
@@ -316,5 +322,6 @@ $$('[data-share]').forEach((b) => b.addEventListener('click', () => share({ titl
 /* 화면마다 따로 쓰는 코드 */
 if ($('#way')) import('./way-page.js');
 if ($('#look')) import('./look-page.js');
+if ($('#shout')) import('./shout-page.js');
 if ($('#paste')) import('./paste-page.js');
 if ($('#mine') || $('#mine-list') || $('#save-mine')) import('./mine-page.js');
