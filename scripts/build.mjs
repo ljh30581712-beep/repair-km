@@ -177,7 +177,8 @@ const TOP = 4; // 첫 화면 표지판에는 네 줄만 올린다
 // 예시 동네에서 외치면 먼저 듣는 순서와, 그 가운데 이야기할 한 곳
 const yells = inOrder(first.rows, first.rows.map((row) => (row.state === 'km' ? reach(home.repTown, home.area, row, brands) : null)));
 const yell = goalOf(yells);
-const sayHear = (list) => [...new Set([list[0], list.find((x) => !x.row.via && x !== yell), yell])].filter(Boolean).map((x) => `${josa(x.row.name, '은/는')} ${timeText(x.sec)}`).join(', ');
+const heard = (list, goal) => [...new Set([list[0], list.find((x) => !x.row.via && x !== goal), goal])].filter(Boolean);
+const sayHear = (list) => heard(list, yell).map((x) => `${josa(x.row.name, '은/는')} ${timeText(x.sec)}`).join(', ');
 const moved = products.flatMap((p) => changes(p, brands).filter((c) => p.rows.some((r) => r.id === c.brand.id))).sort((a, b) => Math.abs(b.diff) - Math.abs(a.diff) || b.now - a.now).slice(0, 6);
 const weekStat = repairCount(products.flatMap((p) => p.weeks.slice(-4)));
 const AI = `AI ${new Set(products.flatMap((p) => (p.week?.answers ?? []).map((a) => a.model))).size}곳`;
@@ -186,7 +187,7 @@ const toldLinks = [...new Set(told.map((x) => x.p))].map((p) => `<a href="${ques
 page({
   path: '',
   title: 'AI가 추천한 제품, 고장 나면 고치는 곳까지 몇 km?',
-  desc: `${products.slice(0, 1).map((p) => p.name)}, 노트북, 휴대폰, 자동차까지 ${products.length}가지. 제품과 동네를 고르면 AI가 추천한 브랜드마다 제일 가까운 고치는 곳까지 몇 km인지 재고, 휴대폰을 돌리면 벽 너머 그쪽에 표지판을 세웁니다.`,
+  desc: `휴대폰에 대고 “고장 났어요!” 외치면 그 소리가 AI가 추천한 브랜드의 고치는 곳까지 진짜 빠르기로 날아갑니다. ${here}에서 ${josa(first.name, '이/가')} 고장 나면 ${josa(yell.row.name, '은/는')} ${timeText(yell.sec)} 뒤에 듣습니다. 제품 ${products.length}가지와 우리 동네를 고르면 몇 km인지도 나옵니다.`,
   question: first.week?.question.slug,
   body: ({ href }) => `<p id="fresh" class="fresh" data-week="${ctx.week ?? ''}" hidden></p>
 <section id="mine" class="mine" hidden></section>
@@ -493,7 +494,7 @@ ${finder({ goto: 'self', button: '바꾸기' })}
 <p class="src">추천 순서 출처: <a href="${questionUrl(first.week.question.slug)}">GenRank.com</a>, ${longDate(ctx.week)} 주까지 4주.</p>
 </div></div>`,
   });
-  cards.push({ id: 'shout', title: '“고장 났어요!” 외치면 몇 초 뒤에 들릴까?', sub: `${here}에서 외치면 ${near.row.name} ${timeText(near.sec)}, ${goal.row.name} ${timeText(goal.sec)}`, plain: true });
+  cards.push({ id: 'shout', title: '“고장 났어요!” 외치면 몇 초 뒤에?', sub: `${here}에서 ${josa(first.name, '이/가')} 고장 나서 외치면`, rows: heard(list, goal).map((x) => ({ name: x.row.name, sub: x.row.model, word: timeText(x.sec) })) });
 }
 
 /* 벽 너머 보기: 고치는 곳이 어느 쪽인지 표지판을 세운다 */

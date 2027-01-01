@@ -10,6 +10,15 @@ AI에게 추천받은 제품을 사기 전에, 고장 나면 우리 동네에서
 | --- | --- | --- |
 | ![외친 소리가 강릉에서 서울 강동까지 퍼지는 화면](docs/shout.gif) | ![휴대폰을 삼성 쪽에서 로보락 쪽으로 돌리는 화면](docs/look.gif) | ![첫 화면](docs/phone-home.png) |
 
+| 무엇 | 어느 화면 | 어느 코드 |
+| --- | --- | --- |
+| 외친 소리의 빠르기와 먼저 듣는 순서 | [/shout/](https://ljh30581712-beep.github.io/repair-km/shout/), 첫 화면의 소리 지도 | [shout.js](src/shout.js), [shout-map.js](src/shout-map.js), [shout-page.js](src/shout-page.js) |
+| API 응답을 세어 브랜드와 순서를 정함 | 표지판의 파란 번호 | [week.mjs](scripts/lib/week.mjs), [model.mjs](scripts/lib/model.mjs) |
+| 숫자 옆 GenRank.com 링크 | 표지판 줄마다 | [sign.js](src/sign.js)의 `proofHtml` |
+| 휴대폰 배치와 색 | 모든 쪽의 첫 HTML `<style>` | [phone.css](src/phone.css), [tokens.css](src/tokens.css) |
+| 쪽마다 다른 주소, 제목, 설명, 공유 그림 | 372쪽 | [build.mjs](scripts/build.mjs)의 `page()` |
+| 빈 결과, 느림, 오류 | 첫 화면 뒤에 `?state=` | [app.js](src/app.js)의 `drawSign` |
+
 ## 실행
 
 ```bash
@@ -28,7 +37,7 @@ npm test                                   # 시험 77가지
 | `GET /api/v2/questions/results?slugs=…` | 새 주마다 | 질문 45개의 AI 답 1,080개. 표지판에 오르는 브랜드, 순서, 제품 이름, `답 24개 중 20개`, 맡길 곳을 말한 답 `3/1,080` |
 | `GET /api/v2/questions/{slug}/results?week=…` | 지난주가 빠졌을 때 | 이번 주에 달라진 추천 `비데, 쿠쿠 0개 → 4개` |
 
-어느 브랜드를, 어떤 순서로, 무슨 제품으로 보여 줄지는 전부 이 응답을 센 값입니다([week.mjs](scripts/lib/week.mjs), [model.mjs](scripts/lib/model.mjs)). GenRank.com에 없는 고치는 곳 주소만 각 회사 안내에서 옮겨 더했습니다. 키는 GitHub 비밀 값에만 있습니다.
+어느 브랜드를, 어떤 순서로, 무슨 제품으로 보여 줄지는 전부 이 응답을 센 값입니다. GenRank.com에 없는 고치는 곳 주소만 각 회사 안내에서 옮겨 더했습니다. 키는 GitHub 비밀 값에만 있습니다.
 
 ## 휴대폰 화면
 
@@ -58,7 +67,7 @@ h1 { font-size: 26px; line-height: 1.34; }
 
 ## 숫자 옆 GenRank.com 링크
 
-표지판 한 줄이 배포된 HTML에 이렇게 들어 있습니다. 숫자가 곧 링크이고, 그 숫자를 센 제품 페이지가 열립니다([sign.js](src/sign.js)의 `proofHtml`).
+표지판 한 줄이 배포된 HTML에 이렇게 들어 있습니다. 숫자가 곧 링크이고, 그 숫자를 센 제품 페이지가 열립니다.
 
 ```html
 <div class="who"><b>로보락</b><small>S10 MaxV Ultra</small></div> … <span class="num">157</span><span class="unit">km</span>
